@@ -253,7 +253,7 @@ MODULES.splice(1, 0, { id: "ms", t: { es: "Señales y luces", en: "Signs and sig
 const IM = (name, size = 190) => ({ t: "plain", items: [["img", 150, 145, name, size]] });
 const IMN = list => ({ t: "plain", items: list.flatMap(([name, cap], i) => {
   const n = list.length, cols = n <= 3 ? n : Math.ceil(n / 2), row = Math.floor(i / cols), col = i % cols, inRow = row === 0 ? Math.min(cols, n) : n - cols;
-  const x = 300 * (col + 1) / (inRow + 1), y = n <= 3 ? 125 : row === 0 ? 75 : 205, size = n === 2 ? 92 : n === 3 ? 84 : 74;
+  const slot = 300 / inRow, x = slot * (col + 0.5), y = n <= 3 ? 125 : row === 0 ? 75 : 205, size = Math.min(n === 2 ? 104 : n === 3 ? 82 : 74, slot - 16);
   return [["img", x, y, name, size], ["cap", x, y + size / 2 + 16, cap]];
 }) });
 const OFFICIAL = {

@@ -58,6 +58,6 @@ const LESSON = {
   }
 };
 
-const LEVELS = [[0, "Pasajero"], [40, "Aprendiz"], [120, "Conductor en práctica"], [250, "Conductor seguro"], [400, "Listo para la calle"]];
+const LEVELS = [[0, "Pasajero"], [40, "Aprendiz"], [180, "Conductor en práctica"], [420, "Conductor seguro"], [700, "Casi listo para el examen"], [1000, "Listo para la calle"]];
 
 const CHEERS = ["¡Muy bien!", "¡Eso es!", "¡Así se hace!", "¡Va por buen camino!", "¡Una menos!"];

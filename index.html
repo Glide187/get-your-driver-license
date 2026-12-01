@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Get Your Driver License</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#5b6474;--line:#e3e6ec;--pri:#0b6bcb;--priInk:#fff;--ok:#12805c;--okBg:#e6f5ee;--bad:#b42318;--badBg:#fdecea;--warn:#8a5a00;--warnBg:#fff4d6;--chip:#eef1f6;--gold:#e8a100}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161b22;--ink:#e8ecf2;--mut:#9aa4b2;--line:#2a313c;--pri:#58a6ff;--priInk:#06121f;--ok:#4ac38f;--okBg:#11281f;--bad:#ff8479;--badBg:#2f1614;--warn:#f0c14b;--warnBg:#2c2410;--chip:#202733;--gold:#f0c14b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--ink:#e8ecf2;--mut:#9aa4b2;--line:#2a313c;--pri:#58a6ff;--priInk:#06121f;--ok:#4ac38f;--okBg:#11281f;--bad:#ff8479;--badBg:#2f1614;--warn:#f0c14b;--warnBg:#2c2410;--chip:#202733;--gold:#f0c14b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+.wrap{max-width:640px;margin:0 auto;padding-block:16px calc(84px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)} .sm{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--pri);color:var(--priInk);font-weight:650;text-align:center}
+.btn.sec{background:var(--chip);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+input[type=text],input[type=email],input[type=search]{width:100%;font:inherit;font-size:16px;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0 12px}
+label{font-size:14px;font-weight:600}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0}
+.item .tt{flex:1}.item small{display:block;color:var(--mut)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.dot.l1{background:var(--bad)}.dot.l2{background:var(--warn)}.dot.l3{background:var(--ok)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0}
+.opt small{display:block;color:var(--mut);margin-top:2px}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
+.q{font-size:19px;font-weight:650;line-height:1.35;margin:6px 0 2px}
+.qes{color:var(--mut);margin:0 0 8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.bar.gold i{background:var(--gold)}
+.box{border-radius:12px;padding:13px 14px;margin:12px 0}
+.box.ok{background:var(--okBg)}.box.bad{background:var(--badBg)}.box.why{background:var(--chip)}.box.warn{background:var(--warnBg)}
+.box b.h{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.tip{border-radius:14px;padding:18px 16px;margin:12px 0;background:var(--pri);color:var(--priInk);font-size:21px;font-weight:700;line-height:1.3;text-wrap:balance}
+.tip small{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:4px}
+.g{border-bottom:2px dotted var(--pri);cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:0;background:var(--chip);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--pri);color:var(--priInk)}
+.say{border:0;background:var(--chip);border-radius:999px;width:38px;height:38px;flex:none;font-size:17px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;font-weight:600;color:var(--mut);border-radius:10px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--pri)}
+.big{font-size:40px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+.pop{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.pop b{font-size:18px}.pop .x{float:right;border:0;background:none;color:inherit;font-size:20px;padding:0 0 0 12px}
+ul.cl{padding-left:20px;margin:6px 0}ul.cl li{margin:4px 0}
+.scene{display:block;width:100%;max-width:340px;margin:10px auto;border-radius:16px}
+.stats{display:flex;gap:8px;margin:10px 0}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--mut)}
+/* Ruta */
+.path{position:relative;margin:14px 0 6px;padding-left:6px}
+.path:before{content:"";position:absolute;left:31px;top:26px;bottom:26px;width:4px;background:var(--line);border-radius:2px}
+.st{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 0}
+.st .n{position:relative;z-index:1;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:19px;background:var(--card);border:3px solid var(--line);color:var(--mut)}
+.st.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.st.now .n{background:var(--pri);border-color:var(--pri);color:var(--priInk);box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 22%,transparent)}
+.st.lock{opacity:.55}
+.st .tt{flex:1;font-weight:600}.st .tt small{display:block;font-weight:400;color:var(--mut)}
+.steps{display:flex;gap:5px;margin:4px 0 14px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--pri)}
+.cele{text-align:center;padding:26px 0 6px}
+.cele .em{font-size:64px;line-height:1;display:inline-block;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.gain{display:inline-block;background:var(--gold);color:#201600;font-weight:750;border-radius:999px;padding:6px 16px;margin:10px 0;animation:pop .5s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.fade{animation:fade .25s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stamps{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.stamp{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;border:3px double var(--ok);color:var(--ok);transform:rotate(-8deg);padding:6px;flex:none}
+.stamp:nth-child(even){transform:rotate(6deg)}
+.stamp b{display:block;font-size:26px;line-height:1}.stamp span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.15;margin-top:3px}
+.stamp.off{border:2px dashed var(--line);color:var(--mut);opacity:.7;transform:none}
+.stamp.new{animation:stamp .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stamp{from{transform:scale(2.4) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.cert{background:#fffdf5;color:#2a2112;border:6px double #b08a2e;border-radius:10px;padding:26px 18px;text-align:center;margin:12px 0}
+.cert h2{font-family:Georgia,"Times New Roman",serif;font-size:28px;letter-spacing:.04em;margin:6px 0 2px;color:#7a5a10}
+.cert .nm{font-family:Georgia,serif;font-size:27px;font-weight:700;border-bottom:1px solid #b08a2e;display:inline-block;padding:0 14px 4px;margin:10px 0}
+.cert .sig{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1;margin-top:18px}
+.cert .stamp{border-color:#b0452e;color:#b0452e}
+.cert small{display:block;color:#6b5a3a;font-size:12px;line-height:1.4}
+@media print{nav,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.12}}
+[hidden]{display:none!important}
+@media (hover:hover){.btn:hover,.item:hover,.opt:not(:disabled):hover{filter:brightness(.97)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="view"></div>
+<nav id="nav" hidden>
+  <button data-v="home"><b>🛣️</b>Mi ruta</button>
+  <button data-v="quiz"><b>✏️</b>Practicar</button>
+  <button data-v="gloss"><b>🔤</b>Glosario</button>
+  <button data-v="prog"><b>📈</b>Progreso</button>
+</nav>
+<div class="pop" id="pop" hidden></div>
+
+<script src="img/tamanos.js"></script>
+<script src="contenido.js"></script>
+<script src="lecciones.js"></script>
+<script src="etapa0.js"></script>
+<script src="senales.js"></script>
+<script src="maniobras.js"></script>
+<script src="compartir.js"></script>
+<script src="emergencias.js"></script>
+<script src="examen.js"></script>
+<script>
+"use strict";
+const KEY = "dl_fl_v1", DAY = 864e5, GAPS = [0, 1, 3, 7, 14], SESSION_N = 10;
+const XP_LESSON = 10, XP_RIGHT = 2, XP_QUIZ = 5;
+const $ = (s, r = document) => r.querySelector(s);
+const view = $("#view"), nav = $("#nav"), pop = $("#pop");
+
+let S = load();
+function load() {
+  let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!s || !s.c) s = { user: null, lang: "both", c: {}, hist: [] };
+  s.xp = s.xp || 0; s.w = s.w || {}; s.place = s.place || {}; s.stamps = s.stamps || {}; s.streak = s.streak || { n: 0, last: "" }; s.best = s.best || 0;
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id) { const s = S.c[id] || (S.c[id] = {}); for (const [k, v] of Object.entries({ box: 0, due: 0, seen: 0, ok: 0, bad: 0, v: -1, done: false })) if (s[k] === undefined) s[k] = v; return s; }
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const byId = id => CONCEPTS.find(c => c.id === id);
+const both = () => S.lang === "both";
+const first = () => esc(S.user.name.split(" ")[0]);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- Motivación: millas, nivel, racha ---------- */
+const dayKey = (d = new Date()) => d.toDateString();
+function levelOf(xp) { let i = 0; LEVELS.forEach((l, k) => { if (xp >= l[0]) i = k; }); const nx = LEVELS[i + 1]; return { i, name: LEVELS[i][1], next: nx ? nx[1] : null, left: nx ? nx[0] - xp : 0, pct: nx ? (xp - LEVELS[i][0]) / (nx[0] - LEVELS[i][0]) * 100 : 100 }; }
+function streakNow() { const s = S.streak; if (s.last === dayKey()) return s.n; if (s.last === dayKey(new Date(Date.now() - DAY))) return s.n; return 0; }
+const doneToday = () => S.streak.last === dayKey();
+function touchStreak() { const s = S.streak, t = dayKey(); if (s.last === t) return false; s.n = s.last === dayKey(new Date(Date.now() - DAY)) ? s.n + 1 : 1; s.last = t; return true; }
+function gain(n) { const before = levelOf(S.xp).i; S.xp += n; const after = levelOf(S.xp); return after.i > before ? after.name : null; }
+
+/* ---------- Glosario dentro del texto ---------- */
+const reEsc = k => k.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
+const GRE = new RegExp("\\b(" + GLOSSARY.map(g => g.en).sort((a, b) => b.length - a.length).map(reEsc).join("|") + ")(s|es)?\\b", "gi");
+const gl = text => esc(text).replace(GRE, (m, k) => `<span class="g" data-g="${k.toLowerCase()}">${m}</span>`);
+function showTerm(key) {
+  const g = GLOSSARY.find(x => x.en.toLowerCase() === key); if (!g) return;
+  pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
+  pop.hidden = false;
+}
+function speak(t) { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
+
+/* ---------- Dibujos ---------- */
+const COL = { you: "#1f6feb", other: "#d1242f", amb: "#ffffff", pol: "#1b2733", bus: "#f5b800", truck: "#9aa5b1" };
+function sceneSVG(sc, full) {
+  if (!sc) return "";   // full = false: no muestra las pistas de la respuesta
+  const G = "#bfe0b0", R = "#59616d", W = "#ffffff", Y = "#f2c200";
+  let bg = `<rect width="300" height="300" fill="${G}"/>`;
+  const dash = (x1, y1, x2, y2, c = W) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-dasharray="12 10"/>`;
+  const line = (x1, y1, x2, y2, c = W, w = 3) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+  if (sc.t === "cross") {
+    bg += `<rect x="110" width="80" height="300" fill="${R}"/><rect y="110" width="300" height="80" fill="${R}"/>`;
+    bg += dash(150, 0, 150, 100, Y) + dash(150, 200, 150, 300, Y) + dash(0, 150, 100, 150, Y) + dash(200, 150, 300, 150, Y);
+    bg += line(150, 196, 190, 196, W, 4) + line(110, 104, 150, 104, W, 4) + line(196, 110, 196, 150, W, 4) + line(104, 150, 104, 190, W, 4);
+    if (sc.cw) for (let k = 0; k < 6; k++) bg += `<rect x="198" y="${114 + k * 13}" width="12" height="7" fill="${W}"/><rect x="90" y="${114 + k * 13}" width="12" height="7" fill="${W}"/><rect x="${114 + k * 13}" y="90" width="7" height="12" fill="${W}"/><rect x="${114 + k * 13}" y="198" width="7" height="12" fill="${W}"/>`;
+  } else if (sc.t === "round") {
+    bg += `<rect x="110" width="80" height="300" fill="${R}"/><rect y="110" width="300" height="80" fill="${R}"/><circle cx="150" cy="150" r="95" fill="${R}"/><circle cx="150" cy="150" r="44" fill="${G}" stroke="${W}" stroke-width="3"/>`;
+    bg += `<path d="M150,82 A68,68 0 0 0 82,150" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="10 9" marker-end="url(#mw)"/><path d="M150,218 A68,68 0 0 0 218,150" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="10 9" marker-end="url(#mw)"/>`;
+  } else if (sc.t === "hwy") {
+    bg += `<rect y="100" width="300" height="80" fill="${R}"/><rect y="180" width="300" height="34" fill="#8a919c"/>` + dash(0, 140, 300, 140) + line(0, 180, 300, 180) + line(0, 100, 300, 100, Y);
+    bg += `<text x="292" y="232" font-size="12" fill="#3d4652" text-anchor="end" font-family="sans-serif">${sc.lbl || "orilla (shoulder)"}</text>`;
+  } else if (sc.t === "road3") {
+    bg += `<rect y="90" width="300" height="120" fill="${R}"/>` + line(0, 130, 300, 130, Y) + dash(0, 134, 300, 134, Y) + line(0, 170, 300, 170, Y) + dash(0, 166, 300, 166, Y);
+    bg += `<text x="150" y="155" font-size="11" fill="${W}" text-anchor="middle" font-family="sans-serif">carril central pintado</text>`;
+  } else if (sc.t === "drive") {
+    bg += `<rect y="50" width="300" height="80" fill="${R}"/>` + dash(0, 90, 300, 90, Y) + `<rect y="134" width="300" height="22" fill="#d9dde3"/><rect x="124" y="156" width="52" height="144" fill="#8a919c"/>`;
+    bg += `<text x="8" y="174" font-size="12" fill="#3d4652" font-family="sans-serif">acera (sidewalk)</text>`;
+  }
+  else if (sc.t === "curb") {
+    bg += `<rect y="70" width="300" height="130" fill="${R}"/>` + dash(0, 135, 300, 135) + `<rect y="200" width="300" height="42" fill="#d9dde3"/>` + line(0, 200, 300, 200, "#6b7480", 4);
+    bg += `<text x="292" y="226" font-size="12" fill="#3d4652" text-anchor="end" font-family="sans-serif">acera · bordillo (curb)</text>`;
+  }
+  else if (sc.t === "lines") {
+    bg += `<rect y="90" width="300" height="120" fill="${R}"/>` + line(0, 95, 300, 95) + line(0, 205, 300, 205);
+    bg += sc.c === "yy" ? line(0, 147, 300, 147, Y) + line(0, 153, 300, 153, Y) : dash(0, 150, 300, 150, Y);
+  } else if (sc.t === "plain") bg = `<rect width="300" height="300" fill="#dfe7f1"/>`;
+  const car = (x, y, h, t, lb) => {
+    const bus = t === "bus" || t === "truck", w = bus ? 26 : 22, l = t === "truck" ? 74 : bus ? 62 : 38;
+    let extra = "";
+    if (t === "amb") extra = `<rect x="-2.5" y="-2" width="5" height="14" fill="#d1242f"/><rect x="-7" y="2.5" width="14" height="5" fill="#d1242f"/>`;
+    if (t === "pol") extra = `<rect x="-9" y="-2" width="9" height="5" fill="#2f81f7"/><rect x="0" y="-2" width="9" height="5" fill="#ff5a4f"/>`;
+    let s = `<g transform="translate(${x} ${y}) rotate(${h})"><rect x="${-w / 2}" y="${-l / 2}" width="${w}" height="${l}" rx="5" fill="${COL[t]}" stroke="#0008" stroke-width="1"/><rect x="${-w / 2 + 3}" y="${-l / 2 + 6}" width="${w - 6}" height="8" rx="2" fill="${t === "pol" ? "#9fb3c8" : "#0f172a"}" opacity=".55"/>${extra}</g>`;
+    if (lb) { const ly = h === 0 ? y + 34 : y + 30; s += `<rect x="${x - 26}" y="${ly - 13}" width="52" height="18" rx="9" fill="#fff"/><text x="${x}" y="${ly}" font-size="12" font-weight="700" fill="${COL.you}" text-anchor="middle" font-family="sans-serif">${lb}</text>`; }
+    return s;
+  };
+  const octP = (x, y, r) => { const p = []; for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; p.push((x + r * Math.cos(a)).toFixed(1) + "," + (y + r * Math.sin(a)).toFixed(1)); } return p.join(" "); };
+  const oct = (x, y) => `<polygon points="${octP(x, y, 11)}" fill="#d1242f" stroke="#fff" stroke-width="2"/>`;
+  const sign = (x, y, shape, fill, label, tc, k = 1) => {
+    const ink = tc || (["#ffffff", "#f2c200", "#f08a00", "#c6e000"].includes(fill) ? "#111" : "#fff");
+    const P = (d, arrow) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" ${arrow ? 'marker-end="url(#mk)"' : ""}/>`;
+    const SY = { "@curve": P("M-5,13 V1 Q-5,-7 5,-7", 1), "@sharp": P("M-6,13 V-6 H5", 1), "@winding": P("M0,13 Q-10,7 0,2 Q9,-3 1,-9", 1), "@merge": P("M-3,13 V-8", 1) + P("M9,13 Q9,3 -1,0"), "@laneends": P("M-6,13 V-13") + P("M7,13 V4 L1,-5 V-13"), "@2way": P("M-6,12 V-7", 1) + P("M6,-12 V7", 1), "@cross": P("M0,13 V-13 M-12,0 H12"), "@uturn": P("M7,12 V-3 A7,7 0 0 0 -7,-3 V4", 1), "@right": P("M-6,13 V-4 H4", 1) };
+    const txt = (fs, y0 = 0) => {
+      if (SY[label]) return SY[label];
+      const ls = String(label).split("|"), f = fs || (ls.length > 1 ? 7 : String(label).length > 3 ? 10 : String(label).length > 2 ? 13 : 20), h = f * 1.15;
+      return ls.map((t, i) => `<text y="${(y0 + (i - (ls.length - 1) / 2) * h + f * .36).toFixed(1)}" font-size="${f}" font-weight="800" text-anchor="middle" font-family="sans-serif" fill="${ink}">${t}</text>`).join("");
+    };
+    const multi = String(label).includes("|");
+    let b = "", inner = txt();
+    if (shape === "oct") b = `<polygon points="${octP(0, 0, 28)}" fill="${fill}" stroke="#fff" stroke-width="3"/>`;
+    else if (shape === "dia") { b = `<rect x="-23" y="-23" width="46" height="46" rx="4" transform="rotate(45)" fill="${fill}" stroke="#111" stroke-width="2"/>`; if (multi) inner = txt(5.6); }
+    else if (shape === "rect") { b = `<rect x="-21" y="-28" width="42" height="56" rx="4" fill="${fill}" stroke="#111" stroke-width="2"/><text y="-13" font-size="6.5" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#111">SPEED</text><text y="-5" font-size="6.5" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#111">LIMIT</text>`; inner = txt(0, 10); }
+    else if (shape === "reg") { b = `<rect x="-28" y="-30" width="56" height="60" rx="4" fill="${fill}" stroke="#111" stroke-width="2"/>`; inner = txt(String(label).split("|").length > 4 ? 6.2 : 7.6); }
+    else if (shape === "wide") { b = `<rect x="-36" y="-19" width="72" height="38" rx="5" fill="${fill}" stroke="#fff" stroke-width="2"/>`; inner = txt(multi ? 11 : 10); }
+    else if (shape === "plate") { b = `<rect x="-20" y="-16" width="40" height="32" rx="3" fill="${fill}" stroke="#111" stroke-width="2"/>`; inner = txt(9); }
+    else if (shape === "tri") { b = `<polygon points="-32,-26 32,-26 0,30" fill="${fill}" stroke="#d1242f" stroke-width="7" stroke-linejoin="round"/>`; inner = txt(0, -10); }
+    else if (shape === "dne") { b = `<circle r="28" fill="${fill}" stroke="#fff" stroke-width="3"/><rect x="-19" y="-5.5" width="38" height="11" rx="1.5" fill="#fff"/>`; inner = ""; }
+    else if (shape === "no") { b = `<rect x="-28" y="-28" width="56" height="56" rx="4" fill="${fill}" stroke="#111" stroke-width="2"/>`; inner += `<circle r="21" fill="none" stroke="#d1242f" stroke-width="5"/><line x1="-15" y1="-15" x2="15" y2="15" stroke="#d1242f" stroke-width="5"/>`; }
+    else if (shape === "pent") { b = `<polygon points="0,-30 27,-8 27,26 -27,26 -27,-8" fill="${fill}" stroke="#111" stroke-width="2" stroke-linejoin="round"/>`; inner = txt(0, 5); }
+    else if (shape === "rr") { b = `<circle r="28" fill="${fill}" stroke="#111" stroke-width="2.5"/><path d="M-19,-19 L19,19 M19,-19 L-19,19" stroke="#111" stroke-width="4.5"/>`; inner = `<text x="-17" y="4.5" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif" fill="#111">R</text><text x="17" y="4.5" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif" fill="#111">R</text>`; }
+    else if (shape === "xbuck") { const board = (r, t) => `<g transform="rotate(${r})"><rect x="-38" y="-7" width="76" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="2.6" font-size="7" font-weight="800" text-anchor="middle" font-family="sans-serif" fill="#111">${t}</text></g>`; b = board(35, "CROSSING") + board(-35, "RAILROAD"); inner = ""; }
+    return `<g transform="translate(${x} ${y}) scale(${k})">${b}${inner}</g>`;
+  };
+  const biglight = (lit, flash) => `<rect x="105" y="30" width="90" height="240" rx="22" fill="#1b2733"/>` + [["r", 80, "#ff4d42", "#4a1f1b"], ["y", 150, "#ffd23f", "#4a4014"], ["g", 220, "#3ddc84", "#17402b"]].map(([k, cy, on, off]) => `<circle cx="150" cy="${cy}" r="30" fill="${off}"/>` + (lit === k ? `<circle cx="150" cy="${cy}" r="30" fill="${on}" ${flash ? 'class="blink"' : ""}/>` : "")).join("");
+  let fg = "";
+  for (const it of sc.items) {
+    const [k, a, b, c, d, e] = it;
+    if (k === "car") fg += car(a, b, c, d, e);
+    else if (k === "arrow") fg += `<path d="${a}" fill="none" stroke="${COL[b]}" stroke-width="4" stroke-linecap="round" ${b === "you" ? 'stroke-dasharray="2 9"' : ""} marker-end="url(#m${b})"/>`;
+    else if (k === "stop") fg += oct(a, b);
+    else if (k === "light") fg += `<rect x="${a - 9}" y="${b - 22}" width="18" height="44" rx="5" fill="#1b2733"/><circle cx="${a}" cy="${b - 13}" r="5" fill="${c === "r" ? "#ff4d42" : "#5a2620"}"/><circle cx="${a}" cy="${b}" r="5" fill="#5a4a14"/><circle cx="${a}" cy="${b + 13}" r="5" fill="${c === "g" ? "#3ddc84" : "#1f4a31"}"/>`;
+    else if (k === "ped") fg += `<circle cx="${a}" cy="${b}" r="7" fill="#7a3ff2" stroke="#fff" stroke-width="2"/>`;
+    else if (k === "bike") fg += `<circle cx="${a - 7}" cy="${b}" r="5" fill="none" stroke="#7a3ff2" stroke-width="3"/><circle cx="${a + 7}" cy="${b}" r="5" fill="none" stroke="#7a3ff2" stroke-width="3"/>`;
+    else if (k === "img") { const [w, h] = IMG[c] || [1, 1], f = d / Math.max(w, h), iw = w * f, ih = h * f; fg += `<image href="img/${c}.svg" x="${(a - iw / 2).toFixed(1)}" y="${(b - ih / 2).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"/>`; }
+    else if (k === "emoji") fg += `<text x="${a}" y="${b + d * .35}" font-size="${d}" text-anchor="middle">${c}</text>`;
+    else if (k === "sign") fg += sign(a, b, c, d, e, it[6], it[7]);
+    else if (k === "cap" && c) { let ls = [c]; if (c.length > 13 && c.includes(" ")) { const w = c.split(" "); let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(" ").length - c.length / 2); if (d < bd) { bd = d; best = i; } } ls = [w.slice(0, best).join(" "), w.slice(best).join(" ")]; } fg += ls.map((t, i) => `<text x="${a}" y="${b + i * 12}" font-size="10.5" font-weight="600" fill="#1b2733" text-anchor="middle" font-family="sans-serif">${t}</text>`).join(""); }
+    else if (k === "biglight") fg += biglight(a, b);
+    else if (k === "txt" && full) fg += `<text x="${a}" y="${b}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif" stroke="#0009" stroke-width="3" paint-order="stroke">${c}</text>`;
+  }
+  const mk = (id, c) => `<marker id="m${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="Dibujo de la situación vista desde arriba"><defs>${mk("you", COL.you) + mk("other", COL.other) + mk("w", W) + mk("k", "#111")}</defs>${bg}${fg}</svg>`;
+}
+
+/* ---------- Navegación ---------- */
+const VIEWS = { welcome, home, quiz: quizStart, gloss, prog };
+function go(v, arg) {
+  pop.hidden = true; if ("speechSynthesis" in window) speechSynthesis.cancel();
+  nav.hidden = v === "welcome" || v === "lesson";
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  view.onclick = null; (v === "lesson" ? lessonStart : VIEWS[v])(arg); window.scrollTo(0, 0);
+}
+nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.v); });
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-say]"); if (s) { speak(s.dataset.say); return; }
+  if (e.target.closest(".pop .x")) { pop.hidden = true; return; }
+  const g = e.target.closest(".g"); if (g) { showTerm(g.dataset.g); return; }
+  if (!e.target.closest(".pop")) pop.hidden = true;
+});
+
+/* ---------- Bienvenida ---------- */
+function welcome() {
+  view.innerHTML = `
+  <p class="mut sm">Get Your Driver License · Florida</p>
+  <h1>Aprenda a manejar de verdad y pase el examen</h1>
+  <p class="mut">Lecciones de 3 minutos, con dibujos y explicadas en español. El examen es en inglés: aquí lo practica en inglés hasta que le salga fácil.</p>
+  <form class="card" id="f">
+    <label for="n">¿Cómo se llama?</label>
+    <input id="n" type="text" autocomplete="given-name" required maxlength="60">
+    <label for="e">Su correo</label>
+    <input id="e" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+    <p class="sm mut">Con su nombre y correo guardamos su avance y le damos su reporte después de cada práctica. En esta versión de prueba se guardan solo en este teléfono.</p>
+    <button class="btn">Empezar mi ruta</button>
+  </form>
+  <p class="sm mut">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV. Las imágenes de las señales son las oficiales del gobierno federal (FHWA, Standard Highway Signs), de dominio público.</p>`;
+  $("#f").addEventListener("submit", e => { e.preventDefault(); S.user = { name: $("#n").value.trim(), email: $("#e").value.trim(), since: Date.now() }; save(); askExp(); });
+}
+
+/* ---------- Mi ruta ---------- */
+const doneCount = () => CONCEPTS.filter(c => st(c.id).done).length;
+const knownCount = () => GLOSSARY.filter(g => S.w[g.en]).length;
+const allDone = () => doneCount() === CONCEPTS.length;
+const modOf = id => MODULES.find(m => m.ids.includes(id));
+// Quien no pasa la prueba rápida de lo básico no vuelve a ver la opción de saltarse cosas.
+const canSkip = m => !S.place[m.id] && S.place.m0 !== "fail";
+const canShortcut = m => S.place[m.id] !== "fail" && S.place.m0 !== "fail";
+function checkStamp() { const m = MODULES.find(x => !S.stamps[x.id] && x.ids.every(id => st(id).done)); if (!m) return null; S.stamps[m.id] = Date.now(); S.xp += 25; return m; }
+const stampEl = (m, cls = "") => `<div class="stamp ${S.stamps[m.id] ? "" : "off"} ${cls}"><div><b>${S.stamps[m.id] ? m.stamp.icon : "🔒"}</b><span>${esc(m.stamp.name)}</span></div></div>`;
+function stampHTML(m) {
+  if (!m) return "";
+  const n = Object.keys(S.stamps).length, fin = allDone();
+  return `<div class="card" style="text-align:center"><h3 style="margin-top:0">Etapa completada · sello ${n} de ${MODULES.length}</h3><div style="display:grid;place-items:center;margin:8px 0">${stampEl(m, "new")}</div><h2>${esc(m.t.es)}</h2><p>${esc(m.stamp.msg)}</p><div class="gain" style="margin:0">+25 millas de regalo</div>${fin ? `<p style="margin:12px 0 0"><b>Y con este sello… ¡terminó todo!</b> Tiene un certificado esperándolo.</p>` : ""}</div>`;
+}
+function home() {
+  const dn = doneCount(), total = CONCEPTS.length, lv = levelOf(S.xp), sk = streakNow();
+  const nextIdx = CONCEPTS.findIndex(c => !st(c.id).done);
+  const due = CONCEPTS.filter(c => { const s = st(c.id); return s.done && s.seen && s.due <= Date.now() && s.box < 4; }).length;
+  let today;
+  if (doneToday()) today = ["✅ Ya cumplió por hoy", sk > 1 ? `Lleva ${sk} días seguidos. Si quiere, haga una más.` : "Vuelva mañana para empezar su racha. Si quiere, haga una más."];
+  else if (sk > 0) today = [`🔥 No pierda su racha de ${sk} día${sk > 1 ? "s" : ""}`, "Una lección de 3 minutos y queda cumplido el día."];
+  else if (!dn) today = ["👋 Empiece por aquí", "Su primera lección dura 3 minutos. No necesita saber nada antes."];
+  else today = ["Hoy toca una lección", "Tres minutos y avanza una parada más."];
+  const cta = nextIdx >= 0 ? `<button class="btn" data-les="${CONCEPTS[nextIdx].id}">${dn ? "Seguir" : "Empezar"}: ${esc(CONCEPTS[nextIdx].t.es)}</button>` : `<button class="btn" data-go="quiz">Practicar para mantenerlo</button>`;
+  view.innerHTML = `
+  <p class="mut sm">Get Your Driver License · Florida</p>
+  <h1>Hola, ${first()}</h1>
+  <div class="stats">
+    <div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div>
+    <div class="stat"><b>${S.xp}</b><span>millas</span></div>
+    <div class="stat"><b>${dn}/${total}</b><span>lecciones</span></div>
+  </div>
+  <div class="card"><div class="row"><b>${lv.name}</b><span class="mut sm" style="text-align:right">${lv.next ? `faltan ${lv.left} millas para «${lv.next}»` : "nivel máximo"}</span></div><div class="bar gold" style="margin-bottom:0"><i style="width:${lv.pct}%"></i></div></div>
+  <div class="card"><h2>${today[0]}</h2><p class="mut">${today[1]}</p>${cta}
+    ${due && dn ? `<div style="height:10px"></div><button class="btn sec" data-go="quiz">Repasar ${due} tema${due > 1 ? "s" : ""} que toca${due > 1 ? "n" : ""} hoy</button>` : ""}</div>
+  <div class="card"><div class="row"><b>Sus sellos</b><span class="mut sm" style="text-align:right">${Object.keys(S.stamps).length} de ${MODULES.length} etapas</span></div><div class="stamps">${MODULES.map(m => stampEl(m)).join("")}</div>${allDone() ? `<div style="height:12px"></div><button class="btn" data-cert>🎓 Ver mi certificado</button>` : `<p class="sm mut" style="margin:10px 0 0">Cada etapa que termina le da un sello. Con todos, recibe su certificado.</p>`}</div>
+  <div class="card"><div class="row"><b>🔤 Palabras del examen</b><span class="mut sm" style="text-align:right">${knownCount()} de ${GLOSSARY.length} aprendidas</span></div><div class="bar"><i style="width:${knownCount() / GLOSSARY.length * 100}%"></i></div><button class="btn sec" data-go="gloss">Estudiar palabras</button></div>
+  ${MODULES.map(m => { const cs = m.ids.map(byId), d = cs.filter(c => st(c.id).done).length; return `<h3>${esc(m.t.es)} · ${d}/${cs.length}</h3><p class="sm mut">${esc(m.intro)}</p>${cs.length - d >= 2 && canSkip(m) ? `<button class="chip" data-place="${m.id}" style="margin-bottom:10px">⚡ Ya sé esto: prueba rápida</button>` : ""}<div class="bar"><i style="width:${d / cs.length * 100}%"></i></div>
+  <div class="path">${cs.map((c, i) => { const dn1 = st(c.id).done, now = CONCEPTS.indexOf(c) === nextIdx, lock = !dn1 && !now; return `<button class="st ${dn1 ? "done" : now ? "now" : "lock"}" ${lock ? "disabled" : `data-les="${c.id}"`}><span class="n">${dn1 ? "✓" : lock ? "🔒" : i + 1}</span><span class="tt">${esc(c.t.es)}<small>${esc(c.t.en)}${dn1 ? " · " + LVL[level(c.id)] : now ? " · 3 minutos" : ""}</small></span></button>`; }).join("")}</div>`; }).join("")}
+  <div class="path"><button class="st ${dn === total ? "now" : "lock"}" ${dn ? `data-go="quiz"` : "disabled"}><span class="n">🏁</span><span class="tt">Práctica<small>${dn ? "Solo de lo que le falta afianzar; lo que ya domina no se repite" : "Se abre al terminar su primera lección"}</small></span></button></div>
+  <h3>Idioma de las preguntas</h3>
+  <div class="chips"><button class="chip ${both() ? "on" : ""}" data-lang="both">Inglés + español</button><button class="chip ${both() ? "" : "on"}" data-lang="en">Solo inglés (como el examen)</button></div>`;
+  view.onclick = e => {
+    const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les);
+    const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
+    const pl = e.target.closest("[data-place]"); if (pl) return placeStart(pl.dataset.place);
+    if (e.target.closest("[data-cert]")) return certificate();
+    const la = e.target.closest("[data-lang]"); if (la) { S.lang = la.dataset.lang; save(); home(); }
+  };
+}
+function level(id) { const s = st(id); if (!s.seen) return 0; if (s.box <= 1) return 1; if (s.box <= 2) return 2; return 3; }
+const LVL = ["Sin practicar", "Hay que reforzar", "Va mejorando", "Dominado"];
+
+/* ---------- Prueba rápida: saltarse lo que ya sabe ---------- */
+let P = null;
+function askExp() {
+  nav.hidden = true;
+  view.innerHTML = `<h1>${first()}, ¿ha manejado antes?</h1><p class="mut">Así no le hacemos estudiar lo que ya sabe.</p>
+  <button class="item" data-x="no"><span class="tt">Nunca<small>Empiezo desde cero</small></span><span class="mut">›</span></button>
+  <button class="item" data-x="otro"><span class="tt">Sí, en otro país<small>Sé manejar, pero no conozco las reglas de aquí</small></span><span class="mut">›</span></button>
+  <button class="item" data-x="usa"><span class="tt">Sí, en Estados Unidos<small>Solo me falta pasar el examen</small></span><span class="mut">›</span></button>`;
+  view.onclick = e => {
+    const b = e.target.closest("[data-x]"); if (!b) return; S.user.exp = b.dataset.x; save();
+    if (b.dataset.x === "no") return go("home");
+    view.innerHTML = `<h1>Entonces vamos más rápido</h1><p>Haga una prueba corta de ${MODULES[0].ids.length} preguntas sobre lo básico. Lo que responda bien <b>se lo saltamos</b>; solo le explicamos lo que le falte.</p><p class="mut sm">Puede hacer lo mismo en cada etapa con el botón «Ya sé esto».</p><button class="btn" data-p>Hacer la prueba rápida</button><div style="height:10px"></div><button class="btn sec" data-h>Prefiero ver todo desde el principio</button>`;
+    view.onclick = e2 => { if (e2.target.closest("[data-p]")) return placeStart("m0"); if (e2.target.closest("[data-h]")) go("home"); };
+    window.scrollTo(0, 0);
+  };
+}
+function placeStart(mid) {
+  const m = MODULES.find(x => x.id === mid);
+  P = { m, ids: m.ids.filter(id => !st(id).done), i: 0, ok: [], bad: [], lock: false }; nav.hidden = true; pop.hidden = true; placeShow();
+}
+function placeShow() {
+  if (P.i >= P.ids.length) return placeDone();
+  const c = byId(P.ids[P.i]), q = c.q[1], order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
+  P.lock = false;
+  view.innerHTML = `<div class="fade"><div class="row"><span class="sm mut">Prueba rápida · ${P.i + 1} de ${P.ids.length}</span><button class="chip" style="flex:none" data-quit>Terminar</button></div>
+  <div class="bar"><i style="width:${P.i / P.ids.length * 100}%"></i></div>
+  <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
+  ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
+  <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div>
+  <button class="btn sec" data-idk>No la sé: explíquenmela después</button></div>`;
+  window.scrollTo(0, 0);
+  const next = () => { P.i++; placeShow(); };
+  view.onclick = e => {
+    if (P.lock) return;
+    if (e.target.closest("[data-quit]")) return placeDone();
+    if (e.target.closest("[data-idk]")) { P.bad.push(c.id); return next(); }
+    if (e.target.closest(".g")) return;
+    const b = e.target.closest(".opt"); if (!b) return;
+    const k = +b.dataset.k, right = k === q.a; P.lock = true;
+    (right ? P.ok : P.bad).push(c.id);
+    view.querySelectorAll(".opt").forEach(o => { o.disabled = true; const ok = +o.dataset.k; if (ok === q.a) o.classList.add("ok"); else if (ok === k) o.classList.add("bad"); });
+    setTimeout(next, right ? 500 : 1100);
+  };
+}
+function placeDone() {
+  nav.hidden = false;
+  const total = P.ids.length, n = P.ok.length, pass = total > 0 && n / total >= .8;   // lo que no respondió cuenta como no sabido
+  S.place[P.m.id] = pass ? "pass" : "fail";
+  // Solo quien pasa se salta lecciones: con menos de 80%, los aciertos pueden ser suerte.
+  if (pass) P.ok.forEach(id => { const s = st(id); s.done = true; s.skip = true; s.seen++; s.ok++; s.box = 3; s.due = Date.now() + 7 * DAY; });
+  const xp = pass ? n * 5 : 5, up = gain(xp), newDay = n + P.bad.length >= 3 ? touchStreak() : false, stamp = checkStamp(); save();
+  const left = P.m.ids.filter(id => !st(id).done), li = ids => `<ul class="cl">${ids.map(id => `<li>${esc(byId(id).t.es)}</li>`).join("")}</ul>`;
+  view.innerHTML = pass ? `<div class="cele"><span class="em">⚡</span><h1>Se saltó ${n} ${n > 1 ? "lecciones" : "lección"}</h1><div class="gain">+${xp} millas</div>
+    <p>${n} de ${total} correctas. ${left.length ? "No le vamos a hacer estudiar lo que ya sabe: solo le explicamos lo que falta." : "Ya sabe todo lo de esta etapa. Pasamos a la siguiente."}</p></div>
+  ${stampHTML(stamp)}
+  ${up ? `<div class="box ok"><b class="h">Subió de nivel</b>Ahora es <b>${esc(up)}</b>.</div>` : ""}
+  <div class="box ok"><b class="h">Esto ya lo sabe</b>${li(P.ok)}</div>
+  ${left.length ? `<h3>Esto se lo explicamos (${left.length} ${left.length > 1 ? "lecciones" : "lección"} de 3 minutos)</h3><div class="card">${li(left)}</div>` : ""}
+  <button class="btn" data-h>Seguir con mi ruta</button>`
+  : `<div class="cele"><span class="em">🌱</span><h1>Vamos desde el principio</h1><div class="gain">+${xp} millas por intentarlo</div>
+    <p>Acertó ${n} de ${total}. Para saltarse esta etapa hacía falta 80%.</p></div>
+  <div class="card"><p><b>No pasa nada, y de hecho es lo mejor.</b> Esta etapa es la base de todo lo demás: se la explicamos paso a paso, con dibujos, en lecciones de 3 minutos.</p><p class="mut" style="margin:0">Lo que ya sabe le va a salir fácil y rápido.</p></div>
+  <button class="btn" data-h>Empezar mi ruta</button>`;
+  view.onclick = e => { if (e.target.closest("[data-h]")) go("home"); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Certificado ---------- */
+function certificate() {
+  nav.hidden = false; pop.hidden = true;
+  const last = Math.max(...Object.values(S.stamps)), d = new Date(last).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+  view.innerHTML = `<div class="cele noprint" style="padding-bottom:0"><span class="em">🎓</span><h1>¡Lo logró, ${first()}!</h1>
+    <p>Completó todas las etapas. Oficialmente sabe más reglas de tránsito que mucha gente que ya tiene licencia.</p></div>
+  <div class="cert">
+    <small style="letter-spacing:.14em;text-transform:uppercase">Get Your Driver License · Florida</small>
+    <h2>Certificado</h2>
+    <small>de que se lo tomó en serio</small>
+    <p style="margin:16px 0 0">Se reconoce a</p>
+    <div class="nm">${esc(S.user.name)}</div>
+    <p style="margin:6px 0 0">por completar las <b>${CONCEPTS.length} lecciones</b>, ${knownCount() ? `ganarse <b>${S.xp} millas</b> y aprender <b>${knownCount()} palabras</b> del examen` : `y ganarse <b>${S.xp} millas</b>`}, sin saltarse un solo PARE.</p>
+    <div class="stamps" style="justify-content:center;margin:18px 0 0">${MODULES.map(m => stampEl(m)).join("")}</div>
+    <div class="sig">Diego Herrera</div>
+    <small>Creador de Get Your Driver License · ${d}</small>
+    <small style="margin-top:16px">Este certificado no es una licencia ni un documento oficial, y no sirve para manejar. No se lo muestre a un policía. Sirve para presumir, para la nevera y para recordarle que ya está listo para el examen de verdad.</small>
+  </div>
+  <button class="btn noprint" data-print>Guardar o imprimir mi certificado</button><p class="sm mut noprint" style="text-align:center;margin:8px 0 10px">Si el botón no abre nada, tómele una captura de pantalla.</p>
+  <button class="btn sec noprint" data-h>Volver a mi ruta</button>
+  <p class="sm mut noprint" style="margin-top:12px">Ahora sí: saque su cita y vaya por la licencia de verdad. Siga practicando de vez en cuando para llegar fresco.</p>`;
+  view.onclick = e => { if (e.target.closest("[data-print]")) return window.print(); if (e.target.closest("[data-h]")) go("home"); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Lección por pasos ---------- */
+let L = null;
+function lessonStart(id) {
+  const c = byId(id);
+  L = { c, x: LESSON[id], step: 0, xp: 0, right: 0, review: st(id).done, steps: ["hook", "explain", "tip", "words", "q0", "q1", "done"] };
+  lessonShow();
+}
+function lessonShow() {
+  const { c, x } = L, name = L.steps[L.step], n = L.steps.length - 1;
+  const head = `<div class="row"><span class="sm mut">${esc(c.t.es)}</span><button class="chip" style="flex:none" data-quit>Salir</button></div><div class="steps">${L.steps.slice(0, n).map((_, k) => `<i class="${k <= L.step ? "on" : ""}"></i>`).join("")}</div>`;
+  const cont = t => `<button class="btn" data-next>${t || "Continuar"}</button>`;
+  let h = "";
+  if (name === "hook") {
+    const order = shuffle([0, 1, 2]);
+    h = `<h3 style="margin-top:0">Imagine esta situación</h3>${sceneSVG(x.scene)}<p class="q">${esc(x.hook.q)}</p><p class="sm mut">Todavía no se lo hemos explicado: responda lo que usted haría. No cuenta para su puntaje.</p>
+    <div id="opts">${order.map(k => `<button class="opt" data-hk="${k}">${esc(x.hook.o[k])}</button>`).join("")}</div><div id="fb"></div>`;
+  } else if (name === "explain") {
+    h = `<h3 style="margin-top:0">La regla</h3>${sceneSVG(x.sceneFull || x.scene, true)}<div class="card"><p>${esc(c.rule.es)}</p></div>
+    <div class="box why"><b class="h">¿Por qué existe esta regla?</b>${esc(c.why.es)}</div>
+    <h3>Así lo dice el examen</h3><div class="card"><div class="row" style="align-items:flex-start"><p style="margin:0">${gl(c.rule.en)}</p><button class="say" style="flex:none" data-say="${esc(c.rule.en)}" aria-label="Oír en inglés">🔊</button></div><p class="sm mut" style="margin:8px 0 0">Toque las palabras subrayadas para ver qué significan.</p></div>${cont()}`;
+  } else if (name === "tip") {
+    h = `<div class="tip"><small>Para que no se le olvide</small>${esc(x.tip)}</div>
+    <h3>Otro ejemplo</h3><div class="card"><p style="margin:0">${esc(c.sit.es)}</p></div>
+    ${c.world ? `<div class="box warn"><b class="h">🌎 Ojo si usted manejaba en otro país</b>${esc(c.world)}</div>` : ""}${cont()}`;
+  } else if (name === "words") {
+    const terms = GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en), "i").test(c.rule.en + " " + c.q.map(q => q.en).join(" "))).filter(g => !S.w[g.en]).slice(0, 6);
+    if (!terms.length || L.fast) { L.step++; return lessonShow(); }
+    h = `<h3 style="margin-top:0">Palabras del examen</h3><p class="mut">Van a salir en las preguntas que siguen. Si ya conoce una, márquela y no se la volvemos a mostrar.</p>
+    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row"><div><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("Estoy listo: a las preguntas")}`;
+  } else if (name === "q0" || name === "q1") {
+    const vi = name === "q0" ? 0 : 2, q = c.q[vi];
+    const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
+    L.vi = vi;
+    h = `<h3 style="margin-top:0">Ahora como en el examen · ${name === "q0" ? 1 : 2} de 2</h3>
+    <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
+    ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
+    <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div><div id="fb"></div>`;
+  } else return lessonDone();
+  view.innerHTML = `<div class="fade">${head}${h}</div>`;
+  view.onclick = e => {
+    if (e.target.closest("[data-quit]")) return go("home");
+    if (e.target.closest("[data-fast]")) { L.fast = true; L.step = L.steps.indexOf("q0"); lessonShow(); window.scrollTo(0, 0); return; }
+    const kw = e.target.closest("[data-know]"); if (kw) { S.w[kw.dataset.know] = 1; save(); kw.textContent = "✓ No se la volvemos a mostrar"; kw.classList.add("on"); kw.disabled = true; return; }
+    if (e.target.closest("[data-next]")) { L.step++; lessonShow(); window.scrollTo(0, 0); return; }
+    if (e.target.closest(".g")) return;
+    const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    if (b.dataset.hk !== undefined) {
+      const k = +b.dataset.hk, right = k === 0;
+      view.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (+o.dataset.hk === 0) o.classList.add("ok"); else if (o === b) o.classList.add("bad"); });
+      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "why"}"><b class="h">${right ? "Buena intuición" : "Casi todos responden eso la primera vez"}</b>${right ? "Eso es lo correcto. Ahora vea por qué." : "No pasa nada: para eso es esta lección. Vea cómo es y por qué."}</div>${right && canShortcut(modOf(c.id)) ? `<button class="btn" data-fast>Ya lo sabía: ir directo a las preguntas</button><div style="height:10px"></div><button class="btn sec" data-next>Ver la explicación de todos modos</button>` : cont("Ver la explicación")}`;
+    } else {
+      const k = +b.dataset.k, q = c.q[L.vi], s = st(c.id), right = k === q.a;
+      view.querySelectorAll(".opt").forEach(o => { o.disabled = true; const ok = +o.dataset.k; if (ok === q.a) o.classList.add("ok"); else if (ok === k) o.classList.add("bad"); });
+      s.seen++; if (right) { s.ok++; L.right++; L.xp += XP_RIGHT; } else { s.bad++; }
+      save();
+      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? pick(CHEERS) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${right ? "+" + XP_RIGHT + " millas" : "Recuerde: " + esc(x.tip)}</div>${!right && L.fast ? `<div class="card"><p style="margin:0">${esc(c.rule.es)}</p></div><div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div>` : ""}${cont(L.step === L.steps.length - 2 ? "Terminar la lección" : "Siguiente")}`;
+    }
+    $("#fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+}
+function lessonDone() {
+  const { c } = L, s = st(c.id), nx = CONCEPTS.find(k => k !== c && !st(k.id).done);
+  const firstTime = !s.done; s.done = true;
+  if (firstTime) { s.box = L.right === 2 ? (L.fast ? 3 : 2) : L.right === 1 ? 1 : 0; s.due = Date.now() + GAPS[s.box] * DAY || Date.now() + DAY; s.v = 0; }
+  const total = (firstTime ? XP_LESSON : 3) + L.xp, up = gain(total), newDay = touchStreak(), sk = streakNow(), dn = doneCount(), stamp = checkStamp();
+  save();
+  const msg = L.right === 2 ? "Las dos preguntas bien, a la primera." : L.right === 1 ? "Una de dos. Esta idea le va a volver a salir en la práctica para afianzarla." : "Esta costó. Tranquilo: le va a volver a salir en la práctica, preguntada de otra forma.";
+  view.innerHTML = `<div class="cele"><span class="em">${L.right === 2 ? "🎉" : "👍"}</span><h1>${firstTime ? "¡Lección terminada!" : "Repaso hecho"}</h1><div class="gain">+${total} millas</div>
+    <p>${msg}</p></div>
+  ${stampHTML(stamp)}
+  ${up ? `<div class="box ok"><b class="h">Subió de nivel</b>Ahora es <b>${esc(up)}</b>.</div>` : ""}
+  ${newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>${sk > 1 ? "No rompió la racha. Así es como se aprende: un poco cada día." : "Hoy empezó su racha. Vuelva mañana para que no se apague."}</div>` : ""}
+  <div class="card"><div class="row"><b>${dn} de ${CONCEPTS.length} lecciones</b><span class="mut sm" style="text-align:right">${dn === CONCEPTS.length ? "¡Ruta completa!" : `le faltan ${CONCEPTS.length - dn}`}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${dn / CONCEPTS.length * 100}%"></i></div></div>
+  ${allDone() ? `<button class="btn" data-cert>🎓 Ver mi certificado</button><div style="height:10px"></div>` : ""}${nx ? `<button class="btn ${allDone() ? "sec" : ""}" data-les="${nx.id}">Siguiente: ${esc(nx.t.es)}</button>` : `<button class="btn" data-go="quiz">Ir a la práctica</button>`}
+  <div style="height:10px"></div><button class="btn sec" data-go="home">Volver a mi ruta</button>`;
+  view.onclick = e => { if (e.target.closest("[data-cert]")) return certificate(); const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Práctica con repaso espaciado (solo de lo ya aprendido) ---------- */
+let Q = null;
+const nextVar = c => { const s = st(c.id); s.v = (s.v + 1) % c.q.length; return s.v; };
+function buildSession(all) {
+  const now = Date.now(), done = CONCEPTS.filter(c => st(c.id).done);
+  // Lo que ya domina (nivel 3 o más) no se vuelve a preguntar hasta que le toque su repaso.
+  const pool = shuffle(all ? done : done.filter(c => st(c.id).box < 3 || st(c.id).due <= now)).sort((a, b) => st(a.id).box - st(b.id).box);
+  const list = pool.map(c => ({ id: c.id, v: nextVar(c), retry: false }));
+  for (let k = 0; list.length < Math.min(SESSION_N, pool.length * 2); k++) { const c = byId(list[k].id); list.push({ id: c.id, v: nextVar(c), retry: false }); }
+  return list.slice(0, SESSION_N);
+}
+function quizStart(all) {
+  if (!doneCount()) {
+    view.innerHTML = `<h1>Practicar</h1><div class="card"><h2>Primero una lección</h2><p class="mut">La práctica le pregunta solo lo que ya aprendió, para que no tenga que adivinar. Haga su primera lección y vuelva.</p><button class="btn" data-go="home">Ir a mi ruta</button></div>`;
+    view.onclick = e => { if (e.target.closest("[data-go]")) go("home"); }; return;
+  }
+  const list = buildSession(all === true);
+  if (!list.length) {
+    const nx = CONCEPTS.find(c => !st(c.id).done);
+    view.innerHTML = `<div class="cele"><span class="em">😎</span><h1>Hoy no hay nada que repasar</h1><p>Ya domina todo lo que ha visto, y no lo vamos a poner a repetirlo. Se lo volvemos a preguntar dentro de unos días, solo para que no se le olvide.</p></div>
+    ${nx ? `<button class="btn" data-les="${nx.id}">Seguir con: ${esc(nx.t.es)}</button><div style="height:10px"></div>` : ""}<button class="btn sec" data-all>Quiero practicar de todos modos</button>`;
+    view.onclick = e => { const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); if (e.target.closest("[data-all]")) quizStart(true); }; return;
+  }
+  Q = { list, i: 0, res: {}, ok: 0, n: 0, retried: {} }; nav.hidden = true; quizShow();
+}
+function quizShow() {
+  const it = Q.list[Q.i], c = byId(it.id), q = c.q[it.v];
+  const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
+  view.innerHTML = `<div class="fade">
+  <div class="row"><span class="sm mut">Pregunta ${Q.i + 1} de ${Q.list.length}${it.retry ? " · segunda oportunidad" : ""}</span><button class="chip" style="flex:none" data-quit>Salir</button></div>
+  <div class="bar"><i style="width:${Q.i / Q.list.length * 100}%"></i></div>
+  <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
+  ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
+  <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div><div id="fb"></div></div>`;
+  view.onclick = e => {
+    if (e.target.closest("[data-quit]")) { Q.n ? finish() : go("home"); return; }   // al salir se guarda lo respondido
+    if (e.target.closest("[data-next]")) { Q.i++; Q.i < Q.list.length ? quizShow() : finish(); window.scrollTo(0, 0); return; }
+    if (e.target.closest(".g")) return;
+    const b = e.target.closest(".opt"); if (b && !b.disabled) answer(+b.dataset.k);
+  };
+}
+function answer(k) {
+  const it = Q.list[Q.i], c = byId(it.id), q = c.q[it.v], s = st(c.id), right = k === q.a;
+  view.querySelectorAll(".opt").forEach(b => { b.disabled = true; const bk = +b.dataset.k; if (bk === q.a) b.classList.add("ok"); else if (bk === k) b.classList.add("bad"); });
+  s.seen++; Q.n++;
+  const r = Q.res[c.id] || (Q.res[c.id] = { ok: 0, n: 0 }); r.n++;
+  if (right) { s.ok++; r.ok++; Q.ok++; if (!it.retry) s.box = Math.min(4, s.box + 1); s.due = Date.now() + (GAPS[s.box] || 1) * DAY; }
+  else {
+    s.bad++; s.box = 0; s.due = Date.now() + DAY;
+    if (!Q.retried[c.id]) { Q.retried[c.id] = true; Q.list.splice(Math.min(Q.i + 4, Q.list.length), 0, { id: c.id, v: nextVar(c), retry: true }); }
+  }
+  save();
+  $("#fb").innerHTML = `
+  <div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? (it.retry ? "¡Ahora sí!" : pick(CHEERS)) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${esc(c.rule.es)}</div>
+  ${right ? "" : `<div class="tip" style="font-size:18px"><small>Recuerde</small>${esc(LESSON[c.id].tip)}</div><div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div><p class="sm mut">Le vamos a dar otra oportunidad con esta idea más adelante, preguntada de otra forma.</p>`}
+  <button class="btn" data-next>${Q.i + 1 < Q.list.length ? "Siguiente" : "Ver mi reporte"}</button>`;
+  $("#fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+/* ---------- Reporte ---------- */
+function finish() {
+  const prev = S.hist[S.hist.length - 1] || null, pct = Math.round(Q.ok / Q.n * 100);
+  const h = { t: Date.now(), n: Q.n, ok: Q.ok, res: Q.res };
+  h.xp = XP_QUIZ + Q.ok * XP_RIGHT; h.up = gain(h.xp); h.newDay = touchStreak(); h.record = pct > S.best && S.hist.length > 0; if (pct > S.best) S.best = pct;
+  S.hist.push(h); if (S.hist.length > 60) S.hist.shift(); save();
+  nav.hidden = false; report(h, prev, true);
+}
+function feedback(h, prev) {
+  const pct = Math.round(h.ok / h.n * 100), ids = Object.keys(h.res).filter(byId);
+  const good = ids.filter(id => h.res[id].ok === h.res[id].n), weak = ids.filter(id => h.res[id].ok < h.res[id].n);
+  const was = id => prev && prev.res[id] && prev.res[id].ok < prev.res[id].n;
+  const fixed = good.filter(was), still = weak.filter(was), pp = prev ? Math.round(prev.ok / prev.n * 100) : null;
+  let trend = "Esta es su primera práctica: desde aquí medimos su avance.";
+  if (pp !== null) trend = pct > pp ? `Va mejorando: la vez pasada sacó ${pp}% y hoy ${pct}%.` : pct < pp ? `La vez pasada sacó ${pp}% y hoy ${pct}%. Un día más flojo es normal: lo importante es que volvió.` : `Mantuvo su ${pct}% de la vez pasada.`;
+  const all = doneCount() === CONCEPTS.length, mast = CONCEPTS.filter(c => level(c.id) === 3).length;
+  let ready;
+  if (!all) ready = pct >= 80 ? "Va muy bien con lo que ha visto. Siga con la próxima lección de su ruta." : "Repase los temas de abajo y siga con su ruta: en cada práctica van a volver a salir.";
+  else if (pct >= 80 && pp !== null && pp >= 80 && mast >= CONCEPTS.length - 1) ready = "Ya domina este módulo. Un repaso corto por semana y lo mantiene.";
+  else if (pct >= 80) ready = "Pasaría esta parte del examen. Para confirmar que no fue suerte, practique otra vez mañana: saldrán las mismas ideas preguntadas de otra forma.";
+  else ready = "Todavía no para el examen en este tema, pero ya sabe exactamente qué repasar. Relea los temas de abajo y practique mañana.";
+  return { pct, good, weak, fixed, still, trend, ready };
+}
+const names = ids => ids.map(id => byId(id).t.es);
+function report(h, prev, fresh) {
+  const f = feedback(h, prev), sk = streakNow();
+  const li = ids => `<ul class="cl">${ids.map(id => `<li><a href="#" data-les="${id}" style="color:inherit">${esc(byId(id).t.es)}</a> <span class="mut sm">(${esc(byId(id).t.en)})</span></li>`).join("")}</ul>`;
+  const onlyGood = f.good.filter(id => !f.fixed.includes(id));
+  view.innerHTML = `
+  ${fresh ? `<div class="cele" style="padding-bottom:0"><span class="em">${f.pct >= 80 ? "🏆" : "💪"}</span></div>` : ""}
+  <p class="mut sm">${new Date(h.t).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })}</p>
+  <h1>${fresh ? `Su reporte, ${first()}` : "Reporte"}</h1>
+  <div class="card"><div class="row"><div class="big">${f.pct}%</div>${fresh && h.xp ? `<div style="text-align:right"><span class="gain" style="margin:0">+${h.xp} millas</span></div>` : ""}</div><p class="mut" style="margin-top:8px">${h.ok} de ${h.n} correctas. El examen real se pasa con 80%.</p><p style="margin:0"><b>${f.trend}</b></p></div>
+  ${fresh && h.record ? `<div class="box ok"><b class="h">Nuevo récord personal</b>${f.pct}% es su mejor práctica hasta hoy.</div>` : ""}
+  ${fresh && h.up ? `<div class="box ok"><b class="h">Subió de nivel</b>Ahora es <b>${esc(h.up)}</b>.</div>` : ""}
+  ${fresh && h.newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>Día cumplido.</div>` : ""}
+  ${f.fixed.length ? `<div class="box ok"><b class="h">Esto lo corrigió</b>La vez pasada lo falló y hoy lo respondió bien:${li(f.fixed)}</div>` : ""}
+  ${onlyGood.length ? `<h3>Lo que hizo bien</h3><div class="card">${li(onlyGood)}</div>` : ""}
+  ${f.weak.length ? `<h3>Lo que vamos a reforzar</h3><div class="card">${li(f.weak)}<p class="sm mut" style="margin:6px 0 0">Toque un tema para repasar la lección.${f.still.length ? ` Ya van dos veces con: ${esc(names(f.still).join(", "))}. Vamos a seguir trabajando en eso.` : ""}</p></div>` : ""}
+  <div class="box why"><b class="h">¿Qué sigue?</b>${f.ready}</div>
+  <button class="btn" data-mail>Enviarme este reporte por correo</button><div style="height:10px"></div>
+  <button class="btn sec" data-home>${fresh ? "Volver a mi ruta" : "Volver"}</button>`;
+  view.onclick = e => {
+    const l = e.target.closest("[data-les]"); if (l) { e.preventDefault(); return go("lesson", l.dataset.les); }
+    if (e.target.closest("[data-home]")) return go(fresh ? "home" : "prog");
+    if (e.target.closest("[data-mail]")) {
+      const lines = [`Hola ${S.user.name}:`, "", `Práctica del ${new Date(h.t).toLocaleDateString("es")}`, `Resultado: ${f.pct}% (${h.ok} de ${h.n}). El examen se pasa con 80%.`, f.trend, ""];
+      if (f.fixed.length) lines.push("Corrigió: " + names(f.fixed).join(", "), "");
+      if (onlyGood.length) lines.push("Hizo bien: " + names(onlyGood).join(", "), "");
+      if (f.weak.length) lines.push("Vamos a reforzar: " + names(f.weak).join(", "), "");
+      lines.push(f.ready);
+      location.href = `mailto:${encodeURIComponent(S.user.email)}?subject=${encodeURIComponent("Mi reporte — Get Your Driver License")}&body=${encodeURIComponent(lines.join("\n"))}`;
+    }
+  };
+}
+
+/* ---------- Glosario para estudiar ---------- */
+let GF = "all";
+const gmod = g => g.m || "m1";
+function gloss() {
+  const kn = knownCount(), miss = GLOSSARY.length - kn;
+  const fl = [["all", "Todas"], ...MODULES.map(m => [m.id, m.t.es.replace("Etapa cero: lo básico", "Etapa cero")]), ["miss", `Me faltan (${miss})`]];
+  const list = GLOSSARY.filter(g => GF === "all" || (GF === "miss" ? !S.w[g.en] : gmod(g) === GF)).sort((a, b) => a.en.localeCompare(b.en));
+  view.innerHTML = `<h1>Glosario</h1><p class="mut">Si conoce estas palabras, entiende las preguntas. Son las del examen, tal como salen.</p>
+  <div class="card"><div class="row"><b>${kn} de ${GLOSSARY.length} aprendidas</b>${miss ? "" : '<span class="sm mut" style="text-align:right">¡Todas!</span>'}</div><div class="bar"><i style="width:${kn / GLOSSARY.length * 100}%"></i></div><button class="btn" data-cards>Estudiar con tarjetas</button></div>
+  <div class="chips">${fl.map(([k, t]) => `<button class="chip ${GF === k ? "on" : ""}" data-f="${k}">${esc(t)}</button>`).join("")}</div>
+  <input type="search" id="gs" placeholder="Buscar en inglés o español" autocomplete="off">
+  <div id="gl">${list.map(g => `<div class="card" data-t="${esc((g.en + " " + g.es + " " + g.d).toLowerCase())}">
+    <div class="row"><div><b style="font-size:19px">${esc(g.en)}</b><br>${esc(g.es)}</div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div>
+    <p class="mut" style="margin:8px 0 6px">${esc(g.d)}</p>
+    <div class="row sm"><i>“${esc(g.x)}”</i><button class="say" style="flex:none" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></div>
+    <button class="chip ${S.w[g.en] ? "on" : ""}" style="margin-top:10px" data-know="${esc(g.en)}">${S.w[g.en] ? "✓ Ya la sé" : "Marcar: ya la sé"}</button></div>`).join("") || '<p class="mut">No hay palabras en este grupo.</p>'}</div>
+  <p class="mut sm" id="g0" hidden>No se encontró esa palabra.</p>`;
+  view.onclick = e => {
+    const f = e.target.closest("[data-f]"); if (f) { GF = f.dataset.f; return gloss(); }
+    if (e.target.closest("[data-cards]")) return cardsStart();
+    const k = e.target.closest("[data-know]"); if (k) { const w = k.dataset.know; if (S.w[w]) delete S.w[w]; else { S.w[w] = 1; } save(); k.classList.toggle("on", !!S.w[w]); k.textContent = S.w[w] ? "✓ Ya la sé" : "Marcar: ya la sé"; }
+  };
+  $("#gs").addEventListener("input", e => {
+    const v = e.target.value.trim().toLowerCase(); let n = 0;
+    view.querySelectorAll("#gl .card").forEach(c => { const m = c.dataset.t.includes(v); c.hidden = !m; if (m) n++; });
+    $("#g0").hidden = n > 0;
+  });
+}
+let K = null;
+function cardsStart() {
+  const inF = g => GF === "all" || GF === "miss" || gmod(g) === GF;
+  let pool = GLOSSARY.filter(g => inF(g) && !S.w[g.en]); const review = !pool.length; if (review) pool = GLOSSARY.filter(inF);
+  K = { list: shuffle(pool).slice(0, 10), i: 0, got: 0, review }; nav.hidden = true; cardShow();
+}
+function cardShow() {
+  if (K.i >= K.list.length) return cardsDone();
+  const g = K.list[K.i];
+  view.innerHTML = `<div class="fade"><div class="row"><span class="sm mut">Tarjeta ${K.i + 1} de ${K.list.length}${K.review ? " · repaso" : ""}</span><button class="chip" style="flex:none" data-quit>Salir</button></div>
+  <div class="bar"><i style="width:${K.i / K.list.length * 100}%"></i></div>
+  <div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:30px;font-weight:750;line-height:1.2">${esc(g.en)}</div><button class="say" style="margin-top:14px" data-say="${esc(g.en)}" aria-label="Oír">🔊</button>
+    <div id="back" hidden><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div style="font-size:22px;font-weight:650">${esc(g.es)}</div><p class="mut" style="margin:8px 0">${esc(g.d)}</p><p class="sm" style="margin:0"><i>“${esc(g.x)}”</i> <button class="say" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></p></div></div>
+  <p class="mut sm" id="ask" style="text-align:center">Piense qué significa antes de ver la respuesta.</p>
+  <button class="btn" data-flip>Ver qué significa</button>
+  <div id="ans" hidden><div class="row"><button class="btn sec" data-no>Todavía no</button><button class="btn" data-yes>Ya la sé</button></div></div></div>`;
+  view.onclick = e => {
+    if (e.target.closest("[data-quit]")) return cardsDone();
+    if (e.target.closest("[data-flip]")) { $("#back").hidden = false; $("#ans").hidden = false; $("#ask").hidden = true; e.target.closest("[data-flip]").hidden = true; return; }
+    if (e.target.closest("[data-yes]")) { if (!S.w[g.en]) { S.w[g.en] = 1; K.got++; } save(); K.i++; return cardShow(); }
+    if (e.target.closest("[data-no]")) { K.i++; cardShow(); }
+  };
+}
+function cardsDone() {
+  nav.hidden = false;
+  const up = K.got ? gain(K.got) : null, newDay = K.i >= 5 ? touchStreak() : false, kn = knownCount(); save();
+  view.innerHTML = `<div class="cele"><span class="em">${K.got ? "🎉" : "👍"}</span><h1>${K.got ? `${K.got} palabra${K.got > 1 ? "s" : ""} más` : "Repaso hecho"}</h1>${K.got ? `<div class="gain">+${K.got} millas</div>` : ""}<p>${K.got ? "Cada palabra que aprende es una pregunta del examen que ya entiende." : "Las que marcó «todavía no» le van a volver a salir."}</p></div>
+  ${up ? `<div class="box ok"><b class="h">Subió de nivel</b>Ahora es <b>${esc(up)}</b>.</div>` : ""}
+  ${newDay ? `<div class="box warn"><b class="h">🔥 ${streakNow()} día${streakNow() > 1 ? "s" : ""} seguido${streakNow() > 1 ? "s" : ""}</b>Día cumplido.</div>` : ""}
+  <div class="card"><div class="row"><b>${kn} de ${GLOSSARY.length} palabras</b><span class="mut sm" style="text-align:right">${GLOSSARY.length - kn ? `le faltan ${GLOSSARY.length - kn}` : "¡Todas!"}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${kn / GLOSSARY.length * 100}%"></i></div></div>
+  <button class="btn" data-more>Otras 10 tarjetas</button><div style="height:10px"></div><button class="btn sec" data-back>Volver al glosario</button>`;
+  view.onclick = e => { if (e.target.closest("[data-more]")) return cardsStart(); if (e.target.closest("[data-back]")) go("gloss"); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Progreso ---------- */
+function prog() {
+  const hs = S.hist.slice().reverse(), lv = levelOf(S.xp), sk = streakNow();
+  view.innerHTML = `<h1>Su progreso</h1>
+  <div class="stats"><div class="stat"><b>${lv.name}</b><span>${S.xp} millas</span></div><div class="stat"><b>🔥 ${sk}</b><span>días seguidos</span></div><div class="stat"><b>${S.best ? S.best + "%" : "—"}</b><span>mejor práctica</span></div></div>
+  <h3>Temas</h3>
+  ${CONCEPTS.map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} bien, ${s.bad} mal` : "Todavía no llega a esta parada"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}
+  <h3>Prácticas guardadas</h3>
+  ${hs.length ? hs.map((h, k) => `<button class="item" data-h="${S.hist.length - 1 - k}"><span class="tt">${new Date(h.t).toLocaleDateString("es", { day: "numeric", month: "long" })}, ${new Date(h.t).toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}<small>${h.ok} de ${h.n} correctas</small></span><b>${Math.round(h.ok / h.n * 100)}%</b></button>`).join("") : `<p class="mut">Todavía no ha hecho ninguna práctica.</p>`}
+  <h3>Su cuenta</h3>
+  <div class="card"><p style="margin:0">${esc(S.user.name)}<br><span class="mut">${esc(S.user.email)}</span></p></div>
+  <button class="btn sec" data-reset>Borrar mis datos de este teléfono</button>`;
+  view.onclick = e => {
+    const b = e.target.closest("[data-les]"); if (b) return go("lesson", b.dataset.les);
+    const h = e.target.closest("[data-h]"); if (h) { const i = +h.dataset.h; report(S.hist[i], S.hist[i - 1] || null, false); window.scrollTo(0, 0); return; }
+    const rs = e.target.closest("[data-reset]");   // sin confirm(): se pide un segundo toque
+    if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = "Toque otra vez para borrar todo. No se puede deshacer."; rs.style.background = "var(--badBg)"; rs.style.color = "var(--bad)"; return; } localStorage.removeItem(KEY); S = load(); go("welcome"); }
+  };
+}
+
+go(S.user ? "home" : "welcome");
+</script>
+</body>
+</html>

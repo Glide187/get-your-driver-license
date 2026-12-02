@@ -150,9 +150,50 @@ function gain(n) { const before = levelOf(S.xp).i; S.xp += n; const after = leve
 const reEsc = k => k.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
 const GRE = new RegExp("\\b(" + GLOSSARY.map(g => g.en).sort((a, b) => b.length - a.length).map(reEsc).join("|") + ")(s|es)?\\b", "gi");
 const gl = text => esc(text).replace(GRE, (m, k) => `<span class="g" data-g="${k.toLowerCase()}">${m}</span>`);
+// «También se dice»: la misma cosa con la palabra de otros países (ver VOCABULARIO.md).
+const ALSO = {
+  "lane": "canal (Venezuela), pista (Chile), senda (Cuba)",
+  "intersection": "cruce, bocacalle, esquina",
+  "right-of-way": "prelación (Colombia), preferencia de paso (México, Venezuela), prioridad de paso (Argentina, Cuba, España)",
+  "stop sign": "señal de alto (México), stop (España)",
+  "turn signal": "luz de giro (Argentina), señalizador (Chile), intermitente (España), luz de cruce (Venezuela)",
+  "horn": "pito (Colombia), claxon (México, Cuba, España), corneta (Venezuela)",
+  "sidewalk": "andén (Colombia), banqueta (México), vereda (Argentina, Chile)",
+  "curb": "sardinel (Colombia), brocal (Venezuela), guarnición (México), encintado (Puerto Rico), contén (Cuba), cordón (Argentina)",
+  "shoulder": "berma (Colombia, Chile), hombrillo (Venezuela), acotamiento (México), paseo (Puerto Rico, Cuba), arcén (España), banquina (Argentina)",
+  "roundabout": "glorieta (Colombia, México, España), redoma (Venezuela)",
+  "crosswalk": "paso de peatones, paso de cebra, senda peatonal (Argentina)",
+  "pass": "adelantar (Colombia, Venezuela, Cuba, España), rebasar (México, Puerto Rico), sobrepasar (Argentina)",
+  "overtaking": "adelantar, rebasar, sobrepasar",
+  "U-turn": "vuelta en U (México), viraje en U (Puerto Rico), retorno (Venezuela), cambio de sentido (España)",
+  "backing up": "retroceder, marcha atrás (España, Argentina, Cuba)",
+  "tires": "neumáticos, cauchos (Venezuela), gomas (Puerto Rico, Cuba), cubiertas (Argentina)",
+  "high beam": "luces largas (España, Cuba), luz plena (Colombia)",
+  "low beam": "luces cortas (España, Cuba), luz media (Colombia)",
+  "hazard lights": "luces de parqueo o estacionarias (Colombia), balizas (Argentina), intermitentes (México)",
+  "school bus": "bus escolar, guagua escolar (Puerto Rico), transporte escolar",
+  "median": "camellón (México), mediana (España), isleta (Puerto Rico)",
+  "divider": "camellón (México), mediana (España), isleta (Puerto Rico)",
+  "bike lane": "ciclorruta (Colombia), ciclovía (México, Argentina, Chile), carril bici (España)",
+  "blind spot": "ángulo muerto (España)",
+  "steering wheel": "timón (Colombia, Cuba), guía (Puerto Rico)",
+  "traffic ticket": "comparendo (Colombia), boleta (Venezuela, México), infracción",
+  "tow truck": "remolque",
+  "pull over": "arrimarse, estacionarse a un lado",
+  "license plate": "matrícula (España), patente (Argentina, Chile), chapa (Cuba), tablilla (Puerto Rico)",
+  "driver license": "licencia de conducción (Colombia, Cuba), licencia de manejar (México), permiso de conducir (España), registro (Argentina)",
+  "disabled vehicle": "carro varado (Colombia), accidentado (Venezuela), descompuesto (México)",
+  "breaks down": "se vara (Colombia), se accidenta (Venezuela), se descompone (México)",
+  "limited access highway": "autovía, vía rápida, expreso (Puerto Rico)",
+  "truck": "camión; tractomula (Colombia), gandola (Venezuela), tráiler (México), rastra (Cuba)",
+  "skid": "derrapar, resbalar, colear",
+  "crash": "colisión, accidente",
+  "traffic signal": "luz (Puerto Rico, Cuba)"
+};
+const also = g => ALSO[g.en] ? `<span class="sm mut" style="display:block;margin-top:4px">También se dice: ${esc(ALSO[g.en])}</span>` : "";
 function showTerm(key) {
   const g = GLOSSARY.find(x => x.en.toLowerCase() === key); if (!g) return;
-  pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
+  pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}${also(g)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
   pop.hidden = false;
 }
 function speak(t) { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
@@ -454,7 +495,7 @@ function lessonShow() {
     const terms = GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en), "i").test(c.rule.en + " " + c.q.map(q => q.en).join(" "))).filter(g => !S.w[g.en]).slice(0, 6);
     if (!terms.length || L.fast) { L.step++; return lessonShow(); }
     h = `<h3 style="margin-top:0">Palabras del examen</h3><p class="mut">Van a salir en las preguntas que siguen. Si ya conoces una, márcala y no te la volvemos a mostrar.</p>
-    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row"><div><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
+    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row"><div><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}${also(g)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
   } else if (name === "q0" || name === "q1") {
     const vi = name === "q0" ? 0 : 2, q = c.q[vi];
     const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
@@ -633,7 +674,7 @@ function gloss() {
   <input type="search" id="gs" placeholder="Buscar en inglés o español" autocomplete="off">
   <div id="gl">${list.map(g => `<div class="card" data-t="${esc((g.en + " " + g.es + " " + g.d).toLowerCase())}">
     <div class="row"><div><b style="font-size:19px">${esc(g.en)}</b><br>${esc(g.es)}</div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div>
-    <p class="mut" style="margin:8px 0 6px">${esc(g.d)}</p>
+    <p class="mut" style="margin:8px 0 6px">${esc(g.d)}${also(g)}</p>
     <div class="row sm"><i>“${esc(g.x)}”</i><button class="say" style="flex:none" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></div>
     <button class="chip ${S.w[g.en] ? "on" : ""}" style="margin-top:10px" data-know="${esc(g.en)}">${S.w[g.en] ? "✓ Ya la sé" : "Marcar: ya la sé"}</button></div>`).join("") || '<p class="mut">No hay palabras en este grupo.</p>'}</div>
   <p class="mut sm" id="g0" hidden>No se encontró esa palabra.</p>`;
@@ -660,7 +701,7 @@ function cardShow() {
   view.innerHTML = `<div class="fade"><div class="row"><span class="sm mut">Tarjeta ${K.i + 1} de ${K.list.length}${K.review ? " · repaso" : ""}</span><button class="chip" style="flex:none" data-quit>Salir</button></div>
   <div class="bar"><i style="width:${K.i / K.list.length * 100}%"></i></div>
   <div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:30px;font-weight:750;line-height:1.2">${esc(g.en)}</div><button class="say" style="margin-top:14px" data-say="${esc(g.en)}" aria-label="Oír">🔊</button>
-    <div id="back" hidden><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div style="font-size:22px;font-weight:650">${esc(g.es)}</div><p class="mut" style="margin:8px 0">${esc(g.d)}</p><p class="sm" style="margin:0"><i>“${esc(g.x)}”</i> <button class="say" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></p></div></div>
+    <div id="back" hidden><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div style="font-size:22px;font-weight:650">${esc(g.es)}</div><p class="mut" style="margin:8px 0">${esc(g.d)}${also(g)}</p><p class="sm" style="margin:0"><i>“${esc(g.x)}”</i> <button class="say" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></p></div></div>
   <p class="mut sm" id="ask" style="text-align:center">Piensa qué significa antes de ver la respuesta.</p>
   <button class="btn" data-flip>Ver qué significa</button>
   <div id="ans" hidden><div class="row"><button class="btn sec" data-no>Todavía no</button><button class="btn" data-yes>Ya la sé</button></div></div></div>`;

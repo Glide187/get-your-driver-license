@@ -7,7 +7,7 @@
 
 const LESSON = {
   row: {
-    hook: { q: "Tienes luz verde. El carro rojo se está pasando su luz roja. ¿Qué haces?", o: ["Freno y lo dejo pasar", "Sigo: yo tengo la verde", "Pito y acelero"] },
+    hook: { q: "Tienes luz verde. El carro rojo se está pasando su luz roja. ¿Qué haces?", o: ["Freno y lo dejo pasar", "Sigo: yo tengo la verde", "Toco la bocina y acelero"] },
     tip: "El derecho de paso se da, no se toma.",
     scene: { t: "cross", items: [["light", 207, 207, "g"], ["car", 170, 238, 0, "you", "Tú"], ["car", 62, 170, 90, "other"], ["arrow", "M84,170 H236", "other"]] }
   },
@@ -23,32 +23,32 @@ const LESSON = {
   },
   ped: {
     hook: { q: "Giras a la derecha con luz verde. Una persona empieza a cruzar la calle a la que vas a entrar. ¿Quién pasa primero?", o: ["La persona", "Yo, porque tengo verde", "El que llegue primero"] },
-    tip: "Peatón en el cruce: él primero. Bastón blanco: alto total.",
+    tip: "Peatón en el cruce peatonal: él primero. Bastón blanco: alto completo.",
     scene: { t: "cross", cw: true, items: [["light", 207, 207, "g"], ["car", 170, 238, 0, "you", "Tú"], ["arrow", "M170,214 Q170,170 190,170", "you"], ["ped", 201, 128], ["arrow", "M201,138 V180", "other"]] }
   },
   round: {
-    hook: { q: "Llegas a una rotonda. El carro rojo ya viene dando la vuelta. ¿Qué haces?", o: ["Espero y entro cuando haya espacio", "Entro: el que entra tiene prioridad", "Entro rápido para ganarle"] },
-    tip: "El que ya está girando manda. Mira a la izquierda y entra.",
+    hook: { q: "Llegas a una rotonda. El carro rojo ya viene dando la vuelta. ¿Qué haces?", o: ["Espero y entro cuando haya espacio", "Entro: el que entra pasa primero", "Entro rápido para ganarle"] },
+    tip: "El que ya está girando manda. Mira a la izquierda y entra cuando haya espacio.",
     scene: { t: "round", items: [["car", 84, 150, 180, "other"], ["arrow", "M84,172 A70,70 0 0 0 150,218", "other"], ["car", 170, 262, 0, "you", "Tú"]] }
   },
   emerg: {
     hook: { q: "Oyes una sirena y ves una ambulancia detrás de ti. ¿Qué haces?", o: ["Me orillo y paro hasta que pase", "Acelero para no estorbar", "Freno en seco en mi carril"] },
-    tip: "Sirena = a la orilla y quieto.",
+    tip: "Sirena: a la orilla y quieto. ¿Estás en una intersección? Primero sal de ella.",
     scene: { t: "hwy", items: [["car", 52, 160, 90, "amb"], ["car", 150, 160, 90, "you", "Tú"], ["arrow", "M174,160 Q215,160 240,192", "you"]] }
   },
   moveover: {
-    hook: { q: "Vas por la autopista y ves una patrulla detenida en la orilla con las luces encendidas. ¿Qué haces?", o: ["Me paso al otro carril para dejarle espacio", "Sigo igual: está fuera de mi carril", "Paro detrás de la patrulla"] },
-    tip: "Luces en la orilla: un carril de distancia, o 20 millas menos.",
+    hook: { q: "Vas por la autopista y ves una patrulla detenida en la orilla de la vía con las luces encendidas. ¿Qué haces?", o: ["Me paso al otro carril para dejarle espacio", "Sigo igual: está fuera de mi carril", "Paro detrás de la patrulla"] },
+    tip: "Luces en la orilla: un carril de distancia o 20 mph menos (a 5 mph si el límite es 20 o menos).",
     scene: { t: "hwy", items: [["car", 228, 197, 90, "pol"], ["car", 56, 160, 90, "you", "Tú"], ["arrow", "M80,160 Q125,160 148,120 H262", "you"]] }
   },
   bus: {
-    hook: { q: "Un bus escolar para en el sentido contrario con la señal de PARE afuera. Entre los dos sentidos solo hay un carril central pintado. ¿Paras?", o: ["Sí, paro", "No: el bus va para el otro lado", "Solo bajo la velocidad"] },
-    tip: "PARE del bus: paran todos. Solo un muro o un separador ancho te exime.",
+    hook: { q: "Un autobús escolar para en el sentido contrario con la señal de PARE afuera. Entre los dos sentidos solo hay un carril central pintado. ¿Paras?", o: ["Sí, paro", "No: el autobús va para el otro lado", "Solo bajo la velocidad"] },
+    tip: "PARE del autobús: paran los dos sentidos. En sentido contrario solo te exime una barrera o un separador sin pavimentar de 5 pies.",
     scene: { t: "road3", items: [["car", 205, 110, 270, "bus"], ["stop", 160, 80], ["ped", 228, 78], ["ped", 244, 82], ["car", 70, 190, 90, "you", "Tú"], ["txt", 118, 194, "✋"]] }
   },
   redturn: {
     hook: { q: "Semáforo en rojo y quieres girar a la derecha. No hay letrero que lo prohíba. ¿Qué haces?", o: ["Paro del todo, miro y giro si está libre", "Espero la verde: en rojo nunca se gira", "Giro despacio sin parar"] },
-    tip: "En rojo a la derecha: primero cero, luego miro, luego giro.",
+    tip: "En rojo a la derecha: primero cero, luego miro y, si ningún letrero lo prohíbe, giro.",
     scene: { t: "cross", cw: true, items: [["light", 207, 207, "r"], ["car", 170, 238, 0, "you", "Tú"], ["arrow", "M170,214 Q170,170 236,170", "you"], ["car", 62, 170, 90, "other"], ["arrow", "M84,170 H140", "other"]] }
   },
   drive: {

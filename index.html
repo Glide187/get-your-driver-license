@@ -481,7 +481,7 @@ function lessonShow() {
       view.querySelectorAll(".opt").forEach(o => { o.disabled = true; const ok = +o.dataset.k; if (ok === q.a) o.classList.add("ok"); else if (ok === k) o.classList.add("bad"); });
       s.seen++; if (right) { s.ok++; L.right++; L.xp += XP_RIGHT; } else { s.bad++; }
       save();
-      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? pick(CHEERS) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${right ? "+" + XP_RIGHT + " millas" : "Recuerda: " + esc(x.tip)}</div>${!right && L.fast ? `<div class="card"><p style="margin:0">${esc(c.rule.es)}</p></div><div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div>` : ""}${cont(L.step === L.steps.length - 2 ? "Terminar la lección" : "Siguiente")}`;
+      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? pick(CHEERS) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${right ? "+" + XP_RIGHT + " millas" : "Recuerda: " + esc(x.tip)}</div>${!right ? `<div class="card"><b class="h" style="display:block;margin-bottom:4px">La regla completa</b><p style="margin:0">${esc(c.rule.es)}</p></div>${L.fast ? `<div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div>` : ""}` : ""}${cont(L.step === L.steps.length - 2 ? "Terminar la lección" : "Siguiente")}`;
     }
     $("#fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };

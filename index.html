@@ -399,7 +399,7 @@ function mailSend() {
   if (!MAIL_URL || !S.user || !S.user.mail || !S.user.email) return;
   try {
     const hechas = MODULES.map((m, i) => S.stamps[m.id] ? mailEtapa(m, i) : null).filter(Boolean);
-    hechas.forEach((e, k) => { const prev = hechas[k - 1]; if (prev && prev.pct != null && e.pct != null && prev.n === e.n - 1) { const d = e.pct - prev.pct; e.vsAnterior = d >= 3 ? `mejoraste ${d} puntos` : d <= -3 ? `bajaste ${-d} puntos: lo vamos a reforzar` : "te mantuviste igual"; } });
+    hechas.forEach((e, k) => { const prev = hechas[k - 1]; if (prev && prev.pct != null && e.pct != null && prev.n === e.n - 1) e.vsPuntos = e.pct - prev.pct; });
     const ni = CONCEPTS.findIndex(c => !st(c.id).done), cm = ni >= 0 ? MODULES.find(m => m.ids.includes(CONCEPTS[ni].id)) : null;
     const body = { v: 1, acepta: true, email: S.user.email, nombre: S.user.name, etapas: hechas,
       resumen: { etapasHechas: hechas.length, lecciones: doneCount(), etapaActual: cm ? nombreEtapa(cm) : "", faltanEnEtapa: cm ? cm.ids.filter(id => !st(id).done).length : 0 } };

@@ -273,13 +273,11 @@ function welcome() {
   <form class="card" id="f">
     <label for="n">¿Cómo se llama?</label>
     <input id="n" type="text" autocomplete="given-name" required maxlength="60">
-    <label for="e">Su correo</label>
-    <input id="e" type="email" autocomplete="email" inputmode="email" required maxlength="120">
     <p class="sm mut">Con su nombre guardamos su avance y le damos su reporte después de cada práctica. Su avance se guarda en este teléfono: siga siempre desde el mismo.</p>
     <button class="btn">Empezar mi ruta</button>
   </form>
   <p class="sm mut">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV. Las imágenes de las señales son las oficiales del gobierno federal (FHWA, Standard Highway Signs), de dominio público.</p>`;
-  $("#f").addEventListener("submit", e => { e.preventDefault(); S.user = { name: $("#n").value.trim(), email: $("#e").value.trim(), since: Date.now() }; save(); askExp(); });
+  $("#f").addEventListener("submit", e => { e.preventDefault(); S.user = { name: $("#n").value.trim(), since: Date.now() }; save(); askExp(); });
 }
 
 /* ---------- Mi ruta ---------- */
@@ -617,7 +615,7 @@ function report(h, prev, fresh) {
       if (onlyGood.length) lines.push("Hizo bien: " + names(onlyGood).join(", "), "");
       if (f.weak.length) lines.push("Vamos a reforzar: " + names(f.weak).join(", "), "");
       lines.push(f.ready);
-      location.href = `mailto:${encodeURIComponent(S.user.email)}?subject=${encodeURIComponent("Mi reporte — Get Your Driver License")}&body=${encodeURIComponent(lines.join("\n"))}`;
+      location.href = `mailto:${encodeURIComponent(S.user.email || "")}?subject=${encodeURIComponent("Mi reporte — Get Your Driver License")}&body=${encodeURIComponent(lines.join("\n"))}`;
     }
   };
 }
@@ -695,7 +693,7 @@ function prog() {
   <h3>Prácticas guardadas</h3>
   ${hs.length ? hs.map((h, k) => `<button class="item" data-h="${S.hist.length - 1 - k}"><span class="tt">${new Date(h.t).toLocaleDateString("es", { day: "numeric", month: "long" })}, ${new Date(h.t).toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}<small>${h.ok} de ${h.n} correctas</small></span><b>${Math.round(h.ok / h.n * 100)}%</b></button>`).join("") : `<p class="mut">Todavía no ha hecho ninguna práctica.</p>`}
   <h3>Su cuenta</h3>
-  <div class="card"><p style="margin:0">${esc(S.user.name)}<br><span class="mut">${esc(S.user.email)}</span></p></div>
+  <div class="card"><p style="margin:0">${esc(S.user.name)}${S.user.email ? `<br><span class="mut">${esc(S.user.email)}</span>` : ""}</p></div>
   <button class="btn sec" data-reset>Borrar mis datos de este teléfono</button>`;
   view.onclick = e => {
     const b = e.target.closest("[data-les]"); if (b) return go("lesson", b.dataset.les);

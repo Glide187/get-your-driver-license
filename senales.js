@@ -153,7 +153,7 @@ const STAGE_S = [
     q: [
       Q4("In a work zone, flaggers are:", "En una zona de obras, los flaggers son:", [["People who stop, slow or guide traffic through the area", "Personas que paran, frenan o guían el tráfico"], ["Flags that mark the edge of the road", "Banderas que marcan el borde de la vía"], ["Police cars with lights on", "Patrullas con las luces encendidas"], ["Signs that show the speed limit", "Señales con el límite de velocidad"]]),
       Q4("Speeding fines are doubled in:", "Las multas por exceso de velocidad se duplican en:", [["Active school zones and work zones", "Zonas escolares y zonas de obras activas"], ["All residential areas", "Todas las zonas residenciales"], ["Parking lots", "Estacionamientos"], ["Highways at night", "Autopistas de noche"]]),
-      Q4("Construction and maintenance signs are usually:", "Las señales de obras y mantenimiento casi siempre son:", [["Orange and diamond-shaped", "Anaranjadas y con forma de rombo"], ["Blue and round", "Azules y redondas"], ["Green and rectangular", "Verdes y rectangulares"], ["White and square", "Blancas y cuadradas"]])
+      Q4("Construction and maintenance signs are usually:", "Las señales de obras y mantenimiento casi siempre son:", [["Orange and diamond-shaped", "Anaranjadas y en forma de diamante (rombo)"], ["Blue and round", "Azules y redondas"], ["Green and rectangular", "Verdes y rectangulares"], ["White and square", "Blancas y cuadradas"]])
     ]
   },
   {

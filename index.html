@@ -75,6 +75,16 @@ ul.cl{padding-left:20px;margin:6px 0}ul.cl li{margin:4px 0}
 .cele .em{font-size:64px;line-height:1;display:inline-block;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
 .gain{display:inline-block;background:var(--gold);color:#201600;font-weight:750;border-radius:999px;padding:6px 16px;margin:10px 0;animation:pop .5s .15s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.gpic{flex:none;width:56px;height:56px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:32px;overflow:hidden}
+.gpic img{width:46px;height:46px;object-fit:contain}
+.gpic.big{width:110px;height:110px;margin:0 auto 12px;font-size:64px}.gpic.big img{width:94px;height:94px}
+.gpic.sm{width:42px;height:42px;font-size:24px;border-radius:10px}.gpic.sm img{width:34px;height:34px}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:8;overflow:auto;padding:14px 16px 40px}
+.sheet .in{max-width:640px;margin:0 auto}
+details.mod{margin:10px 0}details.mod>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+details.mod>summary::-webkit-details-marker{display:none}details.mod[open]>summary{border-color:var(--pri)}
+details.mod>summary .tt{flex:1}details.mod>summary small{display:block;color:var(--mut);font-weight:400}
+details.mod>summary:after{content:"▾";color:var(--mut)}details.mod[open]>summary:after{content:"▴"}
 .fade{animation:fade .25s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .stamps{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
 .stamp{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;border:3px double var(--ok);color:var(--ok);transform:rotate(-8deg);padding:6px;flex:none}
@@ -105,6 +115,7 @@ ul.cl{padding-left:20px;margin:6px 0}ul.cl li{margin:4px 0}
   <button data-v="prog"><b>📈</b>Progreso</button>
 </nav>
 <div class="pop" id="pop" hidden></div>
+<div class="sheet" id="gsheet" hidden></div>
 
 <script src="img/tamanos.js"></script>
 <script src="contenido.js"></script>
@@ -145,6 +156,53 @@ function streakNow() { const s = S.streak; if (s.last === dayKey()) return s.n; 
 const doneToday = () => S.streak.last === dayKey();
 function touchStreak() { const s = S.streak, t = dayKey(); if (s.last === t) return false; s.n = s.last === dayKey(new Date(Date.now() - DAY)) ? s.n + 1 : 1; s.last = t; return true; }
 function gain(n) { const before = levelOf(S.xp).i; S.xp += n; const after = levelOf(S.xp); return after.i > before ? after.name : null; }
+
+/* ---------- Ilustraciones del glosario ---------- */
+const GPIC = {
+  "stop sign":"i:stop","yield sign":"i:yield","do not enter":"i:dne","wrong way":"i:wrongway","one way":"i:oneway","keep right":"i:keepright","divider":"i:keepright",
+  "school zone":"i:school","crossbuck":"i:crossbuck","railroad crossing":"i:rradvance","flagger":"i:flagger","work zone":"i:roadwork","construction":"i:roadwork",
+  "warning sign":"i:advisory","diamond-shaped":"i:advisory","curve":"i:curve","sharp turn":"i:turn","winding road":"i:winding","advisory speed":"i:advisory",
+  "merge":"i:merge","merging traffic":"i:merge","lane ends":"i:laneends","two-way traffic":"i:twoway","slippery":"i:slippery","soft shoulder":"i:softshoulder",
+  "low clearance":"i:lowclearance","dip":"i:dip","pedestrian":"i:ped","crosswalk":"i:ped","bicyclist":"i:bike","bike lane":"i:bike","speed limit":"i:speedlimit",
+  "fines":"i:finesdouble","doubled":"i:finesdouble","U-turn":"i:nouturn","slash":"i:nouturn","regulatory":"i:speedlimit","truck":"i:truck","No Zone":"i:truck",
+  "intersection":"i:crossroad","crossing":"i:crossroad","traffic signal":"i:signalahead","stop line":"i:stopahead","complete stop":"i:stop","four-way stop":"i:stop",
+  "school bus":"🚌","STOP arm":"🛑","tow truck":"🛻","hazard lights":"🚨","emergency vehicle":"🚑","flashing":"🚨","red light":"🔴","yellow light":"🟡","green light":"🟢",
+  "green arrow":"🟢","safety belt":"🔒","lap belt":"🔒","shoulder belt":"🔒","airbag":"💨","white cane":"🦯","roundabout":"🔄","counterclockwise":"🔄",
+  "mph":"⏱️","speed limit ":"⏱️","feet":"📏","inches":"📏","headlights":"💡","high beam":"💡","low beam":"💡","parking lights":"💡","brake light":"🛑","blind spot":"👁️",
+  "mirror":"🪞","rear-view mirror":"🪞","steering wheel":"🛞","steer":"🛞","tires":"🛞","wheels":"🛞","tread":"🛞","blowout":"💥","skid":"🌀","hydroplaning":"🌧️",
+  "wet":"🌧️","flooded":"🌊","fog":"🌫️","low visibility":"🌫️","sunset":"🌅","sunrise":"🌅","dawn and dusk":"🌅","twilight":"🌅","railroad":"🚆","train":"🚆","tracks":"🚆",
+  "crossing gate":"🚧","motorcycle":"🏍️","funeral procession":"🕊️","law enforcement":"👮","officer":"👮","traffic stop":"👮","traffic ticket":"🧾","proof of insurance":"📄",
+  "vehicle registration":"📄","license plate":"🪪","driver license":"🪪","learner's license":"🪪","primary identification":"🪪","birth certificate":"📜","social security number":"🔢",
+  "residential address":"🏠","utility bill":"🧾","photocopies":"📄","vision":"👓","corrective lenses":"👓","Knowledge Exam":"📝","Driving Skills Test":"🚗","examiner":"🧑‍🏫",
+  "TLSAE course":"🎓","fee":"💵","engine":"🚗","parking brake":"🅿️","parallel":"🅿️","double parking":"🅿️","fire hydrant":"🚒","unattended":"🅿️","hill":"⛰️","uphill":"⛰️","downhill":"⛰️","grade":"⛰️",
+  "bridge":"🌉","tunnel":"🚇","school hours":"🏫","crossing guard":"🧑‍✈️","rear seat":"💺","passengers":"💺","gas pedal":"🦶","brake pedal":"🦶","pump the brakes":"🦶","anti-lock brakes":"🦶",
+  "crash":"💥","collision":"💥","rear-end collision":"💥","injury":"🩹","property damage":"🔧","render aid":"🤝","leave the scene":"🚫","breaks down":"🔧","disabled vehicle":"🔧",
+  "sinks":"🌊","unbuckle":"🔓","animals":"🦌","pull over":"↘️","move over":"↔️","change lanes":"↔️","pass":"↔️","overtaking":"↔️","lane":"🛣️","lane line":"🛣️","broken line":"┅","solid line":"━",
+  "highway":"🛣️","limited access highway":"🛣️","entrance ramp":"🛣️","acceleration lane":"🛣️","deceleration lane":"🛣️","exit":"🛣️","roadway":"🛣️","median":"🛣️","shoulder":"🛣️","curb":"🛣️","sidewalk":"🚶",
+  "signal":"➡️","turn signal":"➡️","hand signal":"✋","horn":"📣","startling":"📣","cab":"🚛","commercial motor vehicle":"🚛","swing wide":"🚛","upgrade":"⛰️"
+};
+const gpic = (g, cls = "") => { const v = GPIC[g.en]; if (!v) return ""; return `<span class="gpic ${cls}" aria-hidden="true">${v.startsWith("i:") ? `<img src="img/${v.slice(2)}.svg" alt="" loading="lazy">` : esc(v)}</span>`; };
+
+/* ---------- Glosario dentro de la lección ---------- */
+function lessonTerms(c) {
+  const txt = c.rule.en + " " + c.q.map(q => q.en + " " + q.o.map(o => o.en).join(" ")).join(" ");
+  const pos = g => { const i = c.rule.en.search(new RegExp("\\b" + reEsc(g.en), "i")); return i < 0 ? 1e6 : i; };
+  return GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en), "i").test(txt)).sort((x, y) => pos(x) - pos(y));
+}
+function termCard(g) { return `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row" style="align-items:flex-start;gap:12px">${gpic(g)}<div style="flex:1"><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}</span>${also(g)}</div><button class="say" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div></div>`; }
+function openGloss(c) {
+  const sh = $("#gsheet"), base = c ? lessonTerms(c) : [];
+  sh.innerHTML = `<div class="in"><div class="row"><h2 style="margin:0">🔤 Glosario</h2><button class="chip" data-gclose>Cerrar</button></div>
+  <p class="mut sm" style="margin:8px 0">${base.length ? "Estas son las palabras de esta lección. Busca cualquier otra abajo." : "Busca cualquier palabra en inglés o en español."}</p>
+  <input type="search" id="gq" placeholder="Buscar en inglés o español" autocomplete="off"><div id="gres"></div></div>`;
+  const draw = v => { v = v.trim().toLowerCase(); const l = v ? GLOSSARY.filter(g => (g.en + " " + g.es + " " + g.d).toLowerCase().includes(v)).slice(0, 25) : base; $("#gres").innerHTML = l.map(termCard).join("") || `<p class="mut">${v ? "No se encontró esa palabra." : "Escribe una palabra para buscarla."}</p>`; };
+  draw(""); sh.hidden = false; sh.scrollTop = 0;
+  $("#gq").addEventListener("input", e => draw(e.target.value));
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-gclose]")) { $("#gsheet").hidden = true; return; }
+  const o = e.target.closest("[data-gopen]"); if (o) { openGloss(o.dataset.gopen === "q" ? (Q && Q.list[Q.i] ? byId(Q.list[Q.i].id) : null) : (L ? L.c : null)); }
+});
 
 /* ---------- Glosario dentro del texto ---------- */
 const reEsc = k => k.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
@@ -193,7 +251,7 @@ const ALSO = {
 const also = g => ALSO[g.en] ? `<span class="sm mut" style="display:block;margin-top:4px">También se dice: ${esc(ALSO[g.en])}</span>` : "";
 function showTerm(key) {
   const g = GLOSSARY.find(x => x.en.toLowerCase() === key); if (!g) return;
-  pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}${also(g)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
+  pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button>${g.en in GPIC ? gpic(g, "sm").replace('class="gpic sm"', 'class="gpic sm" style="float:left;margin:0 10px 4px 0;background:rgba(255,255,255,.9)"') : ""}<b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}${also(g)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
   pop.hidden = false;
 }
 function speak(t) { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
@@ -340,6 +398,8 @@ function home() {
   const dn = doneCount(), total = CONCEPTS.length, lv = levelOf(S.xp), sk = streakNow();
   const nextIdx = CONCEPTS.findIndex(c => !st(c.id).done);
   const due = CONCEPTS.filter(c => { const s = st(c.id); return s.done && s.seen && s.due <= Date.now() && s.box < 4; }).length;
+  const curMod = nextIdx >= 0 ? MODULES.find(m => m.ids.includes(CONCEPTS[nextIdx].id)) : MODULES[MODULES.length - 1], curNum = MODULES.indexOf(curMod) + 1;
+  const gcur = GLOSSARY.filter(g => gmod(g) === curMod.id), gk = gcur.filter(g => S.w[g.en]).length;
   let today;
   if (doneToday()) today = ["✅ Ya cumpliste por hoy", sk > 1 ? `Llevas ${sk} días seguidos. Si quieres, haz una más.` : "Vuelve mañana para seguir tu racha. Si quieres, haz una más."];
   else if (sk > 0) today = [`🔥 No pierdas tu racha de ${sk} día${sk > 1 ? "s" : ""}`, "Una lección de 3 minutos y queda cumplido el día."];
@@ -352,21 +412,22 @@ function home() {
   <div class="stats">
     <div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div>
     <div class="stat"><b>${S.xp}</b><span>milla${S.xp === 1 ? "" : "s"}</span></div>
-    <div class="stat"><b>${dn}/${total}</b><span>lecciones</span></div>
+    <div class="stat"><b>${curNum}/${MODULES.length}</b><span>etapa</span></div>
   </div>
   <div class="card"><div class="row"><b>${lv.name}</b><span class="mut sm" style="text-align:right">${lv.next ? `falta${lv.left === 1 ? "" : "n"} ${lv.left} milla${lv.left === 1 ? "" : "s"} para «${lv.next}»` : "nivel máximo"}</span></div><div class="bar gold" style="margin-bottom:0"><i style="width:${lv.pct}%"></i></div></div>
   <div class="card"><h2>${today[0]}</h2><p class="mut">${today[1]}</p>${cta}
     ${due && dn ? `<div style="height:10px"></div><button class="btn sec" data-go="quiz">Repasar ${due} tema${due > 1 ? "s" : ""} que toca${due > 1 ? "n" : ""} hoy</button>` : ""}</div>
   <div class="card"><div class="row"><b>Tus sellos</b><span class="mut sm" style="text-align:right">${Object.keys(S.stamps).length} de ${MODULES.length} etapas</span></div><div class="stamps">${MODULES.map(m => stampEl(m)).join("")}</div>${allDone() ? `<div style="height:12px"></div><button class="btn" data-cert>🎓 Ver mi certificado</button>` : `<p class="sm mut" style="margin:10px 0 0">Cada etapa que terminas te da un sello. Con todos, recibes tu certificado.</p>`}</div>
-  <div class="card"><div class="row"><b>🔤 Palabras del examen</b><span class="mut sm" style="text-align:right">${knownCount()} de ${GLOSSARY.length} aprendidas</span></div><div class="bar"><i style="width:${knownCount() / GLOSSARY.length * 100}%"></i></div><button class="btn sec" data-go="gloss">Estudiar palabras</button></div>
-  ${MODULES.map(m => { const cs = m.ids.map(byId), d = cs.filter(c => st(c.id).done).length; return `<h3>${esc(m.t.es)} · ${d}/${cs.length}</h3><p class="sm mut">${esc(m.intro)}</p>${cs.length - d >= 2 && canSkip(m) ? `<button class="chip" data-place="${m.id}" style="margin-bottom:10px">⚡ Ya sé esto: prueba rápida</button>` : ""}<div class="bar"><i style="width:${d / cs.length * 100}%"></i></div>
-  <div class="path">${cs.map((c, i) => { const dn1 = st(c.id).done, now = CONCEPTS.indexOf(c) === nextIdx, lock = !dn1 && !now; return `<button class="st ${dn1 ? "done" : now ? "now" : "lock"}" ${lock ? "disabled" : `data-les="${c.id}"`}><span class="n">${dn1 ? "✓" : lock ? "🔒" : i + 1}</span><span class="tt">${esc(c.t.es)}<small>${esc(c.t.en)}${dn1 ? " · " + LVL[level(c.id)] : now ? " · 3 minutos" : ""}</small></span></button>`; }).join("")}</div>`; }).join("")}
+  <div class="card"><div class="row"><b>🔤 Palabras de esta etapa</b><span class="mut sm" style="text-align:right">${gk} de ${gcur.length} aprendidas</span></div><div class="bar"><i style="width:${gcur.length ? gk / gcur.length * 100 : 0}%"></i></div><button class="btn sec" data-glos="${curMod.id}">Estudiar estas palabras</button></div>
+  ${MODULES.map(m => { const cs = m.ids.map(byId), d = cs.filter(c => st(c.id).done).length; const isNow = nextIdx >= 0 && m.ids.includes(CONCEPTS[nextIdx].id), num = MODULES.indexOf(m) + 1; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${num} de ${MODULES.length} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${d === cs.length ? "✓ Completa" : `${d} de ${cs.length} lecciones`}${isNow ? " · aquí vas" : ""}</small></span></summary><p class="sm mut">${esc(m.intro)}</p>${cs.length - d >= 2 && canSkip(m) ? `<button class="chip" data-place="${m.id}" style="margin-bottom:10px">⚡ Ya sé esto: prueba rápida</button>` : ""}<div class="bar"><i style="width:${d / cs.length * 100}%"></i></div>
+  <div class="path">${cs.map((c, i) => { const dn1 = st(c.id).done, now = CONCEPTS.indexOf(c) === nextIdx, lock = !dn1 && !now; return `<button class="st ${dn1 ? "done" : now ? "now" : "lock"}" ${lock ? "disabled" : `data-les="${c.id}"`}><span class="n">${dn1 ? "✓" : lock ? "🔒" : i + 1}</span><span class="tt">${esc(c.t.es)}<small>${esc(c.t.en)}${dn1 ? " · " + LVL[level(c.id)] : now ? " · 3 minutos" : ""}</small></span></button>`; }).join("")}</div></details>`; }).join("")}
   <div class="path"><button class="st ${dn === total ? "now" : "lock"}" ${dn ? `data-go="quiz"` : "disabled"}><span class="n">🏁</span><span class="tt">Práctica<small>${dn ? "Solo de lo que te falta afianzar; lo que ya dominas no se repite" : "Se abre al terminar tu primera lección"}</small></span></button></div>
   <h3>Idioma de las preguntas</h3>
   <div class="chips"><button class="chip ${both() ? "on" : ""}" data-lang="both">Inglés + español</button><button class="chip ${both() ? "" : "on"}" data-lang="en">Solo inglés (como el examen)</button></div>`;
   view.onclick = e => {
     const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les);
     const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
+    const gs = e.target.closest("[data-glos]"); if (gs) { GF = gs.dataset.glos; return go("gloss"); }
     const pl = e.target.closest("[data-place]"); if (pl) return placeStart(pl.dataset.place);
     if (e.target.closest("[data-cert]")) return certificate();
     const la = e.target.closest("[data-lang]"); if (la) { S.lang = la.dataset.lang; save(); home(); }
@@ -476,7 +537,7 @@ function lessonStart(id) {
 }
 function lessonShow() {
   const { c, x } = L, name = L.steps[L.step], n = L.steps.length - 1;
-  const head = `<div class="row"><span class="sm mut">${esc(c.t.es)}</span><button class="chip" style="flex:none" data-quit>Salir</button></div><div class="steps">${L.steps.slice(0, n).map((_, k) => `<i class="${k <= L.step ? "on" : ""}"></i>`).join("")}</div>`;
+  const head = `<div class="row"><span class="sm mut">${esc(c.t.es)}</span><span style="display:flex;gap:6px;flex:none"><button class="chip" data-gopen="l">🔤 Glosario</button><button class="chip" data-quit>Salir</button></span></div><div class="steps">${L.steps.slice(0, n).map((_, k) => `<i class="${k <= L.step ? "on" : ""}"></i>`).join("")}</div>`;
   const cont = t => `<button class="btn" data-next>${t || "Continuar"}</button>`;
   let h = "";
   if (name === "hook") {
@@ -495,7 +556,7 @@ function lessonShow() {
     const terms = GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en), "i").test(c.rule.en + " " + c.q.map(q => q.en).join(" "))).filter(g => !S.w[g.en]).slice(0, 6);
     if (!terms.length || L.fast) { L.step++; return lessonShow(); }
     h = `<h3 style="margin-top:0">Palabras del examen</h3><p class="mut">Van a salir en las preguntas que siguen. Si ya conoces una, márcala y no te la volvemos a mostrar.</p>
-    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row"><div><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}${also(g)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
+    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row" style="gap:12px">${gpic(g)}<div style="flex:1"><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}${also(g)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
   } else if (name === "q0" || name === "q1") {
     const vi = name === "q0" ? 0 : 2, q = c.q[vi];
     const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
@@ -575,7 +636,7 @@ function quizShow() {
   const it = Q.list[Q.i], c = byId(it.id), q = c.q[it.v];
   const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
   view.innerHTML = `<div class="fade">
-  <div class="row"><span class="sm mut">Pregunta ${Q.i + 1} de ${Q.list.length}${it.retry ? " · segunda oportunidad" : ""}</span><button class="chip" style="flex:none" data-quit>Salir</button></div>
+  <div class="row"><span class="sm mut">Pregunta ${Q.i + 1} de ${Q.list.length}${it.retry ? " · segunda oportunidad" : ""}</span><span style="display:flex;gap:6px;flex:none"><button class="chip" data-gopen="q">🔤 Glosario</button><button class="chip" data-quit>Salir</button></span></div>
   <div class="bar"><i style="width:${Q.i / Q.list.length * 100}%"></i></div>
   <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
   ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
@@ -662,18 +723,19 @@ function report(h, prev, fresh) {
 }
 
 /* ---------- Glosario para estudiar ---------- */
-let GF = "all";
+let GF = null;
 const gmod = g => g.m || "m1";
 function gloss() {
-  const kn = knownCount(), miss = GLOSSARY.length - kn;
-  const fl = [["all", "Todas"], ...MODULES.map(m => [m.id, m.t.es.replace("Etapa cero: lo básico", "Etapa cero")]), ["miss", `Me faltan (${miss})`]];
+  if (GF === null) { const ni = CONCEPTS.findIndex(c => !st(c.id).done), cm = ni >= 0 ? MODULES.find(m => m.ids.includes(CONCEPTS[ni].id)) : null; GF = cm ? cm.id : "all"; }
+  const inG = g => GF === "all" || (GF === "miss" ? !S.w[g.en] : gmod(g) === GF), grp = GLOSSARY.filter(inG), gkn = grp.filter(g => S.w[g.en]).length, kn = knownCount(), miss = GLOSSARY.length - kn;
+  const fl = [["all", "Todas"], ...MODULES.map(m => [m.id, m.t.es.replace("Etapa cero: lo básico", "Etapa cero")]), ["miss", "Me faltan"]];
   const list = GLOSSARY.filter(g => GF === "all" || (GF === "miss" ? !S.w[g.en] : gmod(g) === GF)).sort((a, b) => a.en.localeCompare(b.en));
   view.innerHTML = `<h1>Glosario</h1><p class="mut">Si conoces estas palabras, entiendes las preguntas. Son las del examen, tal como salen.</p>
-  <div class="card"><div class="row"><b>${kn} de ${GLOSSARY.length} aprendidas</b>${miss ? "" : '<span class="sm mut" style="text-align:right">¡Todas!</span>'}</div><div class="bar"><i style="width:${kn / GLOSSARY.length * 100}%"></i></div><button class="btn" data-cards>Estudiar con tarjetas</button></div>
+  <div class="card"><div class="row"><b>${gkn} de ${grp.length} aprendidas${GF === "all" ? "" : " en este grupo"}</b>${grp.length && gkn === grp.length ? '<span class="sm mut" style="text-align:right">¡Todas!</span>' : ""}</div><div class="bar"><i style="width:${grp.length ? gkn / grp.length * 100 : 0}%"></i></div><button class="btn" data-cards>Estudiar 10 tarjetas</button></div>
   <div class="chips">${fl.map(([k, t]) => `<button class="chip ${GF === k ? "on" : ""}" data-f="${k}">${esc(t)}</button>`).join("")}</div>
   <input type="search" id="gs" placeholder="Buscar en inglés o español" autocomplete="off">
   <div id="gl">${list.map(g => `<div class="card" data-t="${esc((g.en + " " + g.es + " " + g.d).toLowerCase())}">
-    <div class="row"><div><b style="font-size:19px">${esc(g.en)}</b><br>${esc(g.es)}</div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div>
+    <div class="row" style="gap:12px">${gpic(g)}<div style="flex:1"><b style="font-size:19px">${esc(g.en)}</b><br>${esc(g.es)}</div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div>
     <p class="mut" style="margin:8px 0 6px">${esc(g.d)}${also(g)}</p>
     <div class="row sm"><i>“${esc(g.x)}”</i><button class="say" style="flex:none" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></div>
     <button class="chip ${S.w[g.en] ? "on" : ""}" style="margin-top:10px" data-know="${esc(g.en)}">${S.w[g.en] ? "✓ Ya la sé" : "Marcar: ya la sé"}</button></div>`).join("") || '<p class="mut">No hay palabras en este grupo.</p>'}</div>
@@ -700,7 +762,7 @@ function cardShow() {
   const g = K.list[K.i];
   view.innerHTML = `<div class="fade"><div class="row"><span class="sm mut">Tarjeta ${K.i + 1} de ${K.list.length}${K.review ? " · repaso" : ""}</span><button class="chip" style="flex:none" data-quit>Salir</button></div>
   <div class="bar"><i style="width:${K.i / K.list.length * 100}%"></i></div>
-  <div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:30px;font-weight:750;line-height:1.2">${esc(g.en)}</div><button class="say" style="margin-top:14px" data-say="${esc(g.en)}" aria-label="Oír">🔊</button>
+  <div class="card" style="text-align:center;padding:28px 16px">${gpic(g, "big")}<div style="font-size:30px;font-weight:750;line-height:1.2">${esc(g.en)}</div><button class="say" style="margin-top:14px" data-say="${esc(g.en)}" aria-label="Oír">🔊</button>
     <div id="back" hidden><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div style="font-size:22px;font-weight:650">${esc(g.es)}</div><p class="mut" style="margin:8px 0">${esc(g.d)}${also(g)}</p><p class="sm" style="margin:0"><i>“${esc(g.x)}”</i> <button class="say" data-say="${esc(g.x)}" aria-label="Oír el ejemplo">🔊</button></p></div></div>
   <p class="mut sm" id="ask" style="text-align:center">Piensa qué significa antes de ver la respuesta.</p>
   <button class="btn" data-flip>Ver qué significa</button>
@@ -730,7 +792,7 @@ function prog() {
   view.innerHTML = `<h1>Tu progreso</h1>
   <div class="stats"><div class="stat"><b>${lv.name}</b><span>${S.xp} milla${S.xp === 1 ? "" : "s"}</span></div><div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div><div class="stat"><b>${S.best ? S.best + "%" : "—"}</b><span>mejor práctica</span></div></div>
   <h3>Temas</h3>
-  ${CONCEPTS.map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} bien, ${s.bad} mal` : "Todavía no llegas a esta parada"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}
+  ${MODULES.map((m, mi) => { const ni = CONCEPTS.findIndex(c => !st(c.id).done), isNow = ni >= 0 && m.ids.includes(CONCEPTS[ni].id), dd = m.ids.filter(id => st(id).done).length; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${mi + 1} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${dd} de ${m.ids.length} lecciones</small></span></summary>${m.ids.map(byId).map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} bien, ${s.bad} mal` : "Todavía no llegas a esta parada"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}</details>`; }).join("")}
   <h3>Prácticas guardadas</h3>
   ${hs.length ? hs.map((h, k) => `<button class="item" data-h="${S.hist.length - 1 - k}"><span class="tt">${new Date(h.t).toLocaleDateString("es", { day: "numeric", month: "long" })}, ${new Date(h.t).toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}<small>${h.ok} de ${h.n} correctas</small></span><b>${Math.round(h.ok / h.n * 100)}%</b></button>`).join("") : `<p class="mut">Todavía no has hecho ninguna práctica.</p>`}
   <h3>Tu cuenta</h3>

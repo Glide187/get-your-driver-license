@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Get Your Driver License</title>
@@ -100,8 +99,38 @@ details.mod>summary:after{content:"▾";color:var(--mut)}details.mod[open]>summa
 .cert .sig{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1;margin-top:18px}
 .cert .stamp{border-color:#b0452e;color:#b0452e}
 .cert small{display:block;color:#6b5a3a;font-size:12px;line-height:1.4}
-@media print{nav,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}}
+@media print{nav,.noprint{display:none!important}html,body{min-height:0!important;height:auto!important;background:#fff}.wrap{padding:0;min-height:0!important}}
 .blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+/* r2: sellos de tinta por etapa. Colores con contraste en claro, oscuro e impresión. */
+:root{--st-m0:#1d4f9e;--st-ms:#b3202a;--st-m1:#5b34a6;--st-md:#1b6b3d;--st-mv:#0b7373;--st-me:#a84a0b;--st-mx:#80600a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--st-m0:#7fb0ff;--st-ms:#ff8a8a;--st-m1:#b69cff;--st-md:#6fd39a;--st-mv:#5fd6d6;--st-me:#ffad6b;--st-mx:#e6c25a}}
+:root[data-theme="dark"]{--st-m0:#7fb0ff;--st-ms:#ff8a8a;--st-m1:#b69cff;--st-md:#6fd39a;--st-mv:#5fd6d6;--st-me:#ffad6b;--st-mx:#e6c25a}
+.seal{width:92px;flex:none;text-align:center;color:var(--mut);transform:rotate(var(--rot,0deg))}
+.seal svg{display:block;width:100%;height:auto}
+.seal.on.st-m0{color:var(--st-m0)}.seal.on.st-ms{color:var(--st-ms)}.seal.on.st-m1{color:var(--st-m1)}.seal.on.st-md{color:var(--st-md)}.seal.on.st-mv{color:var(--st-mv)}.seal.on.st-me{color:var(--st-me)}.seal.on.st-mx{color:var(--st-mx)}
+.seal.hist.st-m0{color:var(--st-m0)}.seal.hist.st-ms{color:var(--st-ms)}.seal.hist.st-m1{color:var(--st-m1)}.seal.hist.st-md{color:var(--st-md)}.seal.hist.st-mv{color:var(--st-mv)}.seal.hist.st-me{color:var(--st-me)}.seal.hist.st-mx{color:var(--st-mx)}
+.seal.hist{opacity:.75}.seal.off{opacity:.8}
+.seal.big{width:min(220px,62vw)}.sealname{display:block;font-weight:800;font-size:14px;margin-top:4px;color:var(--ink)}
+@keyframes sealin{from{transform:scale(1.18) rotate(calc(var(--rot,0deg) - 9deg));opacity:0}to{transform:scale(1) rotate(var(--rot,0deg));opacity:1}}
+.seal.new{animation:sealin .42s cubic-bezier(.23,1,.32,1) both}
+@media (prefers-reduced-motion:reduce){.seal.new{animation:none}}
+.cert .seal{width:74px}
+@media print{:root{--st-m0:#1d4f9e;--st-ms:#b3202a;--st-m1:#5b34a6;--st-md:#1b6b3d;--st-mv:#0b7373;--st-me:#a84a0b;--st-mx:#80600a;--ink:#0f172a;--mut:#5b6474}.cert{break-inside:avoid;page-break-inside:avoid;box-shadow:none}.cert .stamps{gap:6px}#toast{display:none!important}}
+/* r2: audio, ayuda en español, reglas en puntos */
+.says{display:inline-flex;gap:4px;flex:none}.say.slow{font-size:15px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:50}
+.ves{margin-top:10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.key{background:var(--chip);border-radius:999px;padding:5px 10px;font-size:13px}
+ul.rule{margin:0;padding-left:18px}ul.rule li{margin:0 0 8px}ul.rule li:last-child{margin:0}
+details.tr summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:14px;margin-top:8px}
+.legend{margin:6px 0 0}
+/* r2: simulacro */
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:var(--chip);border-radius:8px;padding:4px 10px}
+.opt.pick{border-color:var(--pri);box-shadow:inset 0 0 0 2px var(--pri)}
+.signq{display:grid;place-items:center;margin:8px 0}.signq img{background:#fff;border-radius:8px;padding:6px;max-width:45vw;height:auto}
+details.rev summary{cursor:pointer;font-weight:600}details.rev.okr summary{color:var(--ok)}details.rev.badr summary{color:var(--bad)}
+details.rev img{background:#fff;border-radius:6px;padding:4px;margin-top:6px}
 [hidden]{display:none!important}
 @media (hover:hover){.btn:hover,.item:hover,.opt:not(:disabled):hover{filter:brightness(.97)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -122,15 +151,22 @@ details.mod>summary:after{content:"▾";color:var(--mut)}details.mod[open]>summa
 <script src="contenido.js"></script>
 <script src="lecciones.js"></script>
 <script src="etapa0.js"></script>
+<script src="fundamentos.js"></script>
 <script src="senales.js"></script>
 <script src="maniobras.js"></script>
 <script src="compartir.js"></script>
 <script src="emergencias.js"></script>
 <script src="examen.js"></script>
+<script src="simulacro.js"></script>
+<script src="escuchar.js"></script>
+<script src="ilustraciones.js"></script>
+<script src="sellos.js"></script>
 <script>
 "use strict";
 // Dirección (/exec) del envío de correos. Vacía = los correos están apagados y la app no pide el correo.
 const MAIL_URL = "";
+// Versión del contenido: cambia cuando se agregan o quitan lecciones requeridas.
+const CONTENT_V = "2026.12.02-r2";
 const KEY = "dl_fl_v1", DAY = 864e5, GAPS = [0, 1, 3, 7, 14], SESSION_N = 10;
 const XP_LESSON = 10, XP_RIGHT = 2, XP_QUIZ = 5;
 const $ = (s, r = document) => r.querySelector(s);
@@ -141,9 +177,18 @@ function load() {
   let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!s || !s.c) s = { user: null, lang: "both", c: {}, hist: [] };
   s.xp = s.xp || 0; s.w = s.w || {}; s.place = s.place || {}; s.stamps = s.stamps || {}; s.streak = s.streak || { n: 0, last: "" }; s.best = s.best || 0;
+  // S.stamps = sellos ganados alguna vez (historial: las millas se dan una sola vez por etapa).
+  // S.sv = etapas completas según el contenido de esta versión, con la fecha real en que se completaron.
+  // S.fin = fecha real en que se completó todo el contenido de esta versión (para el certificado).
+  if (!s.sv || s.sv.v !== CONTENT_V) s.sv = { v: CONTENT_V, t: {}, prev: s.sv ? s.sv.v : (Object.keys(s.stamps).length ? "r1" : "") };
+  if (s.fin && s.fin.v !== CONTENT_V) { s.finHist = (s.finHist || []).concat(s.fin); s.fin = null; }
+  s.fin = s.fin || null; s.simHist = s.simHist || []; s.simActive = s.simActive || null;
   return s;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+// SAVE_OK queda en false si el navegador no deja guardar (modo privado, sin espacio, bloqueado): la app lo avisa en vez de dar el avance por guardado.
+let SAVE_OK = true;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); SAVE_OK = localStorage.getItem(KEY) !== null; } catch (e) { SAVE_OK = false; } return SAVE_OK; }
+const saveWarn = () => SAVE_OK ? "" : `<div class="box bad"><b class="h">Tu avance no se está guardando</b>Este navegador no permitió guardar los datos (puede pasar en modo privado o sin espacio). Si cierras la aplicación, se perderá lo que hiciste. Prueba en una ventana normal del navegador.</div>`;
 function st(id) { const s = S.c[id] || (S.c[id] = {}); for (const [k, v] of Object.entries({ box: 0, due: 0, seen: 0, ok: 0, bad: 0, v: -1, done: false })) if (s[k] === undefined) s[k] = v; return s; }
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const byId = id => CONCEPTS.find(c => c.id === id);
@@ -177,7 +222,7 @@ const GPIC = {
   "crossing gate":"🚧","motorcycle":"🏍️","funeral procession":"🕊️","law enforcement":"👮","officer":"👮","traffic stop":"👮","traffic ticket":"🧾","proof of insurance":"📄",
   "vehicle registration":"📄","license plate":"🪪","driver license":"🪪","learner's license":"🪪","primary identification":"🪪","birth certificate":"📜","social security number":"🔢",
   "residential address":"🏠","utility bill":"🧾","photocopies":"📄","vision":"👓","corrective lenses":"👓","Knowledge Exam":"📝","Driving Skills Test":"🚗","examiner":"🧑‍🏫",
-  "TLSAE course":"🎓","fee":"💵","engine":"🚗","parking brake":"🅿️","parallel":"🅿️","double parking":"🅿️","fire hydrant":"🚒","unattended":"🅿️","hill":"⛰️","uphill":"⛰️","downhill":"⛰️","grade":"⛰️",
+  "TLSAE course":"🎓","TLSAE":"🎓","DETS":"🎓","identity document":"🪪","Certification of Address":"🏠","notary":"✍️","printouts":"📄","retest":"🔁","service fee":"💵","temporary paper permit":"📄","daylight hours":"☀️","accompanied":"🧑‍🤝‍🧑","center turn lane":"🛣️","minimum speed":"⏱️","divided highway":"🛣️","red arrow":"🔴","flashing yellow arrow":"🟡","nearest rail":"🚆","fee":"💵","engine":"🚗","parking brake":"🅿️","parallel":"🅿️","double parking":"🅿️","fire hydrant":"🚒","unattended":"🅿️","hill":"⛰️","uphill":"⛰️","downhill":"⛰️","grade":"⛰️",
   "bridge":"🌉","tunnel":"🚇","school hours":"🏫","crossing guard":"🧑‍✈️","rear seat":"💺","passengers":"💺","gas pedal":"🦶","brake pedal":"🦶","pump the brakes":"🦶","anti-lock brakes":"🦶",
   "crash":"💥","collision":"💥","rear-end collision":"💥","injury":"🩹","property damage":"🔧","render aid":"🤝","leave the scene":"🚫","breaks down":"🔧","disabled vehicle":"🔧",
   "sinks":"🌊","unbuckle":"🔓","animals":"🦌","pull over":"↘️","move over":"↔️","change lanes":"↔️","pass":"↔️","overtaking":"↔️","lane":"🛣️","lane line":"🛣️","broken line":"┅","solid line":"━",
@@ -257,12 +302,35 @@ function showTerm(key) {
   pop.innerHTML = `<button class="x" aria-label="Cerrar">✕</button>${g.en in GPIC ? gpic(g, "sm").replace('class="gpic sm"', 'class="gpic sm" style="float:left;margin:0 10px 4px 0;background:rgba(255,255,255,.9)"') : ""}<b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm">${esc(g.d)}${also(g)}</span><br><button class="chip" data-say="${esc(g.en)}" style="margin-top:8px">🔊 Oír</button>`;
   pop.hidden = false;
 }
-function speak(t) { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
+// Audio en inglés con la voz del dispositivo. Si no hay voz, avisa y se sigue estudiando con el texto.
+const hasVoice = () => "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+function speak(t, slow) {
+  if (!hasVoice()) return toast("Este dispositivo no tiene audio en inglés disponible. Puedes seguir estudiando con el texto.");
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = slow ? .6 : .95;
+    const v = speechSynthesis.getVoices().find(x => /^en[-_]US/i.test(x.lang)) || speechSynthesis.getVoices().find(x => /^en/i.test(x.lang)); if (v) u.voice = v;
+    u.onerror = () => toast("No se pudo reproducir el audio. Puedes seguir estudiando con el texto.");
+    speechSynthesis.speak(u); } catch (e) { toast("No se pudo reproducir el audio. Puedes seguir estudiando con el texto."); }
+}
+let toastT = 0;
+function toast(msg) { let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4500); }
+// Botones de audio: velocidad normal y lenta.
+const sayBtns = (t, lbl = "Oír en inglés") => `<span class="says"><button class="say" data-say="${esc(t)}" aria-label="${lbl}">🔊</button><button class="say slow" data-say="${esc(t)}" data-slow="1" aria-label="${lbl}, despacio">🐢</button></span>`;
+// Pregunta en inglés con su ayuda en español. Con «Inglés + español» la traducción se ve siempre;
+// con «Solo inglés» queda un botón «Ver en español» en cada pregunta (la ayuda nunca se quita sola). noHelp = simulacro sin ayuda.
+function qHTML(q, order, noHelp) {
+  const sh = both() && !noHelp;
+  return `<div class="qwrap"><div class="row" style="align-items:flex-start"><p class="q">${noHelp ? esc(q.en) : gl(q.en)}</p>${sayBtns(q.en, "Oír la pregunta")}</div>
+  ${noHelp ? "" : `<p class="qes esx" ${sh ? "" : "hidden"}>${esc(q.es)}</p>`}
+  <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${noHelp ? esc(q.o[k].en) : gl(q.o[k].en)}${noHelp ? "" : `<small class="esx" ${sh ? "" : "hidden"}>${esc(q.o[k].es)}</small>`}</button>`).join("")}</div>
+  ${noHelp || sh ? "" : `<button class="chip ves" data-ves aria-expanded="false">Ver en español</button>`}</div>`;
+}
 
 /* ---------- Ilustraciones ---------- */
 const COL = { you: "#1f6feb", other: "#d1242f", amb: "#ffffff", pol: "#1b2733", bus: "#f5b800", truck: "#9aa5b1" };
-function sceneSVG(sc, full) {
-  if (!sc) return "";   // full = false: no muestra las pistas de la respuesta
+function sceneSVG(sc, full, alt) {
+  if (!sc) return "";
+  const lab = esc(alt || sc.alt || "Ilustración de la situación");
+  if (sc.svg) return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="${lab}">${typeof sc.svg === "function" ? sc.svg(full) : sc.svg}</svg>`;   // full = false: no muestra las pistas de la respuesta
   const G = "#bfe0b0", R = "#59616d", W = "#ffffff", Y = "#f2c200";
   let bg = `<rect width="300" height="300" fill="${G}"/>`;
   const dash = (x1, y1, x2, y2, c = W) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-dasharray="12 10"/>`;
@@ -347,11 +415,11 @@ function sceneSVG(sc, full) {
     else if (k === "txt" && full) fg += `<text x="${a}" y="${b}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif" stroke="#0009" stroke-width="3" paint-order="stroke">${c}</text>`;
   }
   const mk = (id, c) => `<marker id="m${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
-  return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="Ilustración de la situación vista desde arriba"><defs>${mk("you", COL.you) + mk("other", COL.other) + mk("w", W) + mk("k", "#111")}</defs>${bg}${fg}</svg>`;
+  return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="${lab}"><defs>${mk("you", COL.you) + mk("other", COL.other) + mk("w", W) + mk("k", "#111")}</defs>${bg}${fg}</svg>`;
 }
 
 /* ---------- Navegación ---------- */
-const VIEWS = { welcome, home, quiz: quizStart, gloss, prog };
+const VIEWS = { welcome, home, quiz: quizStart, gloss, prog, sim: () => simHome(), listen: () => listenHome() };
 function go(v, arg) {
   pop.hidden = true; if ("speechSynthesis" in window) speechSynthesis.cancel();
   nav.hidden = v === "welcome" || v === "lesson";
@@ -360,7 +428,8 @@ function go(v, arg) {
 }
 nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.v); });
 document.addEventListener("click", e => {
-  const s = e.target.closest("[data-say]"); if (s) { speak(s.dataset.say); return; }
+  const s = e.target.closest("[data-say]"); if (s) { speak(s.dataset.say, !!s.dataset.slow); return; }
+  const ve = e.target.closest("[data-ves]"); if (ve) { const w = ve.closest(".qwrap") || ve.parentElement, open = ve.getAttribute("aria-expanded") !== "true"; w.querySelectorAll(".esx").forEach(x => { x.hidden = !open; }); ve.setAttribute("aria-expanded", open); ve.textContent = open ? "Ocultar el español" : "Ver en español"; return; }
   if (e.target.closest(".pop .x")) { pop.hidden = true; return; }
   const g = e.target.closest(".g"); if (g) { showTerm(g.dataset.g); return; }
   if (!e.target.closest(".pop")) pop.hidden = true;
@@ -370,17 +439,19 @@ document.addEventListener("click", e => {
 function welcome() {
   view.innerHTML = `
   <p class="mut sm">Get Your Driver License · Florida</p>
-  <h1>Aprende a manejar de verdad y pasa el examen</h1>
-  <p class="mut">Lecciones de 3 minutos, con ilustraciones y explicadas en español. El examen es en inglés: aquí lo practicas en inglés hasta que te salga fácil.</p>
+  <h1>Prepárate para el examen de licencia de Florida</h1>
+  <p>Soy Diego, creador de Get Your Driver License. Creé esta aplicación para ayudar a las personas que hablan español a prepararse para obtener su licencia de conducir en Florida. Mi objetivo es ofrecer una forma clara y práctica de estudiar, comprender las normas de tránsito y familiarizarse con el vocabulario en inglés.</p>
+  <p class="mut">Lecciones cortas, con ilustraciones y explicadas en español. Los exámenes de Florida se presentan en inglés, así que aquí practicas las preguntas en inglés con su traducción.</p>
   <form class="card" id="f">
     <label for="n">¿Cómo te llamas?</label>
     <input id="n" type="text" autocomplete="given-name" required maxlength="60">
     ${MAIL_URL ? `<label for="e">Tu correo (opcional)</label>
     <input id="e" type="email" autocomplete="email" inputmode="email" maxlength="120">
-    <label class="chk"><input type="checkbox" id="mk"><span>Sí, quiero recibir mi bienvenida y mis resultados por correo. Puedo darme de baja cuando quiera.</span></label>` : ""}
-    <p class="sm mut">Con tu nombre guardamos tu avance y te damos tu reporte después de cada práctica. Tu avance se guarda en este teléfono: sigue siempre desde el mismo.</p>
+    <label class="chk"><input type="checkbox" id="mk"><span>Sí, quiero recibir por correo la bienvenida, un resumen al terminar cada etapa, información sobre documentos y el examen práctico, y hasta dos recordatorios si dejo de estudiar. Puedo darme de baja cuando quiera.</span></label>` : ""}
+    <p class="sm mut">Tu nombre solo se usa para saludarte y para tu certificado; no es una cuenta ni lleva contraseña. Tu avance se guarda en este navegador, en este dispositivo: si abres la aplicación en otro navegador o en otro teléfono, empiezas de cero, y si borras los datos del navegador, se pierde.</p>
     <button class="btn">Empezar mi ruta</button>
   </form>
+  <p class="sm mut">Estas prácticas te ayudan a repasar las reglas y familiarizarte con el vocabulario. Complétalas con el estudio del manual oficial vigente del FLHSMV.</p>
   <p class="sm mut">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV. Las imágenes de las señales son las oficiales del gobierno federal (FHWA, Standard Highway Signs), de dominio público.</p>`;
   $("#f").addEventListener("submit", e => { e.preventDefault(); const em = MAIL_URL && $("#e") && $("#e").value.trim() && $("#e").checkValidity() ? $("#e").value.trim().toLowerCase() : ""; S.user = { name: $("#n").value.trim(), email: em, mail: !!(em && $("#mk") && $("#mk").checked), since: Date.now() }; save(); mailSend(); askExp(); });
 }
@@ -395,17 +466,22 @@ function mailEtapa(m, i) {
     bien: cs.filter(c => st(c.id).done && level(c.id) === 3).map(c => c.t.es).slice(0, 3), flojo: cs.filter(c => st(c.id).done && st(c.id).seen && level(c.id) === 1).map(c => c.t.es).slice(0, 3),
     siguiente: nx ? nombreEtapa(nx) : "", siguienteLecciones: nx ? nx.ids.length : 0 };
 }
-function mailSend() {
-  if (!MAIL_URL || !S.user || !S.user.mail || !S.user.email) return;
-  try {
-    const hechas = MODULES.map((m, i) => S.stamps[m.id] ? mailEtapa(m, i) : null).filter(Boolean);
+function mailBody() {
+    const hechas = MODULES.map((m, i) => modDone(m) ? mailEtapa(m, i) : null).filter(Boolean);   // solo etapas completas con el contenido actual
     hechas.forEach((e, k) => { const prev = hechas[k - 1]; if (prev && prev.pct != null && e.pct != null && prev.n === e.n - 1) e.vsPuntos = e.pct - prev.pct; });
     const ni = CONCEPTS.findIndex(c => !st(c.id).done), cm = ni >= 0 ? MODULES.find(m => m.ids.includes(CONCEPTS[ni].id)) : null;
-    const body = { v: 1, acepta: true, email: S.user.email, nombre: S.user.name, etapas: hechas,
-      resumen: { etapasHechas: hechas.length, lecciones: doneCount(), etapaActual: cm ? nombreEtapa(cm) : "", faltanEnEtapa: cm ? cm.ids.filter(id => !st(id).done).length : 0 } };
-    fetch(MAIL_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(() => {});
-  } catch (e) {}
+    const body = { v: 1, acepta: true, email: S.user.email, nombre: S.user.name, etapas: hechas, contenidoV: CONTENT_V,
+      resumen: { completo: allDone(), contenidoV: CONTENT_V, etapasHechas: hechas.length, lecciones: doneCount(), etapaActual: cm ? nombreEtapa(cm) : "", faltanEnEtapa: cm ? cm.ids.filter(id => !st(id).done).length : 0 } };
+    return body;
 }
+function mailSend() {
+  if (!MAIL_URL || !S.user || !S.user.mail || !S.user.email) return;
+  try { fetch(MAIL_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(mailBody()), keepalive: true }).catch(() => {}); } catch (e) {}
+}
+
+// La baja de los correos solo se hace con el enlace firmado que trae cada correo: la app no la pide con el correo solo
+// (cualquiera podría escribir un correo ajeno) y no guarda la clave de firma. Desde aquí solo se deja de avisar el avance.
+function mailStop() { if (S.user) { S.user.mail = false; S.user.avisoOff = Date.now(); save(); } }
 
 /* ---------- Mi ruta ---------- */
 const doneCount = () => CONCEPTS.filter(c => st(c.id).done).length;
@@ -415,12 +491,35 @@ const modOf = id => MODULES.find(m => m.ids.includes(id));
 // Quien no pasa la prueba rápida de lo básico no vuelve a ver la opción de saltarse cosas.
 const canSkip = m => !S.place[m.id] && S.place.m0 !== "fail";
 const canShortcut = m => S.place[m.id] !== "fail" && S.place.m0 !== "fail";
-function checkStamp() { const m = MODULES.find(x => !S.stamps[x.id] && x.ids.every(id => st(id).done)); if (!m) return null; S.stamps[m.id] = Date.now(); S.xp += 25; return m; }
-const stampEl = (m, cls = "") => `<div class="stamp ${S.stamps[m.id] ? "" : "off"} ${cls}"><div><b>${S.stamps[m.id] ? m.stamp.icon : "🔒"}</b><span>${esc(m.stamp.name)}</span></div></div>`;
+// Una etapa está completa si todas sus lecciones del contenido ACTUAL están hechas (no por tener el sello guardado).
+const modDone = m => m.ids.every(id => st(id).done);
+const modsDone = () => MODULES.filter(modDone);
+// Sello que se ganó en una versión anterior pero al que hoy le faltan lecciones nuevas.
+const modHist = m => !!S.stamps[m.id] && !modDone(m);
+// Registra la fecha real de las etapas completas y del final del curso, sin inventar fechas ni repetir millas.
+function syncStages(live) {
+  MODULES.forEach(m => { if (modDone(m) && !S.sv.t[m.id] && S.stamps[m.id]) {   // sin sello todavía: lo entrega checkStamp (con sus millas)
+    // Si la etapa ya estaba completa con el mismo contenido (sello anterior y sin lecciones nuevas), conserva esa fecha.
+    // Si no, la fecha exacta no quedó guardada: se usa la de hoy y se marca como «registrada al actualizar».
+    const old = S.stamps[m.id] && S.sv.prev && !m.ids.some(id => NEW_IDS.includes(id)) ? S.stamps[m.id] : 0;
+    S.sv.t[m.id] = old || Date.now(); if (!old && !live) (S.sv.est = S.sv.est || {})[m.id] = true; } });
+  if (allDone() && !S.fin) { const last = MODULES.reduce((a, m) => (S.sv.t[m.id] || 0) > (S.sv.t[a.id] || 0) ? m : a, MODULES[0]); S.fin = { v: CONTENT_V, t: S.sv.t[last.id] || Date.now(), est: !!(S.sv.est && S.sv.est[last.id]) }; }
+}
+// Lecciones que no existían en la versión de 69 lecciones (2026-11) ni en r1: una etapa que las incluye no reutiliza fechas viejas.
+const NEW_IDS = ["z_child", "d_dui", "d_phone", "d_sleep", "e_pedal", "x_permit", "x_practice"].concat(typeof NEW_R2 !== "undefined" ? NEW_R2 : []);
+let lastMiles = false;
+function checkStamp() {
+  const m = MODULES.find(x => modDone(x) && !S.sv.t[x.id]); lastMiles = false;
+  if (!m) { syncStages(true); return null; }
+  S.sv.t[m.id] = Date.now(); if (S.sv.est) delete S.sv.est[m.id];
+  if (!S.stamps[m.id]) { S.stamps[m.id] = S.sv.t[m.id]; S.xp += 25; lastMiles = true; }   // las millas se dan una sola vez
+  syncStages(true); return m;
+}
+const stampEl = (m, cls = "") => typeof stampSVG === "function" ? stampSVG(m, cls) : `<div class="stamp ${modDone(m) ? "" : "off"} ${cls}"><div><b>${modDone(m) ? m.stamp.icon : "🔒"}</b><span>${esc(m.stamp.name)}</span></div></div>`;
 function stampHTML(m) {
   if (!m) return "";
-  const n = Object.keys(S.stamps).length, fin = allDone();
-  return `<div class="card" style="text-align:center"><h3 style="margin-top:0">Etapa completada · sello ${n} de ${MODULES.length}</h3><div style="display:grid;place-items:center;margin:8px 0">${stampEl(m, "new")}</div><h2>${esc(m.t.es)}</h2><p>${esc(m.stamp.msg)}</p><div class="gain" style="margin:0">+25 millas de regalo</div>${fin ? `<p style="margin:12px 0 0"><b>Y con este sello… ¡terminaste todo!</b> Tienes un certificado esperándote.</p>` : ""}</div>`;
+  const n = modsDone().length, fin = allDone();
+  return `<div class="card" style="text-align:center"><h3 style="margin-top:0">Etapa completada · sello ${n} de ${MODULES.length}</h3><div style="display:grid;place-items:center;margin:8px 0">${stampEl(m, "new big")}</div><h2>${esc(nombreEtapa(m))}</h2><p>${esc(m.stamp.msg)}</p>${lastMiles ? `<div class="gain" style="margin:0">+25 millas de regalo</div>` : `<p class="sm mut" style="margin:0">Ya habías ganado este sello en una versión anterior: las millas de regalo se dan una sola vez.</p>`}${fin ? `<p style="margin:12px 0 0"><b>Completaste todas las etapas.</b> Ya puedes ver tu certificado de finalización.</p>` : ""}</div>`;
 }
 function home() {
   const dn = doneCount(), total = CONCEPTS.length, lv = levelOf(S.xp), sk = streakNow();
@@ -437,6 +536,7 @@ function home() {
   view.innerHTML = `
   <p class="mut sm">Get Your Driver License · Florida</p>
   <h1>Hola, ${first()}</h1>
+  ${saveWarn()}
   <div class="stats">
     <div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div>
     <div class="stat"><b>${S.xp}</b><span>milla${S.xp === 1 ? "" : "s"}</span></div>
@@ -445,13 +545,17 @@ function home() {
   <div class="card"><div class="row"><b>${lv.name}</b><span class="mut sm" style="text-align:right">${lv.next ? `falta${lv.left === 1 ? "" : "n"} ${lv.left} milla${lv.left === 1 ? "" : "s"} para «${lv.next}»` : "nivel máximo"}</span></div><div class="bar gold" style="margin-bottom:0"><i style="width:${lv.pct}%"></i></div></div>
   <div class="card"><h2>${today[0]}</h2><p class="mut">${today[1]}</p>${cta}
     ${due && dn ? `<div style="height:10px"></div><button class="btn sec" data-go="quiz">Repasar ${due} tema${due > 1 ? "s" : ""} que toca${due > 1 ? "n" : ""} hoy</button>` : ""}</div>
-  <div class="card"><div class="row"><b>Tus sellos</b><span class="mut sm" style="text-align:right">${Object.keys(S.stamps).length} de ${MODULES.length} etapas</span></div><div class="stamps">${MODULES.map(m => stampEl(m)).join("")}</div>${allDone() ? `<div style="height:12px"></div><button class="btn" data-cert>🎓 Ver mi certificado</button>` : `<p class="sm mut" style="margin:10px 0 0">Cada etapa que terminas te da un sello. Con todos, recibes tu certificado.</p>`}</div>
-  <div class="card"><div class="row"><b>🔤 Palabras de esta etapa</b><span class="mut sm" style="text-align:right">${gk} de ${gcur.length} aprendidas</span></div><div class="bar"><i style="width:${gcur.length ? gk / gcur.length * 100 : 0}%"></i></div><button class="btn sec" data-glos="${curMod.id}">Estudiar estas palabras</button></div>
+  <div class="card"><div class="row"><b>Tus sellos</b><span class="mut sm" style="text-align:right">${modsDone().length} de ${MODULES.length} etapas</span></div><div class="stamps">${MODULES.map(m => stampEl(m)).join("")}</div>${allDone() ? `<div style="height:12px"></div><button class="btn" data-cert>🎓 Ver mi certificado de finalización</button>` : `<p class="sm mut" style="margin:10px 0 0">Cada etapa que completas te da un sello. Con los siete, recibes el certificado de finalización de Get Your Driver License.</p>${MODULES.some(modHist) ? `<p class="sm" style="margin:8px 0 0"><b>Sellos con lecciones nuevas:</b> ${esc(MODULES.filter(modHist).map(m => nombreEtapa(m) + " (" + m.ids.filter(id => !st(id).done).length + " por hacer)").join(", "))}. Ganaste esos sellos antes de que agregáramos lecciones: se ven con borde punteado hasta que completes las nuevas. Tus millas no cambian.</p>` : ""}`}</div>
+  <div class="card"><div class="row"><b>🔤 Palabras de esta etapa</b><span class="mut sm" style="text-align:right">${gk} de ${gcur.length} marcadas como conocidas</span></div><div class="bar"><i style="width:${gcur.length ? gk / gcur.length * 100 : 0}%"></i></div><button class="btn sec" data-glos="${curMod.id}">Estudiar estas palabras</button></div>
   ${MODULES.map(m => { const cs = m.ids.map(byId), d = cs.filter(c => st(c.id).done).length; const isNow = nextIdx >= 0 && m.ids.includes(CONCEPTS[nextIdx].id), num = MODULES.indexOf(m) + 1; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${num} de ${MODULES.length} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${d === cs.length ? "✓ Completa" : `${d} de ${cs.length} lecciones`}${isNow ? " · aquí vas" : ""}</small></span></summary><p class="sm mut">${esc(m.intro)}</p>${cs.length - d >= 2 && canSkip(m) ? `<button class="chip" data-place="${m.id}" style="margin-bottom:10px">⚡ Ya sé esto: prueba rápida</button>` : ""}<div class="bar"><i style="width:${d / cs.length * 100}%"></i></div>
-  <div class="path">${cs.map((c, i) => { const dn1 = st(c.id).done, now = CONCEPTS.indexOf(c) === nextIdx, lock = !dn1 && !now; return `<button class="st ${dn1 ? "done" : now ? "now" : "lock"}" ${lock ? "disabled" : `data-les="${c.id}"`}><span class="n">${dn1 ? "✓" : lock ? "🔒" : i + 1}</span><span class="tt">${esc(c.t.es)}<small>${esc(c.t.en)}${dn1 ? " · " + LVL[level(c.id)] : now ? " · 3 minutos" : ""}</small></span></button>`; }).join("")}</div></details>`; }).join("")}
-  <div class="path"><button class="st ${dn === total ? "now" : "lock"}" ${dn ? `data-go="quiz"` : "disabled"}><span class="n">🏁</span><span class="tt">Práctica<small>${dn ? "Solo de lo que te falta afianzar; lo que ya dominas no se repite" : "Se abre al terminar tu primera lección"}</small></span></button></div>
-  <h3>Idioma de las preguntas</h3>
-  <div class="chips"><button class="chip ${both() ? "on" : ""}" data-lang="both">Inglés + español</button><button class="chip ${both() ? "" : "on"}" data-lang="en">Solo inglés (como el examen)</button></div>`;
+  <div class="path">${cs.map((c, i) => { const dn1 = st(c.id).done, now = CONCEPTS.indexOf(c) === nextIdx, lock = !dn1 && !now; return `<button class="st ${dn1 ? "done" : now ? "now" : "lock"}" data-les="${c.id}" ${lock ? 'aria-label="' + esc(c.t.es) + ', más adelante en tu ruta"' : ""}><span class="n">${dn1 ? "✓" : i + 1}</span><span class="tt">${esc(c.t.es)}<small>${esc(c.t.en)}${dn1 ? " · " + LVL[level(c.id)] : now ? " · 3 minutos" : ""}</small></span></button>`; }).join("")}</div></details>`; }).join("")}
+  <div class="path"><button class="st ${dn === total ? "now" : "lock"}" ${dn ? `data-go="quiz"` : "disabled"}><span class="n">🏁</span><span class="tt">Práctica<small>${dn ? "Primero lo que necesitas repasar; lo que respondiste bien vuelve más adelante" : "Se abre al terminar tu primera lección"}</small></span></button></div>
+  <h3>Idioma de las preguntas de práctica</h3>
+  <p class="sm mut" style="margin-top:0">Las lecciones siempre te explican en español. Aquí eliges cómo ves las preguntas.</p>
+  <div class="chips"><button class="chip ${both() ? "on" : ""}" data-lang="both">Inglés + español</button><button class="chip ${both() ? "" : "on"}" data-lang="en">Inglés, con botón «Ver en español»</button></div>
+  ${both() && doneCount() >= 12 ? `<p class="sm mut">Cuando te sientas listo, prueba «Inglés, con botón»: el examen oficial es solo en inglés. La ayuda sigue a un toque.</p>` : ""}
+  <div class="card"><div class="row"><b>📝 Simulacro de examen</b><span class="mut sm">no oficial</span></div><p class="sm mut">50 preguntas en inglés, 60 minutos, sin ayuda. Se aprueba con 40. No es necesario para tu certificado.</p><button class="btn sec" data-go="sim">Ir a los simulacros</button></div>
+  <div class="card"><div class="row"><b>👂 Escuchar instrucciones del examen práctico</b></div><p class="sm mut">Frases que te puede decir el examinador, en audio normal y lento.</p><button class="btn sec" data-go="listen">Practicar a escuchar</button></div>`;
   view.onclick = e => {
     const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les);
     const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
@@ -462,7 +566,8 @@ function home() {
   };
 }
 function level(id) { const s = st(id); if (!s.seen) return 0; if (s.box <= 1) return 1; if (s.box <= 2) return 2; return 3; }
-const LVL = ["Sin practicar", "Hay que reforzar", "Va mejorando", "Dominado"];
+// Nivel según el repaso espaciado (respuestas recientes), no un examen de dominio.
+const LVL = ["Sin preguntas respondidas", "Conviene repasar", "En progreso", "Buenos resultados recientes"];
 
 /* ---------- Prueba rápida: saltarse lo que ya sabe ---------- */
 let P = null;
@@ -473,12 +578,28 @@ function askExp() {
   <button class="item" data-x="otro"><span class="tt">Sí, en otro país<small>Sé manejar, pero no conozco las reglas de aquí</small></span><span class="mut">›</span></button>
   <button class="item" data-x="usa"><span class="tt">Sí, en Estados Unidos<small>Solo me falta pasar el examen</small></span><span class="mut">›</span></button>`;
   view.onclick = e => {
-    const b = e.target.closest("[data-x]"); if (!b) return; S.user.exp = b.dataset.x; save();
-    if (b.dataset.x === "no") return go("home");
-    view.innerHTML = `<h1>Entonces vamos más rápido</h1><p>Haz una prueba corta de ${MODULES[0].ids.length} preguntas sobre lo básico. Lo que respondas bien <b>te lo saltamos</b>; solo te explicamos lo que te falte.</p><p class="mut sm">Puedes hacer lo mismo en cada etapa con el botón «Ya sé esto».</p><button class="btn" data-p>Hacer la prueba rápida</button><div style="height:10px"></div><button class="btn sec" data-h>Prefiero ver todo desde el principio</button>`;
-    view.onclick = e2 => { if (e2.target.closest("[data-p]")) return placeStart("m0"); if (e2.target.closest("[data-h]")) go("home"); };
-    window.scrollTo(0, 0);
+    const b = e.target.closest("[data-x]"); if (!b) return; S.user.exp = b.dataset.x; save(); askEng();
   };
+}
+// Segunda pregunta, aparte: nivel de inglés. Con las dos respuestas se recomienda por dónde empezar (sin bloquear nada).
+function askEng() {
+  view.innerHTML = `<h1>¿Y cómo te va con el inglés?</h1><p class="mut">El examen oficial de Florida es solo en inglés. Esto nos ayuda a mostrarte la ayuda que necesitas.</p>
+  <button class="item" data-e="none"><span class="tt">Casi no lo entiendo<small>Necesito todo en español al principio</small></span><span class="mut">›</span></button>
+  <button class="item" data-e="some"><span class="tt">Entiendo algo<small>Leo despacio y a veces necesito traducción</small></span><span class="mut">›</span></button>
+  <button class="item" data-e="good"><span class="tt">Lo leo bien<small>Quiero practicar como en el examen</small></span><span class="mut">›</span></button>`;
+  window.scrollTo(0, 0);
+  view.onclick = e => { const b = e.target.closest("[data-e]"); if (!b) return; S.user.eng = b.dataset.e; S.lang = b.dataset.e === "good" ? "en" : "both"; save(); recommend(); };
+}
+function recommend() {
+  const ex = S.user.exp, en = S.user.eng, fresh = ex === "no";
+  const engTxt = en === "none" ? "Las lecciones te explican todo en español, con ilustraciones. Las palabras y frases en inglés vienen con traducción y audio (normal y lento)." : en === "some" ? "Verás las preguntas en inglés con la traducción debajo. Cuando te sientas listo, puedes pasar a «Inglés, con botón Ver en español»." : "Las preguntas de práctica salen en inglés, como en el examen, con un botón «Ver en español» por si lo necesitas.";
+  view.innerHTML = `<h1>Te recomendamos empezar así</h1>
+  <div class="card"><b class="h">${fresh ? "Por Lo básico, desde la primera lección" : "Con una prueba rápida de Lo básico"}</b><p style="margin:6px 0 0">${fresh ? "Primero conoces el carro, la calle y las palabras que más salen en el examen. Una idea por pantalla, sin apuro." : `Haz una prueba corta de ${MODULES[0].ids.length} preguntas. Lo que respondas bien te lo saltas; solo te explicamos lo que te falte.`}</p></div>
+  <div class="card"><b class="h">Idioma</b><p style="margin:6px 0 0">${engTxt}</p></div>
+  <p class="sm mut">Es solo una recomendación: puedes abrir cualquier etapa y cualquier lección desde tu ruta.</p>
+  ${fresh ? `<button class="btn" data-h>Empezar</button>` : `<button class="btn" data-p>Hacer la prueba rápida</button><div style="height:10px"></div><button class="btn sec" data-h>Prefiero ver todo desde el principio</button>`}`;
+  window.scrollTo(0, 0);
+  view.onclick = e => { if (e.target.closest("[data-p]")) return placeStart("m0"); if (e.target.closest("[data-h]")) go("home"); };
 }
 function placeStart(mid) {
   const m = MODULES.find(x => x.id === mid);
@@ -490,9 +611,7 @@ function placeShow() {
   P.lock = false;
   view.innerHTML = `<div class="fade"><div class="row"><span class="sm mut">Prueba rápida · ${P.i + 1} de ${P.ids.length}</span><button class="chip" style="flex:none" data-quit>Terminar</button></div>
   <div class="bar"><i style="width:${P.i / P.ids.length * 100}%"></i></div>
-  <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
-  ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
-  <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div>
+  ${qHTML(q, order)}
   <button class="btn sec" data-idk>No la sé: explíquenmela después</button></div>`;
   window.scrollTo(0, 0);
   const next = () => { P.i++; placeShow(); };
@@ -517,15 +636,15 @@ function placeDone() {
   const xp = pass ? n * 5 : 5, up = gain(xp), newDay = n + P.bad.length >= 3 ? touchStreak() : false, stamp = checkStamp(); save(); mailSend();
   const left = P.m.ids.filter(id => !st(id).done), li = ids => `<ul class="cl">${ids.map(id => `<li>${esc(byId(id).t.es)}</li>`).join("")}</ul>`;
   view.innerHTML = pass ? `<div class="cele"><span class="em">⚡</span><h1>Te saltaste ${n} ${n > 1 ? "lecciones" : "lección"}</h1><div class="gain">+${xp} millas</div>
-    <p>${n} de ${total} correctas. ${left.length ? "No te vamos a hacer estudiar lo que ya sabes: solo te explicamos lo que falta." : "Ya sabes todo lo de esta etapa. Pasamos a la siguiente."}</p></div>
+    <p>${n} de ${total} correctas. ${left.length ? "Las lecciones que respondiste bien quedan completadas; las demás te las explicamos." : "Respondiste bien una pregunta de cada lección de esta etapa. Quedan completadas y se repasan en la práctica."}</p></div>
   ${stampHTML(stamp)}
   ${up ? `<div class="box ok"><b class="h">Subiste de nivel</b>Tu nuevo nivel: <b>${esc(up)}</b>.</div>` : ""}
-  <div class="box ok"><b class="h">Esto ya lo sabes</b>${li(P.ok)}</div>
+  <div class="box ok"><b class="h">Respondiste bien (lecciones completadas)</b>${li(P.ok)}</div>
   ${left.length ? `<h3>Esto te lo explicamos (${left.length} ${left.length > 1 ? "lecciones" : "lección"} de 3 minutos)</h3><div class="card">${li(left)}</div>` : ""}
   <button class="btn" data-h>Seguir con mi ruta</button>`
-  : `<div class="cele"><span class="em">🌱</span><h1>Vamos desde el principio</h1><div class="gain">+${xp} millas por intentarlo</div>
+  : `<div class="cele"><span class="em">🌱</span><h1>Estudiemos esta etapa completa</h1><div class="gain">+${xp} millas por intentarlo</div>
     <p>Acertaste ${n} de ${total}. Para saltarte esta etapa hacía falta 80%.</p></div>
-  <div class="card"><p><b>No pasa nada, y de hecho es lo mejor.</b> Esta etapa es la base de todo lo demás: te la explicamos paso a paso, con ilustraciones, en lecciones de 3 minutos.</p><p class="mut" style="margin:0">Lo que ya sabes te va a salir fácil y rápido.</p></div>
+  <div class="card"><p>Te explicamos esta etapa paso a paso, con ilustraciones, en lecciones cortas.</p><p class="mut" style="margin:0">Las lecciones que ya conoces te tomarán menos tiempo.</p></div>
   <button class="btn" data-h>Empezar mi ruta</button>`;
   view.onclick = e => { if (e.target.closest("[data-h]")) go("home"); };
   window.scrollTo(0, 0);
@@ -534,25 +653,31 @@ function placeDone() {
 /* ---------- Certificado ---------- */
 function certificate() {
   nav.hidden = false; pop.hidden = true;
-  const last = Math.max(...Object.values(S.stamps)), d = new Date(last).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
-  view.innerHTML = `<div class="cele noprint" style="padding-bottom:0"><span class="em">🎓</span><h1>¡Lo lograste, ${first()}!</h1>
-    <p>Completaste todas las etapas. Oficialmente sabes más reglas de tránsito que mucha gente que ya tiene licencia.</p></div>
+  syncStages(); const fin = S.fin || { t: Date.now(), est: true }, d = new Date(fin.t).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+  const tot = CONCEPTS.reduce((t, c) => { const x = st(c.id); t.ok += x.ok; t.bad += x.bad; return t; }, { ok: 0, bad: 0 });
+  const weak = CONCEPTS.filter(c => st(c.id).done && st(c.id).seen && level(c.id) === 1), skipped = CONCEPTS.filter(c => st(c.id).skip).length;
+  view.innerHTML = `<div class="cele noprint" style="padding-bottom:0"><span class="em">🎓</span><h1>Completaste todas las etapas, ${first()}</h1>
+    <p>Terminaste el material de estudio de Get Your Driver License. Este es tu certificado de finalización.</p></div>
   <div class="cert">
     <small style="letter-spacing:.14em;text-transform:uppercase">Get Your Driver License · Florida</small>
-    <h2>Certificado</h2>
-    <small>de que se lo tomó en serio</small>
-    <p style="margin:16px 0 0">Se reconoce a</p>
+    <h2>Certificado de finalización de Get Your Driver License</h2>
+    <p style="margin:16px 0 0">Se otorga a</p>
     <div class="nm">${esc(S.user.name)}</div>
-    <p style="margin:6px 0 0">por completar las <b>${CONCEPTS.length} lecciones</b>${knownCount() ? `, ganarse <b>${S.xp} millas</b> y aprender <b>${knownCount()} palabra${knownCount() === 1 ? "" : "s"}</b> del examen` : ` y ganarse <b>${S.xp} millas</b>`}, sin saltarse un solo PARE.</p>
+    <p style="margin:6px 0 0">por completar las <b>${CONCEPTS.length} lecciones</b> de las <b>${MODULES.length} etapas</b> del material de estudio.</p>
     <div class="stamps" style="justify-content:center;margin:18px 0 0">${MODULES.map(m => stampEl(m)).join("")}</div>
     <div class="sig">Diego Herrera</div>
-    <small>Creador de Get Your Driver License · ${d}</small>
-    <small style="margin-top:16px">Este certificado no es una licencia ni un documento oficial, y no sirve para manejar. No se lo muestres a un policía. Sirve para presumir, para la nevera y para recordarte que ya te preparaste para el examen de verdad.</small>
+    <small>Creador de Get Your Driver License · ${fin.est ? `Fecha registrada: ${d}` : `Completado el ${d}`}</small>${fin.est ? `<small>La versión anterior de la aplicación no guardaba la fecha exacta en que terminaste; esta es la fecha en que la aplicación lo registró.</small>` : ""}
+    <small style="margin-top:16px">Este certificado reconoce que se completó el material de estudio de esta aplicación. No evalúa el dominio de las normas de tránsito, no es un documento oficial y no sustituye cursos, exámenes ni requisitos del FLHSMV o del estado de Florida.</small>
   </div>
   <button class="btn noprint" data-print>Guardar o imprimir mi certificado</button><p class="sm mut noprint" style="text-align:center;margin:8px 0 10px">Si el botón no abre nada, tómale una captura de pantalla.</p>
+  <div class="card noprint"><h2>Tus resultados</h2>
+    <p class="sm" style="margin:0 0 6px"><b>Lecciones completadas:</b> ${doneCount()} de ${CONCEPTS.length}${skipped ? ` (${skipped} por la prueba rápida)` : ""}. Una lección se completa al llegar al final, aunque alguna respuesta haya sido incorrecta.</p>
+    <p class="sm" style="margin:0 0 6px"><b>Respuestas en lecciones y prácticas:</b> ${tot.ok} correctas y ${tot.bad} incorrectas, contando repasos y segundas oportunidades.</p>
+    <p class="sm" style="margin:0"><b>Temas que necesitan repaso:</b> ${weak.length ? esc(weak.map(c => c.t.es).slice(0, 8).join(", ")) + (weak.length > 8 ? ` y ${weak.length - 8} más` : "") : "ninguno según tus respuestas más recientes"}.</p></div>
+  <div class="box why noprint"><b class="h">Opcional: una práctica con todos los temas</b>Si quieres comprobar lo que recuerdas, haz prácticas con todos los temas. No es un requisito para el certificado ni equivale al examen oficial.<div style="height:10px"></div><button class="btn sec" data-allq>Practicar con todos los temas</button></div>
   <button class="btn sec noprint" data-h>Volver a mi ruta</button>
-  <p class="sm mut noprint" style="margin-top:12px">Ahora sí: saca tu cita y ve por la licencia de verdad. Sigue practicando de vez en cuando para llegar con todo fresco.</p>`;
-  view.onclick = e => { if (e.target.closest("[data-print]")) return window.print(); if (e.target.closest("[data-h]")) go("home"); };
+  <p class="sm mut noprint" style="margin-top:12px">El siguiente paso es prepararte para realizar el trámite: revisa en flhsmv.gov los documentos que te corresponden y pide tu cita. Para repasar lo aprendido antes del examen, sigue practicando y estudia el manual oficial vigente.</p>`;
+  view.onclick = e => { if (e.target.closest("[data-print]")) return window.print(); if (e.target.closest("[data-allq]")) return go("quiz", true); if (e.target.closest("[data-h]")) go("home"); };
   window.scrollTo(0, 0);
 }
 
@@ -560,39 +685,51 @@ function certificate() {
 let L = null;
 function lessonStart(id) {
   const c = byId(id);
-  L = { c, x: LESSON[id], step: 0, xp: 0, right: 0, review: st(id).done, steps: ["hook", "explain", "tip", "words", "q0", "q1", "done"] };
+  // Una idea por pantalla: situación → la regla en puntos → por qué → en inglés → otro ejemplo → palabras → 2 preguntas.
+  L = { c, x: LESSON[id], step: 0, xp: 0, right: 0, review: st(id).done, steps: ["hook", "explain", "why", "english", "example", "words", "q0", "q1", "done"] };
   lessonShow();
 }
+// Divide la regla en frases para mostrarla en puntos cortos (sin cortar «EE. UU.» ni «a. m.»).
+const PROT = [["EE. UU.", "\u0001"], ["a. m.", "\u0002"], ["p. m.", "\u0003"]];
+function bullets(t) {
+  let k = String(t); PROT.forEach(([a, b]) => { k = k.split(a).join(b); });
+  return k.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(«])/).map(x => { PROT.forEach(([a, b]) => { x = x.split(b).join(a); }); return x.trim(); }).filter(Boolean);
+}
+// Palabras clave de la lección (las primeras del glosario que aparecen en la regla en inglés).
+const keyTerms = c => GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en) + "\\b", "i").test(c.rule.en)).slice(0, 4);
 function lessonShow() {
-  const { c, x } = L, name = L.steps[L.step], n = L.steps.length - 1;
-  const head = `<div class="row"><span class="sm mut">${esc(c.t.es)}</span><span style="display:flex;gap:6px;flex:none"><button class="chip" data-gopen="l">🔤 Glosario</button><button class="chip" data-quit>Salir</button></span></div><div class="steps">${L.steps.slice(0, n).map((_, k) => `<i class="${k <= L.step ? "on" : ""}"></i>`).join("")}</div>`;
+  const { c, x } = L, name = L.steps[L.step], n = L.steps.length - 1, alt = (typeof ALT !== "undefined" && ALT[c.id]) || {};
+  const head = `<div class="row"><span class="sm mut">${esc(c.t.es)}</span><span style="display:flex;gap:6px;flex:none"><button class="chip" data-gopen="l">🔤 Glosario</button><button class="chip" data-quit>Salir</button></span></div><div class="steps" aria-label="Paso ${Math.min(L.step + 1, n)} de ${n}">${L.steps.slice(0, n).map((_, k) => `<i class="${k <= L.step ? "on" : ""}"></i>`).join("")}</div>`;
   const cont = t => `<button class="btn" data-next>${t || "Continuar"}</button>`;
   let h = "";
   if (name === "hook") {
     const order = shuffle([0, 1, 2]);
-    h = `<h3 style="margin-top:0">Imagina esta situación</h3>${sceneSVG(x.scene)}<p class="q">${esc(x.hook.q)}</p><p class="sm mut">Todavía no te lo hemos explicado: responde lo que tú harías. No cuenta para tu puntaje.</p>
-    <div id="opts">${order.map(k => `<button class="opt" data-hk="${k}">${esc(x.hook.o[k])}</button>`).join("")}</div><div id="fb"></div>`;
+    h = `<h3 style="margin-top:0">Imagina esta situación</h3>${sceneSVG(x.scene, false, alt.q)}<p class="q">${esc(x.hook.q)}</p><p class="sm mut">Todavía no te lo explicamos: responde lo que tú harías, o sáltala. No cuenta para tu puntaje ni da la lección por aprendida.</p>
+    <div id="opts">${order.map(k => `<button class="opt" data-hk="${k}">${esc(x.hook.o[k])}</button>`).join("")}</div><div id="fb"><button class="btn sec" data-next>Saltar esta pregunta</button></div>`;
   } else if (name === "explain") {
-    h = `<h3 style="margin-top:0">La regla</h3>${sceneSVG(x.sceneFull || x.scene, true)}<div class="card"><p>${esc(c.rule.es)}</p></div>
-    <div class="box why"><b class="h">¿Por qué existe esta regla?</b>${esc(c.why.es)}</div>
-    <h3>Esto es lo que puedes esperar en el examen</h3><div class="card"><div class="row" style="align-items:flex-start"><p style="margin:0">${gl(c.rule.en)}</p><button class="say" style="flex:none" data-say="${esc(c.rule.en)}" aria-label="Oír en inglés">🔊</button></div><p class="sm mut" style="margin:8px 0 0">Así aparece esta regla en inglés. Toca las palabras subrayadas para ver qué significan.</p></div>${cont()}`;
-  } else if (name === "tip") {
-    h = `<div class="tip"><small>Para que no se te olvide</small>${esc(x.tip)}</div>
-    <h3>Otro ejemplo</h3><div class="card"><p style="margin:0">${esc(c.sit.es)}</p></div>
-    ${c.world ? `<div class="box warn"><b class="h">🌎 Ojo si manejabas en otro país</b>${esc(c.world)}</div>` : ""}${cont()}`;
+    const kt = keyTerms(c);
+    h = `<h3 style="margin-top:0">La regla</h3>${sceneSVG(x.sceneFull || x.scene, true, alt.full || alt.q)}${alt.legend ? `<p class="sm mut legend">${esc(alt.legend)}</p>` : ""}
+    ${kt.length ? `<div class="keys" aria-label="Palabras clave">${kt.map(g => `<span class="key"><b>${esc(g.es)}</b> = ${esc(g.en)}</span>`).join("")}</div>` : ""}
+    <div class="card"><ul class="rule">${bullets(c.rule.es).map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>${cont()}`;
+  } else if (name === "why") {
+    h = `<div class="tip"><small>Para que no se te olvide</small>${esc(x.tip)}</div><div class="box why"><b class="h">¿Por qué existe esta regla?</b>${esc(c.why.es)}</div>${cont()}`;
+  } else if (name === "english") {
+    h = `<h3 style="margin-top:0">Así aparece en inglés</h3><p class="sm mut">Escúchala a velocidad normal 🔊 o despacio 🐢. Toca las palabras subrayadas para ver qué significan.</p>
+    <div class="card"><div class="row" style="align-items:flex-start"><p style="margin:0">${gl(c.rule.en)}</p>${sayBtns(c.rule.en)}</div>
+    <details class="tr"><summary>Ver la traducción</summary><p class="sm" style="margin:8px 0 0">${esc(c.rule.es)}</p></details></div>${cont()}`;
+  } else if (name === "example") {
+    h = `<h3 style="margin-top:0">Otro ejemplo</h3><div class="card"><p style="margin:0">${esc(c.sit.es)}</p></div>
+    ${c.world ? `<div class="box warn"><b class="h">Ojo si manejabas en otro país</b>${esc(c.world)}</div>` : ""}${cont()}`;
   } else if (name === "words") {
     const terms = GLOSSARY.filter(g => new RegExp("\\b" + reEsc(g.en), "i").test(c.rule.en + " " + c.q.map(q => q.en).join(" "))).filter(g => !S.w[g.en]).slice(0, 6);
     if (!terms.length || L.fast) { L.step++; return lessonShow(); }
     h = `<h3 style="margin-top:0">Palabras del examen</h3><p class="mut">Van a salir en las preguntas que siguen. Si ya conoces una, márcala y no te la volvemos a mostrar.</p>
-    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row" style="gap:12px">${gpic(g)}<div style="flex:1"><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}${also(g)}</span></div><button class="say" style="flex:none" data-say="${esc(g.en)}" aria-label="Oír">🔊</button></div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
+    ${terms.map(g => `<div class="card" style="margin:8px 0;padding:12px 14px"><div class="row" style="gap:12px">${gpic(g)}<div style="flex:1"><b>${esc(g.en)}</b> = ${esc(g.es)}<br><span class="sm mut">${esc(g.d)}${also(g)}</span></div>${sayBtns(g.en, "Oír " + g.en)}</div><button class="chip" style="margin-top:8px" data-know="${esc(g.en)}">Ya la sé</button></div>`).join("")}${cont("A las preguntas")}`;
   } else if (name === "q0" || name === "q1") {
     const vi = name === "q0" ? 0 : 2, q = c.q[vi];
     const order = q.o === TF ? [0, 1] : shuffle(q.o.map((_, k) => k));
     L.vi = vi;
-    h = `<h3 style="margin-top:0">Ahora como en el examen · ${name === "q0" ? 1 : 2} de 2</h3>
-    <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
-    ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
-    <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div><div id="fb"></div>`;
+    h = `<h3 style="margin-top:0">Ahora como en el examen · ${name === "q0" ? 1 : 2} de 2</h3>${qHTML(q, order)}<div id="fb"></div>`;
   } else return lessonDone();
   view.innerHTML = `<div class="fade">${head}${h}</div>`;
   view.onclick = e => {
@@ -605,13 +742,14 @@ function lessonShow() {
     if (b.dataset.hk !== undefined) {
       const k = +b.dataset.hk, right = k === 0;
       view.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (+o.dataset.hk === 0) o.classList.add("ok"); else if (o === b) o.classList.add("bad"); });
-      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "why"}"><b class="h">${right ? "Buena intuición" : "Casi todos responden eso la primera vez"}</b>${right ? "Eso es lo correcto. Ahora mira por qué." : "No pasa nada: para eso es esta lección. Mira cómo es y por qué."}</div>${right && canShortcut(modOf(c.id)) ? `<button class="btn" data-fast>Ya lo sabía: ir directo a las preguntas</button><div style="height:10px"></div><button class="btn sec" data-next>Ver la explicación de todos modos</button>` : cont("Ver la explicación")}`;
+      // Acertar aquí puede ser suerte: no cuenta como aprendido. Solo permite ir directo a las 2 preguntas, que sí cuentan.
+      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "why"}"><b class="h">${right ? "Bien pensado" : "No es eso. Es una confusión común"}</b>${right ? "Ahora revisa la regla y por qué existe." : `Lo correcto es: <b>${esc(x.hook.o[0])}</b>. La explicación que sigue te muestra por qué.`}</div>${right && canShortcut(modOf(c.id)) ? `<button class="btn" data-next>Ver la explicación</button><div style="height:10px"></div><button class="btn sec" data-fast>Ya conozco esta regla: ir a las preguntas</button>` : cont("Ver la explicación")}`;
     } else {
       const k = +b.dataset.k, q = c.q[L.vi], s = st(c.id), right = k === q.a;
       view.querySelectorAll(".opt").forEach(o => { o.disabled = true; const ok = +o.dataset.k; if (ok === q.a) o.classList.add("ok"); else if (ok === k) o.classList.add("bad"); });
       s.seen++; if (right) { s.ok++; L.right++; L.xp += XP_RIGHT; } else { s.bad++; }
       save();
-      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? pick(CHEERS) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${right ? "+" + XP_RIGHT + " millas" : "Recuerda: " + esc(x.tip)}</div>${!right ? `<div class="card"><b class="h" style="display:block;margin-bottom:4px">La regla completa</b><p style="margin:0">${esc(c.rule.es)}</p></div>${L.fast ? `<div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div>` : ""}` : ""}${cont(L.step === L.steps.length - 2 ? "Terminar la lección" : "Siguiente")}`;
+      $("#fb").innerHTML = `<div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? pick(CHEERS) : "Todavía no"}</b>${right ? "+" + XP_RIGHT + " millas" : `Elegiste «${esc(q.o[k].es)}». La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>Lo que hay que recordar: ${esc(x.tip)}`}</div>${!right ? `<details class="card tr"><summary>Ver la regla completa</summary><p style="margin:8px 0 0">${esc(c.rule.es)}</p></details>` : ""}${cont(L.step === L.steps.length - 2 ? "Terminar la lección" : "Siguiente")}`;
     }
     $("#fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
@@ -619,17 +757,19 @@ function lessonShow() {
 function lessonDone() {
   const { c } = L, s = st(c.id), nx = CONCEPTS.find(k => k !== c && !st(k.id).done);
   const firstTime = !s.done; s.done = true;
-  if (firstTime) { s.box = L.right === 2 ? (L.fast ? 3 : 2) : L.right === 1 ? 1 : 0; s.due = Date.now() + GAPS[s.box] * DAY || Date.now() + DAY; s.v = 0; }
+  // p1 = aciertos en las dos preguntas del primer intento de la lección (registro nuevo; no existe para lecciones hechas antes de 2026-12-02).
+  if (firstTime) { s.box = L.right === 2 ? 2 : L.right === 1 ? 1 : 0; s.due = Date.now() + GAPS[s.box] * DAY || Date.now() + DAY; s.v = 0; s.p1 = L.right; }
   const total = (firstTime ? XP_LESSON : 3) + L.xp, up = gain(total), newDay = touchStreak(), sk = streakNow(), dn = doneCount(), stamp = checkStamp();
   save(); mailSend();
-  const msg = L.right === 2 ? "Las dos preguntas bien, a la primera." : L.right === 1 ? "Una de dos. Esta idea te va a volver a salir en la práctica para afianzarla." : "Esta costó. Con calma: te va a volver a salir en la práctica, preguntada de otra forma.";
-  view.innerHTML = `<div class="cele"><span class="em">${L.right === 2 ? "🎉" : "👍"}</span><h1>${firstTime ? "¡Lección terminada!" : "Repaso hecho"}</h1><div class="gain">+${total} millas</div>
+  const msg = L.right === 2 ? "Respondiste bien las dos preguntas." : L.right === 1 ? "Respondiste bien una de las dos preguntas. Este tema volverá a aparecer en la práctica para que lo repases." : "Las dos respuestas fueron incorrectas. La lección queda completada, y este tema volverá a aparecer en la práctica, preguntado de otra forma.";
+  view.innerHTML = `<div class="cele"><span class="em">${L.right === 2 ? "🎉" : "👍"}</span><h1>${firstTime ? "Lección completada" : "Repaso hecho"}</h1><div class="gain">+${total} millas</div>
     <p>${msg}</p></div>
+  ${saveWarn()}
   ${stampHTML(stamp)}
   ${up ? `<div class="box ok"><b class="h">Subiste de nivel</b>Tu nuevo nivel: <b>${esc(up)}</b>.</div>` : ""}
-  ${newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>${sk > 1 ? "No rompiste la racha. Así es como se aprende: un poco cada día." : "Hoy empezaste tu racha. Vuelve mañana para que no se apague."}</div>` : ""}
-  <div class="card">${(() => { const md = modOf(c.id), mt = md.ids.length, md1 = md.ids.filter(id => st(id).done).length, left = mt - md1; return `<div class="row"><b>${md1} de ${mt} lecciones de esta etapa</b><span class="mut sm" style="text-align:right">${allDone() ? "¡Ruta completa!" : left ? `te falta${left === 1 ? "" : "n"} ${left} para tu sello` : "¡Etapa completa!"}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${md1 / mt * 100}%"></i></div>`; })()}</div>
-  ${allDone() ? `<button class="btn" data-cert>🎓 Ver mi certificado</button><div style="height:10px"></div>` : ""}${nx ? `<button class="btn ${allDone() ? "sec" : ""}" data-les="${nx.id}"><span style="display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:2px">Siguiente lección</span>${esc(nx.t.es)}</button>` : `<button class="btn" data-go="quiz">Ir a la práctica</button>`}
+  ${newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>${sk > 1 ? "Estudiaste varios días seguidos." : "Hoy empezaste tu racha. Vuelve mañana para continuarla."}</div>` : ""}
+  <div class="card">${(() => { const md = modOf(c.id), mt = md.ids.length, md1 = md.ids.filter(id => st(id).done).length, left = mt - md1; return `<div class="row"><b>${md1} de ${mt} lecciones de esta etapa</b><span class="mut sm" style="text-align:right">${allDone() ? "Ruta completa" : left ? `te falta${left === 1 ? "" : "n"} ${left} para tu sello` : "Etapa completa"}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${md1 / mt * 100}%"></i></div>`; })()}</div>
+  ${allDone() ? `<button class="btn" data-cert>🎓 Ver mi certificado de finalización</button><div style="height:10px"></div>` : ""}${nx ? `<button class="btn ${allDone() ? "sec" : ""}" data-les="${nx.id}"><span style="display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:2px">Siguiente lección</span>${esc(nx.t.es)}</button>` : `<button class="btn" data-go="quiz">Ir a la práctica</button>`}
   <div style="height:10px"></div><button class="btn sec" data-go="home">Volver a mi ruta</button>`;
   view.onclick = e => { if (e.target.closest("[data-cert]")) return certificate(); const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); };
   window.scrollTo(0, 0);
@@ -654,7 +794,7 @@ function quizStart(all) {
   const list = buildSession(all === true);
   if (!list.length) {
     const nx = CONCEPTS.find(c => !st(c.id).done);
-    view.innerHTML = `<div class="cele"><span class="em">😎</span><h1>Hoy no hay nada que repasar</h1><p>Ya dominas todo lo que has visto, y no te vamos a poner a repetirlo. Te lo volvemos a preguntar dentro de unos días, solo para que no se te olvide.</p></div>
+    view.innerHTML = `<div class="cele"><span class="em">📅</span><h1>Hoy no hay temas pendientes de repaso</h1><p>Respondiste bien las preguntas recientes de lo que has visto. Esos temas vuelven a aparecer dentro de unos días para que los repases.</p></div>
     ${nx ? `<button class="btn" data-les="${nx.id}"><span style="display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:2px">Sigue con</span>${esc(nx.t.es)}</button><div style="height:10px"></div>` : ""}<button class="btn sec" data-all>Quiero practicar de todos modos</button>`;
     view.onclick = e => { const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); if (e.target.closest("[data-all]")) quizStart(true); }; return;
   }
@@ -666,9 +806,7 @@ function quizShow() {
   view.innerHTML = `<div class="fade">
   <div class="row"><span class="sm mut">Pregunta ${Q.i + 1} de ${Q.list.length}${it.retry ? " · segunda oportunidad" : ""}</span><span style="display:flex;gap:6px;flex:none"><button class="chip" data-gopen="q">🔤 Glosario</button><button class="chip" data-quit>Salir</button></span></div>
   <div class="bar"><i style="width:${Q.i / Q.list.length * 100}%"></i></div>
-  <div class="row" style="align-items:flex-start"><p class="q">${gl(q.en)}</p><button class="say" style="flex:none" data-say="${esc(q.en)}" aria-label="Oír la pregunta">🔊</button></div>
-  ${both() ? `<p class="qes">${esc(q.es)}</p>` : ""}
-  <div id="opts">${order.map(k => `<button class="opt" data-k="${k}">${gl(q.o[k].en)}${both() ? `<small>${esc(q.o[k].es)}</small>` : ""}</button>`).join("")}</div><div id="fb"></div></div>`;
+  ${qHTML(q, order)}<div id="fb"></div></div>`;
   view.onclick = e => {
     if (e.target.closest("[data-quit]")) { Q.n ? finish() : go("home"); return; }   // al salir se guarda lo respondido
     if (e.target.closest("[data-next]")) { Q.i++; Q.i < Q.list.length ? quizShow() : finish(); window.scrollTo(0, 0); return; }
@@ -688,7 +826,7 @@ function answer(k) {
   }
   save();
   $("#fb").innerHTML = `
-  <div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? (it.retry ? "¡Ahora sí!" : pick(CHEERS)) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${esc(c.rule.es)}</div>
+  <div class="box ${right ? "ok" : "bad"}"><b class="h">${right ? (it.retry ? "Correcto en la segunda oportunidad" : pick(CHEERS)) : "Todavía no"}</b>${right ? "" : `La correcta es: <b>${esc(q.o[q.a].en)}</b> (${esc(q.o[q.a].es)}).<br>`}${esc(c.rule.es)}</div>
   ${right ? "" : `<div class="tip" style="font-size:18px"><small>Recuerda</small>${esc(LESSON[c.id].tip)}</div><div class="box why"><b class="h">¿Por qué?</b>${esc(c.why.es)}</div><p class="sm mut">Te vamos a dar otra oportunidad con esta idea más adelante, preguntada de otra forma.</p>`}
   <button class="btn" data-next>${Q.i + 1 < Q.list.length ? "Siguiente" : "Ver mi reporte"}</button>`;
   $("#fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -707,14 +845,15 @@ function feedback(h, prev) {
   const good = ids.filter(id => h.res[id].ok === h.res[id].n), weak = ids.filter(id => h.res[id].ok < h.res[id].n);
   const was = id => prev && prev.res[id] && prev.res[id].ok < prev.res[id].n;
   const fixed = good.filter(was), still = weak.filter(was), pp = prev ? Math.round(prev.ok / prev.n * 100) : null;
-  let trend = "Esta es tu primera práctica: desde aquí medimos tu avance.";
-  if (pp !== null) trend = pct > pp ? `Vas mejorando: la vez pasada sacaste ${pp}% y hoy ${pct}%.` : pct < pp ? `La vez pasada sacaste ${pp}% y hoy ${pct}%. Un día más flojo es normal: lo importante es que volviste.` : `Mantuviste tu ${pct}% de la vez pasada.`;
+  let trend = "Esta es tu primera práctica guardada en este navegador.";
+  // Cada práctica tiene preguntas distintas: la diferencia orienta, pero no prueba por sí sola una mejora o un retroceso.
+  if (pp !== null) { const d = pct - pp; trend = d ? `La práctica anterior tuvo ${pp}% y esta ${pct}%: ${Math.abs(d)} punto${Math.abs(d) === 1 ? "" : "s"} porcentual${Math.abs(d) === 1 ? "" : "es"} ${d > 0 ? "más" : "menos"}. Las preguntas cambian de una práctica a otra.` : `El mismo ${pct}% de la práctica anterior.`; }
   const all = doneCount() === CONCEPTS.length, mast = CONCEPTS.filter(c => level(c.id) === 3).length;
   let ready;
-  if (!all) ready = pct >= 80 ? "Vas muy bien con lo que has visto. Sigue con la próxima lección de tu ruta." : "Repasa los temas de abajo y sigue con tu ruta: en cada práctica van a volver a salir.";
-  else if (pct >= 80 && pp !== null && pp >= 80 && mast >= CONCEPTS.length - 1) ready = "Ya dominas todas las lecciones. Un repaso corto por semana y lo mantienes.";
-  else if (pct >= 80) ready = "Pasarías esta parte del examen. Para confirmar que no fue suerte, practica otra vez mañana: saldrán las mismas ideas preguntadas de otra forma.";
-  else ready = "Todavía te falta para el examen en este tema, pero ya sabes exactamente qué repasar. Relee los temas de abajo y practica mañana.";
+  if (!all) ready = pct >= 80 ? "Buen resultado con lo que has estudiado. Sigue con la próxima lección de tu ruta." : "Repasa los temas de abajo y sigue con tu ruta: volverán a aparecer en las próximas prácticas.";
+  else if (pct >= 80 && pp !== null && pp >= 80 && mast >= CONCEPTS.length - 1) ready = "Tus últimas prácticas tienen buenos resultados en casi todos los temas. Sigue repasando y estudia el manual oficial vigente antes del examen.";
+  else if (pct >= 80) ready = "Esta práctica llegó al 80 %, el mínimo que pide el examen oficial. Una práctica corta no garantiza el resultado del examen: vuelve a practicar otro día y repasa el manual oficial.";
+  else ready = "Esta práctica quedó por debajo del 80 % que pide el examen oficial. Repasa los temas de abajo y vuelve a practicar otro día.";
   return { pct, good, weak, fixed, still, trend, ready };
 }
 const names = ids => ids.map(id => byId(id).t.es);
@@ -723,27 +862,27 @@ function report(h, prev, fresh) {
   const li = ids => `<ul class="cl">${ids.map(id => `<li><a href="#" data-les="${id}" style="color:inherit">${esc(byId(id).t.es)}</a> <span class="mut sm">(${esc(byId(id).t.en)})</span></li>`).join("")}</ul>`;
   const onlyGood = f.good.filter(id => !f.fixed.includes(id));
   view.innerHTML = `
-  ${fresh ? `<div class="cele" style="padding-bottom:0"><span class="em">${f.pct >= 80 ? "🏆" : "💪"}</span></div>` : ""}
+  ${fresh ? `<div class="cele" style="padding-bottom:0"><span class="em">${f.pct >= 80 ? "📈" : "📘"}</span></div>` : ""}
   <p class="mut sm">${new Date(h.t).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })}</p>
   <h1>${fresh ? `Tu reporte, ${first()}` : "Reporte"}</h1>
-  <div class="card"><div class="row"><div class="big">${f.pct}%</div>${fresh && h.xp ? `<div style="text-align:right"><span class="gain" style="margin:0">+${h.xp} millas</span></div>` : ""}</div><p class="mut" style="margin-top:8px">${h.ok} de ${h.n} correctas. El examen real se pasa con 80%.</p><p style="margin:0"><b>${f.trend}</b></p></div>
-  ${fresh && h.record ? `<div class="box ok"><b class="h">Nuevo récord personal</b>${f.pct}% es tu mejor práctica hasta hoy.</div>` : ""}
+  <div class="card"><div class="row"><div class="big">${f.pct}%</div>${fresh && h.xp ? `<div style="text-align:right"><span class="gain" style="margin:0">+${h.xp} millas</span></div>` : ""}</div><p class="mut" style="margin-top:8px">${h.ok} de ${h.n} respuestas correctas en esta práctica, incluidas las segundas oportunidades. El examen oficial se aprueba con 40 de 50 (80 %).</p><p style="margin:0"><b>${f.trend}</b></p></div>
+  ${fresh && h.record ? `<div class="box ok"><b class="h">Tu mejor práctica hasta hoy</b>${f.pct}% es el resultado más alto que tienes guardado en este navegador.</div>` : ""}
   ${fresh && h.up ? `<div class="box ok"><b class="h">Subiste de nivel</b>Tu nuevo nivel: <b>${esc(h.up)}</b>.</div>` : ""}
   ${fresh && h.newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>Día cumplido.</div>` : ""}
-  ${f.fixed.length ? `<div class="box ok"><b class="h">Esto lo corregiste</b>La vez pasada lo fallaste y hoy lo respondiste bien:${li(f.fixed)}</div>` : ""}
-  ${onlyGood.length ? `<h3>Lo que hiciste bien</h3><div class="card">${li(onlyGood)}</div>` : ""}
-  ${f.weak.length ? `<h3>Lo que vamos a reforzar</h3><div class="card">${li(f.weak)}<p class="sm mut" style="margin:6px 0 0">Toca un tema para repasar la lección.${f.still.length ? ` Ya van dos veces con: ${esc(names(f.still).join(", "))}. Vamos a seguir trabajando en eso.` : ""}</p></div>` : ""}
+  ${f.fixed.length ? `<div class="box ok"><b class="h">Respondiste bien esta vez</b>En la práctica anterior tuviste errores en estos temas y hoy los respondiste bien:${li(f.fixed)}</div>` : ""}
+  ${onlyGood.length ? `<h3>Respondiste bien</h3><div class="card">${li(onlyGood)}</div>` : ""}
+  ${f.weak.length ? `<h3>Temas que necesitan repaso</h3><div class="card">${li(f.weak)}<p class="sm mut" style="margin:6px 0 0">Toca un tema para repasar la lección.${f.still.length ? ` También tuviste errores en la práctica anterior con: ${esc(names(f.still).join(", "))}.` : ""}</p></div>` : ""}
   <div class="box why"><b class="h">¿Qué sigue?</b>${f.ready}</div>
-  <button class="btn" data-mail>Enviarme este reporte por correo</button><div style="height:10px"></div>
+  <button class="btn" data-mail>Abrir mi correo para enviarme este reporte</button><p class="sm mut" style="margin:6px 0 0">Se abre la aplicación de correo de este dispositivo con el reporte escrito; tú decides si lo envías.</p><div style="height:10px"></div>
   <button class="btn sec" data-home>${fresh ? "Volver a mi ruta" : "Volver"}</button>`;
   view.onclick = e => {
     const l = e.target.closest("[data-les]"); if (l) { e.preventDefault(); return go("lesson", l.dataset.les); }
     if (e.target.closest("[data-home]")) return go(fresh ? "home" : "prog");
     if (e.target.closest("[data-mail]")) {
-      const lines = [`Hola, ${S.user.name}:`, "", `Práctica del ${new Date(h.t).toLocaleDateString("es")}`, `Resultado: ${f.pct}% (${h.ok} de ${h.n}). El examen se pasa con 80%.`, f.trend, ""];
-      if (f.fixed.length) lines.push("Corregiste: " + names(f.fixed).join(", "), "");
-      if (onlyGood.length) lines.push("Hiciste bien: " + names(onlyGood).join(", "), "");
-      if (f.weak.length) lines.push("Vamos a reforzar: " + names(f.weak).join(", "), "");
+      const lines = [`Hola, ${S.user.name}:`, "", `Práctica del ${new Date(h.t).toLocaleDateString("es")}`, `Resultado: ${f.pct}% (${h.ok} de ${h.n} respuestas correctas, incluidas las segundas oportunidades). El examen oficial se aprueba con 40 de 50 (80 %).`, f.trend, ""];
+      if (f.fixed.length) lines.push("Respondiste bien esta vez: " + names(f.fixed).join(", "), "");
+      if (onlyGood.length) lines.push("Respondiste bien: " + names(onlyGood).join(", "), "");
+      if (f.weak.length) lines.push("Necesitan repaso: " + names(f.weak).join(", "), "");
       lines.push(f.ready);
       location.href = `mailto:${encodeURIComponent(S.user.email || "")}?subject=${encodeURIComponent("Mi reporte — Get Your Driver License")}&body=${encodeURIComponent(lines.join("\n"))}`;
     }
@@ -758,8 +897,8 @@ function gloss() {
   const inG = g => GF === "all" || (GF === "miss" ? !S.w[g.en] : gmod(g) === GF), grp = GLOSSARY.filter(inG), gkn = grp.filter(g => S.w[g.en]).length, kn = knownCount(), miss = GLOSSARY.length - kn;
   const fl = [["all", "Todas"], ...MODULES.map(m => [m.id, m.t.es.replace("Etapa cero: lo básico", "Etapa cero")]), ["miss", "Me faltan"]];
   const list = GLOSSARY.filter(g => GF === "all" || (GF === "miss" ? !S.w[g.en] : gmod(g) === GF)).sort((a, b) => a.en.localeCompare(b.en));
-  view.innerHTML = `<h1>Glosario</h1><p class="mut">Si conoces estas palabras, entiendes las preguntas. Son las del examen, tal como salen.</p>
-  <div class="card"><div class="row"><b>${gkn} de ${grp.length} aprendidas${GF === "all" ? "" : " en este grupo"}</b>${grp.length && gkn === grp.length ? '<span class="sm mut" style="text-align:right">¡Todas!</span>' : ""}</div><div class="bar"><i style="width:${grp.length ? gkn / grp.length * 100 : 0}%"></i></div><button class="btn" data-cards>Estudiar 10 tarjetas</button></div>
+  view.innerHTML = `<h1>Glosario</h1><p class="mut">Palabras en inglés que aparecen en las reglas y en las preguntas de práctica de esta aplicación. Marcar una palabra como conocida no es una evaluación: solo deja de mostrártela en las lecciones.</p>
+  <div class="card"><div class="row"><b>${gkn} de ${grp.length} marcadas como conocidas${GF === "all" ? "" : " en este grupo"}</b>${grp.length && gkn === grp.length ? '<span class="sm mut" style="text-align:right">Todas</span>' : ""}</div><div class="bar"><i style="width:${grp.length ? gkn / grp.length * 100 : 0}%"></i></div><button class="btn" data-cards>Estudiar 10 tarjetas</button></div>
   <div class="chips">${fl.map(([k, t]) => `<button class="chip ${GF === k ? "on" : ""}" data-f="${k}">${esc(t)}</button>`).join("")}</div>
   <input type="search" id="gs" placeholder="Buscar en inglés o español" autocomplete="off">
   <div id="gl">${list.map(g => `<div class="card" data-t="${esc((g.en + " " + g.es + " " + g.d).toLowerCase())}">
@@ -805,10 +944,10 @@ function cardShow() {
 function cardsDone() {
   nav.hidden = false;
   const up = K.got ? gain(K.got) : null, newDay = K.i >= 5 ? touchStreak() : false, kn = knownCount(); save();
-  view.innerHTML = `<div class="cele"><span class="em">${K.got ? "🎉" : "👍"}</span><h1>${K.got ? `${K.got} palabra${K.got > 1 ? "s" : ""} más` : "Repaso hecho"}</h1>${K.got ? `<div class="gain">+${K.got} milla${K.got > 1 ? "s" : ""}</div>` : ""}<p>${K.got ? "Cada palabra que aprendes es una pregunta del examen que ya entiendes." : "Las que marcaste «todavía no» te van a volver a salir."}</p></div>
+  view.innerHTML = `<div class="cele"><span class="em">${K.got ? "🎉" : "👍"}</span><h1>${K.got ? `${K.got} palabra${K.got > 1 ? "s" : ""} marcada${K.got > 1 ? "s" : ""} como conocida${K.got > 1 ? "s" : ""}` : "Repaso hecho"}</h1>${K.got ? `<div class="gain">+${K.got} milla${K.got > 1 ? "s" : ""}</div>` : ""}<p>${K.got ? "Las marcaste como conocidas. Las que respondiste «todavía no» volverán a aparecer." : "Las que marcaste «todavía no» volverán a aparecer."}</p></div>
   ${up ? `<div class="box ok"><b class="h">Subiste de nivel</b>Tu nuevo nivel: <b>${esc(up)}</b>.</div>` : ""}
   ${newDay ? `<div class="box warn"><b class="h">🔥 ${streakNow()} día${streakNow() > 1 ? "s" : ""} seguido${streakNow() > 1 ? "s" : ""}</b>Día cumplido.</div>` : ""}
-  <div class="card"><div class="row"><b>${kn} de ${GLOSSARY.length} palabras</b><span class="mut sm" style="text-align:right">${GLOSSARY.length - kn ? `te falta${GLOSSARY.length - kn === 1 ? "" : "n"} ${GLOSSARY.length - kn}` : "¡Todas!"}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${kn / GLOSSARY.length * 100}%"></i></div></div>
+  <div class="card"><div class="row"><b>${kn} de ${GLOSSARY.length} palabras marcadas como conocidas</b><span class="mut sm" style="text-align:right">${GLOSSARY.length - kn ? `te falta${GLOSSARY.length - kn === 1 ? "" : "n"} ${GLOSSARY.length - kn}` : "Todas"}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${kn / GLOSSARY.length * 100}%"></i></div></div>
   <button class="btn" data-more>Otras 10 tarjetas</button><div style="height:10px"></div><button class="btn sec" data-back>Volver al glosario</button>`;
   view.onclick = e => { if (e.target.closest("[data-more]")) return cardsStart(); if (e.target.closest("[data-back]")) go("gloss"); };
   window.scrollTo(0, 0);
@@ -820,21 +959,23 @@ function prog() {
   view.innerHTML = `<h1>Tu progreso</h1>
   <div class="stats"><div class="stat"><b>${lv.name}</b><span>${S.xp} milla${S.xp === 1 ? "" : "s"}</span></div><div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div><div class="stat"><b>${S.best ? S.best + "%" : "—"}</b><span>mejor práctica</span></div></div>
   <h3>Temas</h3>
-  ${MODULES.map((m, mi) => { const ni = CONCEPTS.findIndex(c => !st(c.id).done), isNow = ni >= 0 && m.ids.includes(CONCEPTS[ni].id), dd = m.ids.filter(id => st(id).done).length; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${mi + 1} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${dd} de ${m.ids.length} lecciones</small></span></summary>${m.ids.map(byId).map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} bien, ${s.bad} mal` : "Todavía no llegas a esta parada"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}</details>`; }).join("")}
+  ${MODULES.map((m, mi) => { const ni = CONCEPTS.findIndex(c => !st(c.id).done), isNow = ni >= 0 && m.ids.includes(CONCEPTS[ni].id), dd = m.ids.filter(id => st(id).done).length; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${mi + 1} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${dd} de ${m.ids.length} lecciones</small></span></summary>${m.ids.map(byId).map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} respuesta${s.ok === 1 ? "" : "s"} correcta${s.ok === 1 ? "" : "s"} y ${s.bad} incorrecta${s.bad === 1 ? "" : "s"}, contando repasos` : "Lección sin completar"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}</details>`; }).join("")}
   <h3>Prácticas guardadas</h3>
   ${hs.length ? hs.map((h, k) => `<button class="item" data-h="${S.hist.length - 1 - k}"><span class="tt">${new Date(h.t).toLocaleDateString("es", { day: "numeric", month: "long" })}, ${new Date(h.t).toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}<small>${h.ok} de ${h.n} correctas</small></span><b>${Math.round(h.ok / h.n * 100)}%</b></button>`).join("") : `<p class="mut">Todavía no has hecho ninguna práctica.</p>`}
-  <h3>Tu cuenta</h3>
-  <div class="card"><p style="margin:0">${esc(S.user.name)}${S.user.email ? `<br><span class="mut">${esc(S.user.email)}</span>` : ""}</p>${MAIL_URL && S.user.email ? `<p class="sm mut" style="margin:8px 0 0">Correos: ${S.user.mail ? "activados" : "desactivados"}</p><button class="chip" style="margin-top:8px" data-mail>${S.user.mail ? "Dejar de recibir correos" : "Volver a recibir correos"}</button>` : ""}</div>
-  <button class="btn sec" data-reset>Borrar mis datos de este teléfono</button>`;
+  <h3>Tus datos en este navegador</h3>
+  <div class="card"><p style="margin:0">${esc(S.user.name)}${S.user.email ? `<br><span class="mut">${esc(S.user.email)}</span>` : ""}</p>${MAIL_URL && S.user.email ? (S.user.mail ? `<p class="sm mut" style="margin:8px 0 0">Correos: activados</p><p class="sm" style="margin:6px 0 0">Para dejar de recibir los correos, usa el enlace «Dejar de recibir todos los correos» que aparece al final de cualquier correo nuestro. Ese enlace es personal y es el único que da de baja tu dirección.</p><button class="chip" style="margin-top:8px" data-mail>Que esta app deje de avisar mi avance</button>` : `<p class="sm mut" style="margin:8px 0 0">Esta app ya no avisa tu avance al servidor de correos. Eso no te da de baja: los correos que ya estaban programados pueden llegar. Para no recibir ninguno, usa el enlace «Dejar de recibir todos los correos» al final de cualquier correo nuestro.</p>`) : ""}</div>
+  <p class="sm mut">Tu avance se guarda solo en este navegador y en este dispositivo. No hay contraseña ni copia en un servidor: si borras los datos del navegador o cambias de teléfono o de navegador, no se puede recuperar.</p>
+  <button class="btn sec" data-reset>Borrar mis datos de este navegador</button>`;
   view.onclick = e => {
     const b = e.target.closest("[data-les]"); if (b) return go("lesson", b.dataset.les);
     const h = e.target.closest("[data-h]"); if (h) { const i = +h.dataset.h; report(S.hist[i], S.hist[i - 1] || null, false); window.scrollTo(0, 0); return; }
-    const ml = e.target.closest("[data-mail]"); if (ml) { S.user.mail = !S.user.mail; save(); if (S.user.mail) mailSend(); return prog(); }
+    const ml = e.target.closest("[data-mail]"); if (ml) { mailStop(); return prog(); }
     const rs = e.target.closest("[data-reset]");   // sin confirm(): se pide un segundo toque
     if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = "Toca otra vez para borrar todo. No se puede deshacer."; rs.style.background = "var(--badBg)"; rs.style.color = "var(--bad)"; return; } localStorage.removeItem(KEY); S = load(); go("welcome"); }
   };
 }
 
+syncStages(); simCheckExpired(); save();
 go(S.user ? "home" : "welcome");
 </script>
 </body>

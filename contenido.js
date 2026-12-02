@@ -77,7 +77,7 @@ const CONCEPTS = [
       en: "When you turn left you cross the lane of oncoming traffic. They are going straight and fast and cannot guess you will cut across. The one changing direction is the one who waits."
     },
     sit: {
-      es: "Luz verde normal (redonda, sin flecha). Quieres girar a la izquierda y viene un carro de frente. Avanzas un poco, esperas con las ruedas derechas y giras cuando el carro haya pasado.",
+      es: "Luz verde normal (redonda, sin flecha). Quieres girar a la izquierda y viene un carro de frente. Avanzas un poco, esperas con las llantas derechas y giras cuando el carro haya pasado.",
       en: "A regular green light (round, no arrow). You want to turn left and a car is coming toward you. You pull forward a little, wait with your wheels straight, and turn after the car has passed."
     },
     world: "La flecha verde significa giro protegido: los de frente tienen roja. La luz verde redonda NO protege el giro: debes ceder.",
@@ -144,7 +144,7 @@ const CONCEPTS = [
     id: "emerg", ref: "p. 84 y 61",
     t: { es: "Vehículos de emergencia", en: "Emergency vehicles" },
     rule: {
-      es: "Si se acerca una ambulancia, un camión de bomberos o una patrulla con sirena o luces, oríllate al borde más cercano de la vía y detente hasta que pase. Si estás en medio de una intersección, sal de ella primero y luego oríllate. Nunca bloquees la intersección. Es ilegal seguir a menos de 500 pies a un camión de bomberos que va a una emergencia.",
+      es: "Si se acerca una ambulancia, un camión de bomberos o una patrulla con sirena o luces, oríllate a la orilla más cercana de la vía y detente hasta que pase. Si estás en medio de una intersección, sal de ella primero y luego oríllate. Nunca bloquees la intersección. Es ilegal seguir a menos de 500 pies a un camión de bomberos que va a una emergencia.",
       en: "When an ambulance, fire truck or police car approaches with siren or lights, pull over to the closest edge of the road and stop until it passes. If you are in an intersection, clear it first and then pull over. Never block the intersection. It is against the law to follow a fire truck answering an alarm closer than 500 feet."
     },
     why: {
@@ -152,13 +152,13 @@ const CONCEPTS = [
       en: "Every second counts for the person waiting for that ambulance. The emergency driver also needs to know exactly what you will do: pulling over and stopping is the only predictable move."
     },
     sit: {
-      es: "Vas por el carril izquierdo de una avenida y oyes una sirena detrás. Pones la direccional, te pasas con cuidado al borde y te detienes. No frenas en seco en medio del carril.",
+      es: "Vas por el carril izquierdo de una avenida y oyes una sirena detrás. Pones la direccional, te pasas con cuidado a la orilla de la vía y te detienes. No frenas en seco en medio del carril.",
       en: "You are in the left lane of an avenue and hear a siren behind you. You signal, move carefully to the edge and stop. You do not slam on the brakes in the middle of the lane."
     },
     world: "",
     q: [
       { en: "An ambulance with its siren on is approaching from behind. You should:", es: "Una ambulancia con la sirena encendida se acerca por detrás. Debes:",
-        o: [{ en: "Pull over to the closest edge of the road and stop", es: "Orillarte al borde más cercano de la vía y detenerte" }, { en: "Speed up to stay ahead of it", es: "Acelerar para ir delante de ella" }, { en: "Stop immediately where you are", es: "Detenerte de inmediato donde estás" }, { en: "Keep driving at the same speed", es: "Seguir a la misma velocidad" }], a: 0 },
+        o: [{ en: "Pull over to the closest edge of the road and stop", es: "Orillarte a la orilla más cercana de la vía y detenerte" }, { en: "Speed up to stay ahead of it", es: "Acelerar para ir delante de ella" }, { en: "Stop immediately where you are", es: "Detenerte de inmediato donde estás" }, { en: "Keep driving at the same speed", es: "Seguir a la misma velocidad" }], a: 0 },
       { en: "You are in the middle of an intersection when you hear a fire truck approaching. What do you do?", es: "Estás en medio de una intersección cuando oyes que se acerca un camión de bomberos. ¿Qué haces?",
         o: [{ en: "Drive through the intersection, then pull over and stop", es: "Terminar de pasar la intersección, luego orillarte y parar" }, { en: "Stop in the intersection", es: "Parar en la intersección" }, { en: "Back up out of the intersection", es: "Salir de la intersección en reversa" }, { en: "Turn around", es: "Dar la vuelta" }], a: 0 },
       { en: "True or false: After an emergency vehicle passes, you may follow closely behind it to get through traffic.", es: "Verdadero o falso: después de que pasa un vehículo de emergencia, puedes seguirlo de cerca para avanzar en el tráfico.",
@@ -182,7 +182,7 @@ const CONCEPTS = [
     },
     world: "Esta ley no existe en la mayoría de los países de Latinoamérica y la multa en Florida es alta. Es de las preguntas que más falla la gente que ya sabía manejar.",
     q: [
-      { en: "On a multi-lane highway, a police car is stopped on the shoulder with its lights flashing. You must:", es: "En una autopista de varios carriles, una patrulla está detenida en la orilla de la vía con las luces encendidas. Debes:",
+      { en: "On a multi-lane highway, a police car is stopped on the shoulder with its lights flashing. You must:", es: "En una carretera de varios carriles, una patrulla está detenida en la orilla de la vía con las luces encendidas. Debes:",
         o: [{ en: "Move over out of the lane closest to it", es: "Cambiarte de carril y dejar libre el más cercano a ella" }, { en: "Stop behind it", es: "Parar detrás de ella" }, { en: "Keep your lane and your speed", es: "Mantener tu carril y tu velocidad" }, { en: "Speed up to pass quickly", es: "Acelerar para pasar rápido" }], a: 0 },
       { en: "The speed limit is 55 mph. A tow truck is working on the shoulder and you cannot change lanes. What speed must you slow to?", es: "El límite es 55 mph. Una grúa trabaja en la orilla de la vía y no puedes cambiar de carril. ¿A qué velocidad debes bajar?",
         o: [{ en: "35 mph", es: "35 mph" }, { en: "45 mph", es: "45 mph" }, { en: "50 mph", es: "50 mph" }, { en: "20 mph", es: "20 mph" }], a: 0 },
@@ -273,7 +273,7 @@ const GLOSSARY = [
   { en: "yield", es: "ceder el paso", d: "Bajar la velocidad o parar para dejar pasar primero a otro.", x: "Yield to traffic already in the roundabout." },
   { en: "intersection", es: "intersección", d: "Lugar donde se cruzan dos o más calles.", x: "Do not block the intersection." },
   { en: "four-way stop", es: "pare de cuatro vías", d: "Intersección donde las cuatro entradas tienen señal de PARE.", x: "At a four-way stop, the first vehicle to stop goes first." },
-  { en: "complete stop", es: "alto completo", d: "Detener el carro del todo: las ruedas dejan de girar. Ir muy despacio no cuenta.", x: "Come to a complete stop before turning right on red." },
+  { en: "complete stop", es: "alto completo", d: "Detener el carro del todo: las llantas dejan de girar. Ir muy despacio no cuenta.", x: "Come to a complete stop before turning right on red." },
   { en: "stop line", es: "línea de pare", d: "Línea blanca ancha pintada antes de la intersección; se para antes de ella.", x: "Stop before the stop line." },
   { en: "crosswalk", es: "cruce peatonal", d: "Parte de la calle por donde cruzan los peatones. Existe en cada esquina aunque no esté pintado.", x: "Yield to pedestrians in the crosswalk." },
   { en: "pedestrian", es: "peatón", d: "Persona que va a pie.", x: "A pedestrian is crossing the street." },

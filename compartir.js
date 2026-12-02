@@ -71,15 +71,15 @@ const STAGE_V = [
     id: "v_truckturn", ref: "p. 84",
     t: { es: "Camiones: cuando giran y cuando los pasas", en: "Trucks: wide turns and passing" },
     rule: {
-      es: "Un camión muchas veces tiene que abrirse hacia la izquierda para poder girar a la derecha. Nunca te metas entre el camión y el bordillo: no te ve. Para pasar un camión, hazlo por la izquierda y termina de pasarlo lo antes posible, para no quedarte en su punto ciego. No vuelvas a tu carril hasta ver la cabina completa en tu espejo retrovisor. No cruces por detrás de un camión que está dando reversa.",
+      es: "Un camión muchas veces tiene que abrirse hacia la izquierda para poder girar a la derecha. Nunca te metas entre el camión y el bordillo: no te ve. Para pasar a un camión, hazlo por la izquierda y termina de pasarlo lo antes posible, para no quedarte en su punto ciego. No vuelvas a tu carril hasta ver la cabina completa en tu espejo retrovisor. No cruces por detrás de un camión que está dando reversa.",
       en: "Trucks often need to swing wide to the left in order to make a right turn. Do not drive between the truck and the curb: the driver will not be able to see you. Pass trucks on the left side for maximum visibility and complete your pass as quickly as possible so you do not remain in the blind spot. Be sure you can see the cab in your rear-view mirror before completing your pass. Never cross behind a truck that is backing up."
     },
-    why: { es: "El remolque corta la esquina por dentro: las ruedas de atrás pasan mucho más cerca del bordillo que la cabina. El hueco que ves a la derecha desaparece en segundos." },
+    why: { es: "El remolque corta la esquina por dentro: las llantas de atrás pasan mucho más cerca del bordillo que la cabina. El hueco que ves a la derecha desaparece en segundos." },
     sit: { es: "Semáforo. Un camión con la direccional derecha está corrido hacia la izquierda y deja un hueco junto al bordillo. No te metes ahí: ese hueco es por donde va a pasar el remolque." },
     world: "",
     q: [
       Q4("A large truck signaling a right turn swings wide to the left. You should:", "Un camión grande con la direccional derecha se abre hacia la izquierda. Debes:", [["Not drive between the truck and the curb", "No meterte entre el camión y el bordillo"], ["Pass on the right before it turns", "Pasarlo por la derecha antes de que gire"], ["Honk and move into the gap", "Tocar la bocina y meterte en el hueco"], ["Stay right next to its trailer", "Quedarte al lado de su remolque"]]),
-      Q4("After passing a truck, before returning to your lane be sure you can see:", "Después de pasar un camión, antes de volver a tu carril, asegúrate de ver:", [["The cab in your rear-view mirror", "La cabina en tu espejo retrovisor"], ["Only its headlights", "Solo sus luces"], ["The driver waving", "Al conductor saludando"], ["Nothing; return immediately", "Nada; vuelve de inmediato"]]),
+      Q4("After passing a truck, before returning to your lane be sure you can see:", "Después de pasar a un camión, antes de volver a tu carril, asegúrate de ver:", [["The cab in your rear-view mirror", "La cabina en tu espejo retrovisor"], ["Only its headlights", "Solo sus luces"], ["The driver waving", "Al conductor saludando"], ["Nothing; return immediately", "Nada; vuelve de inmediato"]]),
       Q4("On which side should you pass a commercial motor vehicle?", "¿Por cuál lado debes pasar a un vehículo comercial?", [["On the left side", "Por la izquierda"], ["On the right side", "Por la derecha"], ["On the shoulder", "Por la orilla de la vía"], ["Either side is the same", "Da igual"]])
     ]
   },

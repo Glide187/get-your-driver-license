@@ -32,8 +32,8 @@ const STAGE_S = [
     id: "s_no", ref: "p. 47-48",
     t: { es: "El círculo rojo con raya: prohibido", en: "The NO symbol" },
     rule: {
-      es: "Un círculo rojo con una raya roja atravesada significa «prohibido»: la ilustración de adentro muestra lo que no se puede hacer (girar en U, girar a la derecha, girar a la izquierda). NO TURN ON RED: con la luz roja no se gira ni a la derecha ni a la izquierda; hay que esperar la verde.",
-      en: "A red circle with a red slash means NO: the symbol inside shows what you are not allowed to do (no U-turn, no right turn, no left turn). No Turn on Red: you must not turn right or left during the red light; you must wait for the green signal."
+      es: "Un círculo rojo con una raya roja atravesada significa «prohibido»: la ilustración de adentro muestra lo que no se puede hacer (girar en U, girar a la derecha, girar a la izquierda). NO TURN ON RED: en Florida normalmente se puede girar a la derecha en rojo después de parar del todo; donde está este letrero, no: con la luz roja no se gira ni a la derecha ni a la izquierda, y hay que esperar la verde.",
+      en: "A red circle with a red slash means NO: the symbol inside shows what you are not allowed to do (no U-turn, no right turn, no left turn). No Turn on Red: in Florida you may normally turn right on red after a complete stop; where this sign is posted you must not turn right or left during the red light; you must wait for the green signal."
     },
     why: { es: "Sirve para cualquier persona, sepa o no inglés: basta ver la raya roja para saber que eso no se hace ahí. Casi siempre es porque en ese punto el giro tapa la vista o se cruza con peatones." },
     sit: { es: "Semáforo en rojo, quieres girar a la derecha y no viene nadie. Pero al lado del semáforo dice NO TURN ON RED. Esperas la verde, aunque el de atrás toque la bocina." },
@@ -80,7 +80,7 @@ const STAGE_S = [
     id: "s_merge", ref: "p. 49",
     t: { es: "Rombos amarillos: carriles que se unen o se acaban", en: "Warning signs: merging and lane changes" },
     rule: {
-      es: "MERGING TRAFFIC: más adelante otro carril se une al tuyo; mantente atento a los otros carros y cede el paso cuando haga falta. LANE ENDS: el carril derecho se acaba y esos carros deben pasarse al izquierdo; si vas por el izquierdo, déjalos entrar con suavidad. TWO-WAY TRAFFIC: la vía pasa a ser de dos sentidos; van a venir carros de frente.",
+      es: "MERGING TRAFFIC: más adelante otro carril se une al tuyo; mantente atento a los otros carros y cede el paso cuando haga falta. LANE REDUCTION (se acaba un carril): el carril derecho se acaba y esos carros deben pasarse al izquierdo; si vas por el izquierdo, déjalos entrar con suavidad. TWO-WAY TRAFFIC: la vía pasa a ser de dos sentidos; van a venir carros de frente.",
       en: "Merging Traffic: ahead, another traffic lane joins the one you are on; watch for other traffic and yield the right-of-way when necessary. Lane reduction: the right lane ends and traffic must merge left; drivers in the left lane should allow others to merge smoothly. Two-Way Traffic Ahead: the roadway is about to change to two-way traffic; there will be oncoming traffic."
     },
     why: { es: "Dos filas de carros van a caber en una. Si todos lo saben con tiempo, se van intercalando uno y uno sin frenar; si alguien se entera tarde, frena en seco o se mete a la fuerza." },
@@ -128,8 +128,8 @@ const STAGE_S = [
     id: "s_flash", ref: "p. 52",
     t: { es: "Luces que parpadean y flechas", en: "Flashing lights and arrows" },
     rule: {
-      es: "Luz roja que parpadea: trátala como una señal de PARE; haz un alto completo y sigue cuando sea seguro. Luz amarilla que parpadea: sigue con precaución. Flecha roja: no hagas ese giro hasta que aparezca la verde. Flecha verde: puedes girar en la dirección de la flecha.",
-      en: "Flashing red light: treat it like a stop sign; stop and proceed when it is safe. Flashing yellow light: proceed with caution. Red arrow: do not make the movement shown by the arrow until the green light appears. Green arrow: you may make a turn in the direction of the arrow."
+      es: "Luz roja que parpadea: trátala como una señal de PARE; haz un alto completo y sigue cuando sea seguro. Luz amarilla que parpadea: sigue con precaución. Flecha roja: alto completo; no hagas ese giro hasta que aparezca la verde. Única excepción: después de parar, puedes girar a la derecha con flecha roja si no hay letrero NO TURN ON RED y la vía está libre. Flecha verde: puedes girar en la dirección de la flecha.",
+      en: "Flashing red light: treat it like a stop sign; stop and proceed when it is safe. Flashing yellow light: proceed with caution. Red arrow: come to a complete stop and do not make the movement shown by the arrow until the green light appears. The exception: after stopping, you may turn right if there is not a NO TURN ON RED sign and the way is clear. Green arrow: you may make a turn in the direction of the arrow."
     },
     why: { es: "A ciertas horas hay tan poco tráfico que no vale la pena un semáforo completo. La luz que parpadea te deja el control a ti, pero te dice cuánto cuidado tener: rojo, detente siempre; amarillo, mira y sigue." },
     sit: { es: "Dos de la mañana, una intersección con el semáforo parpadeando en rojo. No hay un alma. Igual paras del todo, miras a los dos lados y sigues." },
@@ -168,7 +168,7 @@ const STAGE_S = [
     world: "",
     q: [
       Q4("A crossbuck sign at a railroad crossing means:", "Una señal crossbuck (X blanca) en un cruce de tren significa:", [["Yield the right-of-way to trains", "Cede el paso a los trenes"], ["Trains must stop for cars", "Los trenes deben parar por los carros"], ["No trains use this track", "Por esta vía no pasan trenes"], ["Speed up to cross quickly", "Acelera para cruzar rápido"]]),
-      Q4("You must not stop on railroad tracks or within how many feet of the crossing?", "¿No debes detenerte sobre las vías del tren ni a menos de cuántos pies del cruce?", [["15 feet", "15 pies"], ["5 feet", "5 pies"], ["50 feet", "50 pies"], ["100 feet", "100 pies"]]),
+      Q4("You must not stop on railroad tracks or within how many feet of the crossing?", "¿A menos de cuántos pies de un cruce de tren no debes detenerte?", [["15 feet", "15 pies"], ["5 feet", "5 pies"], ["50 feet", "50 pies"], ["100 feet", "100 pies"]]),
       { en: "True or false: If the crossing gate is down but you do not see a train, you may drive around the gate.", es: "Verdadero o falso: si la barrera está abajo pero no ves ningún tren, puedes rodear la barrera.", o: TF, a: 1 }
     ]
   },

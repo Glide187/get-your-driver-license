@@ -445,7 +445,7 @@ function lessonShow() {
   } else if (name === "explain") {
     h = `<h3 style="margin-top:0">La regla</h3>${sceneSVG(x.sceneFull || x.scene, true)}<div class="card"><p>${esc(c.rule.es)}</p></div>
     <div class="box why"><b class="h">¿Por qué existe esta regla?</b>${esc(c.why.es)}</div>
-    <h3>Así lo dice el examen</h3><div class="card"><div class="row" style="align-items:flex-start"><p style="margin:0">${gl(c.rule.en)}</p><button class="say" style="flex:none" data-say="${esc(c.rule.en)}" aria-label="Oír en inglés">🔊</button></div><p class="sm mut" style="margin:8px 0 0">Toca las palabras subrayadas para ver qué significan.</p></div>${cont()}`;
+    <h3>Esto es lo que puedes esperar en el examen</h3><div class="card"><div class="row" style="align-items:flex-start"><p style="margin:0">${gl(c.rule.en)}</p><button class="say" style="flex:none" data-say="${esc(c.rule.en)}" aria-label="Oír en inglés">🔊</button></div><p class="sm mut" style="margin:8px 0 0">Así aparece esta regla en inglés. Toca las palabras subrayadas para ver qué significan.</p></div>${cont()}`;
   } else if (name === "tip") {
     h = `<div class="tip"><small>Para que no se te olvide</small>${esc(x.tip)}</div>
     <h3>Otro ejemplo</h3><div class="card"><p style="margin:0">${esc(c.sit.es)}</p></div>
@@ -499,7 +499,7 @@ function lessonDone() {
   ${up ? `<div class="box ok"><b class="h">Subiste de nivel</b>Tu nuevo nivel: <b>${esc(up)}</b>.</div>` : ""}
   ${newDay ? `<div class="box warn"><b class="h">🔥 ${sk} día${sk > 1 ? "s" : ""} seguido${sk > 1 ? "s" : ""}</b>${sk > 1 ? "No rompiste la racha. Así es como se aprende: un poco cada día." : "Hoy empezaste tu racha. Vuelve mañana para que no se apague."}</div>` : ""}
   <div class="card"><div class="row"><b>${dn} de ${CONCEPTS.length} lecciones</b><span class="mut sm" style="text-align:right">${dn === CONCEPTS.length ? "¡Ruta completa!" : `te falta${CONCEPTS.length - dn === 1 ? "" : "n"} ${CONCEPTS.length - dn}`}</span></div><div class="bar" style="margin-bottom:0"><i style="width:${dn / CONCEPTS.length * 100}%"></i></div></div>
-  ${allDone() ? `<button class="btn" data-cert>🎓 Ver mi certificado</button><div style="height:10px"></div>` : ""}${nx ? `<button class="btn ${allDone() ? "sec" : ""}" data-les="${nx.id}">Siguiente: ${esc(nx.t.es)}</button>` : `<button class="btn" data-go="quiz">Ir a la práctica</button>`}
+  ${allDone() ? `<button class="btn" data-cert>🎓 Ver mi certificado</button><div style="height:10px"></div>` : ""}${nx ? `<button class="btn ${allDone() ? "sec" : ""}" data-les="${nx.id}"><span style="display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:2px">Siguiente lección</span>${esc(nx.t.es)}</button>` : `<button class="btn" data-go="quiz">Ir a la práctica</button>`}
   <div style="height:10px"></div><button class="btn sec" data-go="home">Volver a mi ruta</button>`;
   view.onclick = e => { if (e.target.closest("[data-cert]")) return certificate(); const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); };
   window.scrollTo(0, 0);
@@ -525,7 +525,7 @@ function quizStart(all) {
   if (!list.length) {
     const nx = CONCEPTS.find(c => !st(c.id).done);
     view.innerHTML = `<div class="cele"><span class="em">😎</span><h1>Hoy no hay nada que repasar</h1><p>Ya dominas todo lo que has visto, y no te vamos a poner a repetirlo. Te lo volvemos a preguntar dentro de unos días, solo para que no se te olvide.</p></div>
-    ${nx ? `<button class="btn" data-les="${nx.id}">Seguir con: ${esc(nx.t.es)}</button><div style="height:10px"></div>` : ""}<button class="btn sec" data-all>Quiero practicar de todos modos</button>`;
+    ${nx ? `<button class="btn" data-les="${nx.id}"><span style="display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:2px">Sigue con</span>${esc(nx.t.es)}</button><div style="height:10px"></div>` : ""}<button class="btn sec" data-all>Quiero practicar de todos modos</button>`;
     view.onclick = e => { const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les); if (e.target.closest("[data-all]")) quizStart(true); }; return;
   }
   Q = { list, i: 0, res: {}, ok: 0, n: 0, retried: {} }; nav.hidden = true; quizShow();

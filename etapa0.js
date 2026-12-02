@@ -8,7 +8,7 @@ const Q4 = (en, es, opts, a = 0) => ({ en, es, o: opts.map(([e, s]) => ({ en: e,
 const STAGE0 = [
   {
     id: "z_right", ref: "p. 43 y 68",
-    t: { es: "Se maneja por la derecha", en: "Keep right" },
+    t: { es: "Por la derecha y dentro de tu carril", en: "Keep right" },
     rule: {
       es: "En Estados Unidos se maneja por el lado derecho de la calle. Cada fila de carros va por su carril, entre las líneas pintadas. Solo se sale del carril para girar, salir de la vía o cambiar de carril. Si vas más despacio que los demás, ve por el carril de la derecha.",
       en: "In the United States you drive on the right side of the road. Each line of cars stays in its lane, between the painted lines. You leave your lane only to turn, exit or change lanes. If you are driving slower than the flow of traffic, keep right."
@@ -24,7 +24,7 @@ const STAGE0 = [
   },
   {
     id: "z_yellow", ref: "p. 43",
-    t: { es: "Amarilla o blanca: qué separa cada línea", en: "Yellow lines and white lines" },
+    t: { es: "Línea amarilla o blanca: qué carriles separa", en: "Yellow lines and white lines" },
     rule: {
       es: "Las líneas amarillas separan carriles que van en sentidos contrarios: del otro lado vienen carros de frente. Las líneas blancas separan carriles que van en el mismo sentido. La línea blanca continua de la orilla marca el borde derecho de la vía.",
       en: "Yellow lane lines separate lanes moving in opposite directions: on the other side, oncoming traffic is coming toward you. White lane lines separate lanes moving in the same direction. A solid white line along the side marks the right edge of the roadway."
@@ -40,7 +40,7 @@ const STAGE0 = [
   },
   {
     id: "z_broken", ref: "p. 43-44",
-    t: { es: "Punteada o continua: cuándo se puede cruzar", en: "Broken lines and solid lines" },
+    t: { es: "Línea punteada o continua: cuándo puedes cruzarla", en: "Broken lines and solid lines" },
     rule: {
       es: "Línea punteada: se puede cruzar cuando sea seguro (blanca punteada, para cambiar de carril; amarilla punteada, para pasar a otro carro). Línea continua: no se cruza. Doble amarilla continua: nadie puede pasar a otro carro, en ninguno de los dos sentidos; solo se puede cruzar para girar a la izquierda cuando sea seguro.",
       en: "A broken line may be crossed when it is safe (a broken white line to change lanes; a broken yellow line to pass a car ahead). A solid line should not be crossed. Double solid yellow lines: no passing in either direction; you may cross them only to turn left when it is safe."

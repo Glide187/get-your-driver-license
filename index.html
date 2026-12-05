@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Get Your Driver License</title>
@@ -165,6 +166,10 @@ details.rev img{background:#fff;border-radius:6px;padding:4px;margin-top:6px}
 "use strict";
 // Dirección (/exec) del envío de correos. Vacía = los correos están apagados y la app no pide el correo.
 const MAIL_URL = "https://script.google.com/macros/s/AKfycbzyBC_Fd5_ZadSUv55epcDEQ0cA2amEamAtQNCLCSL8YFRcSNgpCIb-2Sh4TJv6CQ/exec";
+// Versión del aviso de privacidad y del texto de aceptación. Debe coincidir con CFG.CONSENTIMIENTO_V del servidor.
+const CONSENT_V = "2026-12-03";
+// Edad mínima para activar los correos: 18, aprobada por Diego el 2026-12-03 (ver correos-auto/AVISO-PRIVACIDAD-borrador.md).
+const EDAD_MIN = 18;
 // Versión del contenido: cambia cuando se agregan o quitan lecciones requeridas.
 const CONTENT_V = "2026.12.02-r2";
 const KEY = "dl_fl_v1", DAY = 864e5, GAPS = [0, 1, 3, 7, 14], SESSION_N = 10;
@@ -183,6 +188,12 @@ function load() {
   if (!s.sv || s.sv.v !== CONTENT_V) s.sv = { v: CONTENT_V, t: {}, prev: s.sv ? s.sv.v : (Object.keys(s.stamps).length ? "r1" : "") };
   if (s.fin && s.fin.v !== CONTENT_V) { s.finHist = (s.finHist || []).concat(s.fin); s.fin = null; }
   s.fin = s.fin || null; s.simHist = s.simHist || []; s.simActive = s.simActive || null;
+  // El correo solo se guarda si la persona aceptó los correos. Limpia el que guardaban las versiones r2/r2.1 sin la casilla marcada.
+  if (s.user && s.user.email && !s.user.mail && !s.user.avisoOff && !s.user.mailEstado) s.user.email = "";
+  // r2/r2.1 activaban los correos sin confirmar la dirección y sin credencial. El servidor nuevo ya no los acepta: hay que confirmar.
+  if (s.user && s.user.mail && !s.user.cred) { s.user.mail = false; s.user.mailEstado = "reconfirmar"; }
+  // Si cambió el aviso de privacidad, esta app deja de enviar el avance hasta que la persona lo acepte otra vez y confirme.
+  if (s.user && s.user.mail && s.user.consentV !== CONSENT_V) { s.user.mail = false; s.user.mailEstado = "reconsentir"; delete s.user.cred; }
   return s;
 }
 // SAVE_OK queda en false si el navegador no deja guardar (modo privado, sin espacio, bloqueado): la app lo avisa en vez de dar el avance por guardado.
@@ -419,10 +430,12 @@ function sceneSVG(sc, full, alt) {
 }
 
 /* ---------- Navegación ---------- */
-const VIEWS = { welcome, home, quiz: quizStart, gloss, prog, sim: () => simHome(), listen: () => listenHome() };
+const VIEWS = { welcome, home, quiz: quizStart, gloss, prog, sim: () => simHome(), listen: () => listenHome(), priv: privVista, correo: correoVista };
+let VISTA = "", VISTA_ANT = "";
 function go(v, arg) {
   pop.hidden = true; if ("speechSynthesis" in window) speechSynthesis.cancel();
-  nav.hidden = v === "welcome" || v === "lesson";
+  if (v !== VISTA) { VISTA_ANT = VISTA; VISTA = v; }
+  nav.hidden = v === "welcome" || v === "lesson" || !S.user;
   nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   view.onclick = null; (v === "lesson" ? lessonStart : VIEWS[v])(arg); window.scrollTo(0, 0);
 }
@@ -432,6 +445,7 @@ document.addEventListener("click", e => {
   const ve = e.target.closest("[data-ves]"); if (ve) { const w = ve.closest(".qwrap") || ve.parentElement, open = ve.getAttribute("aria-expanded") !== "true"; w.querySelectorAll(".esx").forEach(x => { x.hidden = !open; }); ve.setAttribute("aria-expanded", open); ve.textContent = open ? "Ocultar el español" : "Ver en español"; return; }
   if (e.target.closest(".pop .x")) { pop.hidden = true; return; }
   const g = e.target.closest(".g"); if (g) { showTerm(g.dataset.g); return; }
+  const pv = e.target.closest("[data-priv]"); if (pv) { e.preventDefault(); go("priv"); return; }
   if (!e.target.closest(".pop")) pop.hidden = true;
 });
 
@@ -445,15 +459,20 @@ function welcome() {
   <form class="card" id="f">
     <label for="n">¿Cómo te llamas?</label>
     <input id="n" type="text" autocomplete="given-name" required maxlength="60">
-    ${MAIL_URL ? `<label for="e">Tu correo (opcional)</label>
-    <input id="e" type="email" autocomplete="email" inputmode="email" maxlength="120">
-    <label class="chk"><input type="checkbox" id="mk"><span>Sí, quiero recibir por correo la bienvenida, un resumen al terminar cada etapa, información sobre documentos y el examen práctico, y hasta dos recordatorios si dejo de estudiar. Puedo darme de baja cuando quiera.</span></label>` : ""}
+    ${!MAIL_URL ? "" : pendienteC() ? `<div class="box ok sm"><b class="h">Estás confirmando tu correo</b>Este navegador todavía no tiene tu avance. Si ya estudias en otro (por ejemplo, Safari), vuelve allá: la aplicación te pide el código de 6 números que trae el correo. Si prefieres estudiar aquí, escribe tu nombre para empezar: los correos quedarán activos en este navegador.</div>` : mailCampos()}
     <p class="sm mut">Tu nombre solo se usa para saludarte y para tu certificado; no es una cuenta ni lleva contraseña. Tu avance se guarda en este navegador, en este dispositivo: si abres la aplicación en otro navegador o en otro teléfono, empiezas de cero, y si borras los datos del navegador, se pierde.</p>
     <button class="btn">Empezar mi ruta</button>
   </form>
   <p class="sm mut">Estas prácticas te ayudan a repasar las reglas y familiarizarte con el vocabulario. Complétalas con el estudio del manual oficial vigente del FLHSMV.</p>
   <p class="sm mut">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV. Las imágenes de las señales son las oficiales del gobierno federal (FHWA, Standard Highway Signs), de dominio público.</p>`;
-  $("#f").addEventListener("submit", e => { e.preventDefault(); const em = MAIL_URL && $("#e") && $("#e").value.trim() && $("#e").checkValidity() ? $("#e").value.trim().toLowerCase() : ""; S.user = { name: $("#n").value.trim(), email: em, mail: !!(em && $("#mk") && $("#mk").checked), since: Date.now() }; save(); mailSend(); askExp(); });
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault();
+    const pend = MAIL_URL ? pendienteC() : "", em = MAIL_URL && !pend ? mailLeer() : "";
+    if (em === null) return;   /* pidió correos pero falta algo: ya se explicó qué */
+    S.user = { name: $("#n").value.trim(), email: "", mail: false, since: Date.now() }; save();
+    if (em) mailAlta(em); if (pend) mailConfirmar(pend);   /* sin las dos casillas, el correo no se guarda ni se manda */
+    askExp();
+  });
 }
 
 /* ---------- Correos automáticos (apagados mientras MAIL_URL esté vacío) ---------- */
@@ -470,18 +489,136 @@ function mailBody() {
     const hechas = MODULES.map((m, i) => modDone(m) ? mailEtapa(m, i) : null).filter(Boolean);   // solo etapas completas con el contenido actual
     hechas.forEach((e, k) => { const prev = hechas[k - 1]; if (prev && prev.pct != null && e.pct != null && prev.n === e.n - 1) e.vsPuntos = e.pct - prev.pct; });
     const ni = CONCEPTS.findIndex(c => !st(c.id).done), cm = ni >= 0 ? MODULES.find(m => m.ids.includes(CONCEPTS[ni].id)) : null;
-    const body = { v: 1, acepta: true, email: S.user.email, nombre: S.user.name, etapas: hechas, contenidoV: CONTENT_V,
+    return { nombre: S.user.name, etapas: hechas, contenidoV: CONTENT_V,
       resumen: { completo: allDone(), contenidoV: CONTENT_V, etapasHechas: hechas.length, lecciones: doneCount(), etapaActual: cm ? nombreEtapa(cm) : "", faltanEnEtapa: cm ? cm.ids.filter(id => !st(id).done).length : 0 } };
-    return body;
+}
+/* Protocolo 2 con el servidor de correos:
+   alta      -> el servidor manda un enlace de confirmación (si la dirección está en la prueba privada). No responde si lo está.
+   confirmar -> esta app abre el enlace (#c=...), crea una credencial al azar y la manda; el servidor guarda solo su huella.
+   avance    -> cada aviso lleva correo + credencial. Si el servidor responde «inactivo», la app deja de avisar.
+   La app lee las respuestas (el servidor responde con Access-Control-Allow-Origin: *). */
+function mailPost(body, keep) {
+  try { return fetch(MAIL_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ v: 2 }, body)), keepalive: !!keep }).then(r => r.json()).catch(() => null); }
+  catch (e) { return Promise.resolve(null); }
+}
+function credNueva() { const a = new Uint8Array(32); crypto.getRandomValues(a); return btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function pendienteC() { try { return sessionStorage.getItem("gydl_c") || ""; } catch (e) { return ""; } }
+const refrescarProg = () => { if (VISTA === "prog") prog(); };
+const refrescarCorreo = () => { if (VISTA === "prog") prog(); else if (VISTA === "home") home(); };   // la tarjeta del código está en las dos
+function mailCampos() {
+  return `<label for="e">Tu correo (opcional)</label>
+    <input id="e" type="email" autocomplete="email" inputmode="email" maxlength="120">
+    <div class="box why sm" style="margin:8px 0 10px"><b class="h">Correos: prueba privada</b>Por ahora solo los reciben personas invitadas. Si los activas, Glide Studio guarda tu correo, tu nombre y un resumen de tu avance (etapas y lecciones terminadas, y los resultados y temas de cada etapa) en una hoja privada de Google, solo para escribirte. Primero tendrás que confirmar tu correo con un enlace. Puedes darte de baja cuando quieras: entonces se borran de las hojas tu correo, tu nombre y tu resumen, y quedan solo registros sin tus datos por un tiempo limitado; si no estudias en 12 meses, también. <a href="#" data-priv>Aviso de privacidad</a></div>
+    <label class="chk"><input type="checkbox" id="mk"><span>Sí, quiero recibir por correo la bienvenida, un resumen al terminar cada etapa, información sobre documentos y el examen práctico, y hasta dos recordatorios si dejo de estudiar. Leí el aviso de privacidad.</span></label>
+    <label class="chk"><input type="checkbox" id="ed"><span>Tengo ${EDAD_MIN} años o más.</span></label>
+    <p id="fm" class="sm" role="alert" style="color:var(--bad);margin:0 0 8px"></p>`;
+}
+/* Devuelve el correo si se pidieron los correos con todo en orden, "" si no se pidieron, o null si falta algo (y lo explica). */
+function mailLeer() {
+  const e = $("#e"), v = e ? e.value.trim() : "", mk = !!($("#mk") && $("#mk").checked), ed = !!($("#ed") && $("#ed").checked), m = $("#fm");
+  if (!v && !mk) return "";
+  const err = !v || !e.checkValidity() ? "Escribe un correo válido, o deja el correo vacío y desmarca la casilla si no quieres correos."
+    : !mk ? "Para recibir los correos, marca la casilla de aceptación. Si no los quieres, deja el correo vacío."
+    : !ed ? `Los correos son solo para personas de ${EDAD_MIN} años o más. Si no los quieres, deja el correo vacío.` : "";
+  if (err) { if (m) m.textContent = err; return null; }
+  return v.toLowerCase();
+}
+/* Paso 1. La app nunca afirma que se envió (ni que no se envió) un enlace: la respuesta del servidor es la misma esté o no
+   la dirección en la prueba privada, y también si el límite diario o un error impidieron el envío. Con «revisa_correo»
+   solo dice que la solicitud se recibió; sin respuesta clara, que no pudo comprobar el resultado (obs. 22). */
+function mailAlta(em) {
+  // credAlta: credencial de ESTE navegador; el código del correo solo sirve con ella (el servidor guarda solo una huella).
+  Object.assign(S.user, { email: em, mail: false, mailEstado: "enviando", mailT: Date.now(), credAlta: S.user.email === em && S.user.credAlta ? S.user.credAlta : credNueva() }); delete S.user.cred; delete S.user.avisoOff; save();
+  return mailPost({ accion: "alta", email: em, acepta: true, edadOk: true, consentimientoV: CONSENT_V, cred: S.user.credAlta }).then(r => {
+    if (S.user.email !== em) return r;   // mientras tanto pidió otra dirección
+    if (r && r.ok === true && r.estado === "revisa_correo") {
+      S.user.mailEstado = "confirmar"; S.user.consentPend = CONSENT_V;
+      toast("Recibimos tu solicitud. Si tu correo está en la prueba privada, te llega un código: escríbelo en «Confirma tu correo».");
+    } else {
+      S.user.mailEstado = "alta_fallida";
+      toast("No pudimos comprobar el resultado de la solicitud. Revisa tu correo y spam; si no llegó el enlace, inténtalo otra vez en Progreso.");
+    }
+    save(); refrescarCorreo(); return r;
+  });
+}
+/* Paso 2. La credencial se guarda en este navegador ANTES de enviarla, junto con el enlace que se está confirmando.
+   Si la respuesta se pierde, el reintento (abrir otra vez el enlace, o «Reintentar» en Progreso) manda la MISMA
+   credencial, y el servidor responde «activo» sin volver a escribir ni a enviar nada. Nunca dos credenciales para un enlace. */
+/* También con el código de 6 números del correo (2026-12-04): sirve cuando el enlace se abrió en otro navegador
+   (el de Gmail, una pestaña privada). Va con el correo que se pidió en ESTE navegador; un reintento repite la misma credencial. */
+function mailConfirmar(token, codigo) {
+  try { sessionStorage.removeItem("gydl_c"); } catch (e) {}
+  token = token || ""; codigo = codigo || "";
+  const cp = S.user.confPend, p = cp && (cp.t || "") === token && (cp.cod || "") === codigo ? cp : { t: token, cod: codigo, cred: codigo && S.user.credAlta ? S.user.credAlta : credNueva() };
+  const yaActivo = S.user.mail && S.user.mailEstado === "activo";
+  S.user.confPend = p; if (!yaActivo) S.user.mailEstado = "confirmando"; save();
+  const pide = p.cod ? { accion: "confirmar", email: S.user.email, codigo: p.cod, cred: p.cred } : { accion: "confirmar", token: p.t, cred: p.cred };
+  return mailPost(Object.assign(pide, mailBody())).then(r => {
+    if (r && r.ok && r.estado === "activo" && r.email) {
+      Object.assign(S.user, { email: String(r.email), mail: true, mailEstado: "activo", cred: p.cred, consentV: S.user.consentPend || CONSENT_V });
+      delete S.user.confPend; delete S.user.credAlta; delete S.user.consentPend; delete S.user.avisoOff; save();
+      toast("Listo: tu correo quedó confirmado.");
+    } else if (r && r.estado === "codigo_incorrecto") {
+      delete S.user.confPend;
+      if (!yaActivo) S.user.mailEstado = "confirmar";
+      save();
+      toast("Ese código no coincide o ya no sirve. Usa el del último correo; si no funciona, toca «Pedir otro código».");
+    } else if (r && r.estado) {
+      delete S.user.confPend;
+      if (!yaActivo) S.user.mailEstado = r.estado === "reconsentir" ? "reconsentir" : r.estado === "inactivo" ? "inactivo" : "enlace_invalido";
+      save();
+      toast(r.estado === "reconsentir" ? "Cambió el aviso de privacidad. Revísalo y pide un enlace nuevo en Progreso." : "El enlace de confirmación no es válido o ya venció. Puedes pedir otro en Progreso.");
+    } else toast("No se pudo confirmar tu correo por un problema de conexión. Toca «Reintentar» en Progreso o abre otra vez el enlace.");
+    refrescarCorreo(); return r;
+  });
 }
 function mailSend() {
-  if (!MAIL_URL || !S.user || !S.user.mail || !S.user.email) return;
-  try { fetch(MAIL_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(mailBody()), keepalive: true }).catch(() => {}); } catch (e) {}
+  if (!MAIL_URL || !S.user || !S.user.mail || S.user.mailEstado !== "activo" || !S.user.cred || !S.user.email) return;
+  mailPost(Object.assign({ accion: "avance", email: S.user.email, cred: S.user.cred }, mailBody()), true).then(r => {
+    if (r && r.ok === false && (r.estado === "inactivo" || r.estado === "reconsentir")) { S.user.mail = false; S.user.mailEstado = r.estado; delete S.user.cred; save(); refrescarProg(); }
+  });
 }
 
 // La baja de los correos solo se hace con el enlace firmado que trae cada correo: la app no la pide con el correo solo
 // (cualquiera podría escribir un correo ajeno) y no guarda la clave de firma. Desde aquí solo se deja de avisar el avance.
-function mailStop() { if (S.user) { S.user.mail = false; S.user.avisoOff = Date.now(); save(); } }
+function mailStop() { if (S.user) { S.user.mail = false; S.user.avisoOff = Date.now(); S.user.mailEstado = "pausado"; delete S.user.cred; save(); } }
+
+/* ---------- Correos: activar desde Progreso ---------- */
+function correoVista() {
+  view.innerHTML = `<h1>Correos de Get Your Driver License</h1>
+  <form class="card" id="fc">${mailCampos()}<button class="btn">Enviarme el enlace de confirmación</button></form>
+  <button class="btn sec" data-volver>Volver a Progreso</button>`;
+  if (S.user.email) $("#e").value = S.user.email;
+  $("#fc").addEventListener("submit", e => {
+    e.preventDefault(); const em = mailLeer();
+    if (!em) { if (em === "") $("#fm").textContent = "Escribe tu correo y marca las dos casillas."; return; }
+    mailAlta(em); go("prog");   // Progreso muestra «Enviando…» y luego el resultado real
+  });
+  view.onclick = e => { if (e.target.closest("[data-volver]")) go("prog"); };
+}
+
+/* ---------- Aviso de privacidad (texto aprobado por Diego el 2026-12-03; correos-auto/AVISO-PRIVACIDAD-borrador.md) ---------- */
+function privVista() {
+  view.innerHTML = `<h1>Aviso de privacidad</h1>
+  <p class="sm mut">Versión ${CONSENT_V}.</p>
+  <h3>Quién es responsable</h3><p>Diego Herrera es el responsable de Get Your Driver License, bajo el nombre comercial Glide Studio. Para cualquier pregunta sobre tus datos, escribe a glidestudiofl@gmail.com o responde a cualquiera de nuestros correos.</p>
+  <h3>Lo que se guarda en tu navegador</h3><p>Tu nombre, tu avance, tus respuestas, tus prácticas y, si activas los correos, tu correo, la versión de este aviso que aceptaste y una credencial al azar (mientras confirmas, también el enlace de confirmación, para poder reintentar si falla la conexión). Se guardan solo en este navegador y en este dispositivo. La aplicación no los manda a ningún lado, salvo lo que se indica abajo si activas los correos. Puedes borrarlos en Progreso, con «Borrar mis datos de este navegador». Ese botón no borra lo que guarda el servidor de correos.</p>
+  <h3>Si activas los correos</h3><p>Los correos son opcionales y, por ahora, una prueba privada: solo los reciben personas invitadas, hasta 20. Para activarlos, la aplicación manda tu correo al servidor de correos de Glide Studio, que te envía un enlace para confirmarlo. Si no lo confirmas en 7 días, se borra.</p>
+  <p>Cuando confirmas, y cada vez que avanzas, la aplicación manda: tu nombre; las etapas que completaste, con su porcentaje de respuestas correctas, las lecciones hechas, las palabras del glosario que marcaste y los temas con mejores resultados y para repasar; cuántas lecciones llevas, en qué etapa vas y cuántas te faltan; la versión del contenido; y la credencial al azar de este navegador (el servidor guarda solo una huella de ella, no la credencial).</p>
+  <h3>Para qué</h3><p>Solo para enviarte los correos que aceptaste: bienvenida, un resumen al terminar cada etapa, documentos, examen práctico, el de finalización y hasta dos recordatorios si dejas de estudiar. No se venden, no se usan para publicidad de otras empresas y no se comparten con nadie más.</p>
+  <h3>Quién los procesa</h3><p>Google guarda los datos en una hoja de cálculo privada de la cuenta de Glide Studio y envía los correos desde ella (Google Apps Script, Hojas de cálculo y Gmail). La aplicación se publica en GitHub Pages, que, como cualquier sitio web, puede registrar datos técnicos de la conexión, como la dirección IP.</p>
+  <h3>Cuánto tiempo</h3><p>Mientras sigas suscrito. Si te das de baja, si no confirmas en 7 días o si no estudias en 12 meses, se borran de las hojas tu correo (también de la lista de personas invitadas), tu nombre y tu resumen.</p>
+  <p>Si te invitamos pero nunca activas los correos, tu dirección queda en la lista de invitados. Revisamos esa lista a mano una vez al mes y quitamos a quien lleve más de 30 días sin activarlos, así que puede quedarse ahí hasta unos 60 días. También puedes pedirnos que la quitemos antes.</p>
+  <p>Los registros de envío (fecha, tipo de correo y resultado) se borran a los 90 días, y los de correos en espera ya cerrados, a los 30 días.</p>
+  <p>Para respetar tu baja, guardamos una huella de tu dirección: un código calculado con una clave secreta, del que no se puede leer tu correo. Se conserva mientras haga falta para no volver a escribirte. Borrar las filas de las hojas no borra al instante las copias que Google guarda por un tiempo en el historial de versiones de la hoja ni en sus sistemas.</p>
+  <h3>Edad</h3><p>Los correos son solo para personas de ${EDAD_MIN} años o más. Puedes estudiar con la aplicación sin activar los correos.</p>
+  <h3>Tus opciones</h3><p>Darte de baja con el enlace del final de cualquier correo: deja de llegar todo. Al momento se borran tu correo, tu nombre y tu avance de las hojas, y tu dirección sale de la lista de invitados. Quedan, sin tu correo ni tu nombre, la fecha, el tipo y el resultado de los envíos y de los correos en espera, hasta que se borran a los 90 y 30 días. También queda la huella que impide volver a escribirte, y las copias del historial de Google que se explican arriba.</p>
+  <p>Dejar solo los recordatorios, con su propio enlace. Pedir por correo ver, corregir o borrar tus datos.</p>
+  <h3>Cambios</h3><p>Si este aviso cambia, la aplicación te pedirá aceptarlo otra vez y confirmar con un enlace nuevo. Hasta entonces, ni la aplicación envía tu avance ni el servidor lo guarda o te escribe.</p>
+  <p class="sm mut">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV.</p>
+  <button class="btn sec" data-volver>Volver</button>`;
+  view.onclick = e => { if (e.target.closest("[data-volver]")) go(VISTA_ANT && VISTA_ANT !== "priv" ? VISTA_ANT : (S.user ? "prog" : "welcome")); };
+}
 
 /* ---------- Mi ruta ---------- */
 const doneCount = () => CONCEPTS.filter(c => st(c.id).done).length;
@@ -521,6 +658,28 @@ function stampHTML(m) {
   const n = modsDone().length, fin = allDone();
   return `<div class="card" style="text-align:center"><h3 style="margin-top:0">Etapa completada · sello ${n} de ${MODULES.length}</h3><div style="display:grid;place-items:center;margin:8px 0">${stampEl(m, "new big")}</div><h2>${esc(nombreEtapa(m))}</h2><p>${esc(m.stamp.msg)}</p>${lastMiles ? `<div class="gain" style="margin:0">+25 millas de regalo</div>` : `<p class="sm mut" style="margin:0">Ya habías ganado este sello en una versión anterior: las millas de regalo se dan una sola vez.</p>`}${fin ? `<p style="margin:12px 0 0"><b>Completaste todas las etapas.</b> Ya puedes ver tu certificado de finalización.</p>` : ""}</div>`;
 }
+/* Código de confirmación del correo (2026-12-04): mientras falta confirmar, va ARRIBA en la pantalla principal y en
+   Progreso, sin instrucciones de dónde buscarlo. Diego: «debería estar al principio». */
+function codigoHTML(enInicio) {
+  const u = S.user;
+  if (!MAIL_URL || !u || u.mailEstado !== "confirmar" || !u.email) return "";
+  return `<div class="card" style="border:2px solid var(--pri)"><h2 style="margin-top:0">📩 Confirma tu correo</h2>
+  <p style="margin:0 0 10px">Recibimos tu solicitud. Si tu dirección está en la prueba privada, te llega un código de 6 números a <b>${esc(u.email)}</b>. Escríbelo aquí:</p>
+  <input id="cod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="Código de 6 números" style="font-size:24px;letter-spacing:6px;text-align:center;margin-bottom:8px">
+  <button class="btn" data-cod>Confirmar</button><p class="sm" id="codm" style="margin:6px 0 0"></p>
+  <p class="sm mut" style="margin:10px 0 0">¿No llegó? Revisa la carpeta de spam. Vence en 48 horas.${enInicio ? "" : " También puedes tocar el botón «Confirmar mi correo» del mismo correo."}</p>
+  <button class="chip" style="margin-top:8px" data-alta>Pedir otro código</button></div>`;
+}
+function codigoClick(e) {
+  const bc = e.target.closest("[data-cod]");
+  if (!bc) return false;
+  if (bc.disabled) return true;   // un solo envío a la vez (en la prueba del iPhone se tocó dos veces)
+  const c = ($("#cod") ? $("#cod").value : "").replace(/\D/g, "");
+  if (c.length !== 6) { if ($("#codm")) $("#codm").textContent = "Escribe los 6 números del código."; return true; }
+  bc.disabled = true; bc.textContent = "Confirmando…";
+  mailConfirmar("", c).then(() => { if (bc.isConnected) { bc.disabled = false; bc.textContent = "Confirmar"; } });
+  return true;
+}
 function home() {
   const dn = doneCount(), total = CONCEPTS.length, lv = levelOf(S.xp), sk = streakNow();
   const nextIdx = CONCEPTS.findIndex(c => !st(c.id).done);
@@ -537,6 +696,7 @@ function home() {
   <p class="mut sm">Get Your Driver License · Florida</p>
   <h1>Hola, ${first()}</h1>
   ${saveWarn()}
+  ${codigoHTML(true)}
   <div class="stats">
     <div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div>
     <div class="stat"><b>${S.xp}</b><span>milla${S.xp === 1 ? "" : "s"}</span></div>
@@ -557,6 +717,8 @@ function home() {
   <div class="card"><div class="row"><b>📝 Simulacro de examen</b><span class="mut sm">no oficial</span></div><p class="sm mut">50 preguntas en inglés, 60 minutos, sin ayuda. Se aprueba con 40. No es necesario para tu certificado.</p><button class="btn sec" data-go="sim">Ir a los simulacros</button></div>
   <div class="card"><div class="row"><b>👂 Escuchar instrucciones del examen práctico</b></div><p class="sm mut">Frases que te puede decir el examinador, en audio normal y lento.</p><button class="btn sec" data-go="listen">Practicar a escuchar</button></div>`;
   view.onclick = e => {
+    if (codigoClick(e)) return;
+    if (e.target.closest("[data-alta]")) return go("correo");
     const l = e.target.closest("[data-les]"); if (l) return go("lesson", l.dataset.les);
     const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
     const gs = e.target.closest("[data-glos]"); if (gs) { GF = gs.dataset.glos; return go("gloss"); }
@@ -954,28 +1116,68 @@ function cardsDone() {
 }
 
 /* ---------- Progreso ---------- */
+const conServidor = () => !!(MAIL_URL && S.user.email && (S.user.mail || S.user.avisoOff || ["confirmar", "confirmando", "pausado", "reconfirmar", "reconsentir", "inactivo", "enlace_invalido"].includes(S.user.mailEstado)));
+function correosHTML() {
+  if (!MAIL_URL) return "";
+  const u = S.user, em = u.email ? `<b>${esc(u.email)}</b>` : "tu correo", P = t => `<p class="sm" style="margin:8px 0 0">${t}</p>`;
+  const otra = `<button class="chip" style="margin-top:8px" data-alta>${u.email ? "Pedir otro enlace de confirmación" : "Activar los correos"}</button>`;
+  const BAJA = "Para dejar de recibir los correos y borrar lo que el servidor guarda de ti, usa el enlace para darte de baja que aparece al final de cualquier correo nuestro. Ese enlace es personal y es el único que da de baja tu dirección.";
+  const PAUSA = "Esta app ya no avisa tu avance al servidor de correos. Eso no te da de baja: los correos que ya estaban programados, y los recordatorios, pueden llegar. " + BAJA;
+  switch (u.mailEstado) {
+    case "activo": return P(`<b>Correos: activados</b> para ${em}.`) + P(BAJA) + `<button class="chip" style="margin-top:8px" data-mail>Que esta app deje de avisar mi avance</button>`;
+    case "confirmar": return P(`<b>Correos: falta confirmar.</b> Recibimos tu solicitud para ${em}. Escribe arriba el código de 6 números del correo.`);   // la tarjeta del código va arriba (codigoHTML)
+    case "enlace_invalido": return P("<b>Correos: sin confirmar.</b> El enlace de confirmación no es válido o ya venció.") + otra;
+    case "inactivo": return P("<b>Correos: desactivados en este navegador.</b> Puede ser porque te diste de baja, porque tu dirección ya no está en la prueba privada o porque confirmaste los correos en otro navegador.") + otra;
+    case "reconfirmar": return P("<b>Correos: falta confirmar tu dirección.</b> Cambiamos cómo funcionan los correos: ahora hay que confirmar la dirección con un enlace. Hasta que lo hagas, esta app no envía tu avance.") + otra;
+    case "enviando": return P(`<b>Correos: enviando la solicitud…</b>`);
+    case "alta_fallida": return P(`<b>Correos: no pudimos comprobar el resultado de la solicitud.</b> Revisa tu correo y la carpeta de spam; si no llegó el enlace, inténtalo otra vez.`) + `<button class="chip" style="margin-top:8px" data-alta>Intentar otra vez</button>`;
+    case "confirmando": return P(`<b>Correos: no pudimos terminar de confirmar ${em}</b> por un problema de conexión. Puedes reintentar: no se crea nada nuevo.`) + `<button class="chip" style="margin-top:8px" data-reconf>Reintentar la confirmación</button>`;
+    case "reconsentir": return P("<b>Correos: en pausa.</b> Cambió el aviso de privacidad. Para seguir recibiendo correos, léelo, acéptalo otra vez y confirma tu correo con un enlace nuevo. Hasta entonces, esta app no envía tu avance.") + `<button class="chip" style="margin-top:8px" data-alta>Revisar y aceptar el aviso</button>`;
+    case "pausado": return P(PAUSA);
+    default: return u.avisoOff ? P(PAUSA) : P("Correos: no activados.") + otra;
+  }
+}
 function prog() {
   const hs = S.hist.slice().reverse(), lv = levelOf(S.xp), sk = streakNow();
   view.innerHTML = `<h1>Tu progreso</h1>
+  ${codigoHTML(false)}
   <div class="stats"><div class="stat"><b>${lv.name}</b><span>${S.xp} milla${S.xp === 1 ? "" : "s"}</span></div><div class="stat"><b>🔥 ${sk}</b><span>día${sk === 1 ? "" : "s"} seguido${sk === 1 ? "" : "s"}</span></div><div class="stat"><b>${S.best ? S.best + "%" : "—"}</b><span>mejor práctica</span></div></div>
   <h3>Temas</h3>
   ${MODULES.map((m, mi) => { const ni = CONCEPTS.findIndex(c => !st(c.id).done), isNow = ni >= 0 && m.ids.includes(CONCEPTS[ni].id), dd = m.ids.filter(id => st(id).done).length; return `<details class="mod" ${isNow ? "open" : ""}><summary><span class="tt"><b>Etapa ${mi + 1} · ${esc(m.t.es.replace("Etapa cero: lo básico", "Lo básico"))}</b><small>${dd} de ${m.ids.length} lecciones</small></span></summary>${m.ids.map(byId).map(c => { const s = st(c.id); return `<button class="item" ${s.done ? `data-les="${c.id}"` : "disabled"} ${s.done ? "" : 'style="opacity:.55"'}><span class="dot l${s.done ? level(c.id) : 0}"></span><span class="tt">${esc(c.t.es)}<small>${s.done ? LVL[level(c.id)] + ` · ${s.ok} respuesta${s.ok === 1 ? "" : "s"} correcta${s.ok === 1 ? "" : "s"} y ${s.bad} incorrecta${s.bad === 1 ? "" : "s"}, contando repasos` : "Lección sin completar"}</small></span>${s.done ? '<span class="mut">›</span>' : ""}</button>`; }).join("")}</details>`; }).join("")}
   <h3>Prácticas guardadas</h3>
   ${hs.length ? hs.map((h, k) => `<button class="item" data-h="${S.hist.length - 1 - k}"><span class="tt">${new Date(h.t).toLocaleDateString("es", { day: "numeric", month: "long" })}, ${new Date(h.t).toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}<small>${h.ok} de ${h.n} correctas</small></span><b>${Math.round(h.ok / h.n * 100)}%</b></button>`).join("") : `<p class="mut">Todavía no has hecho ninguna práctica.</p>`}
   <h3>Tus datos en este navegador</h3>
-  <div class="card"><p style="margin:0">${esc(S.user.name)}${S.user.email ? `<br><span class="mut">${esc(S.user.email)}</span>` : ""}</p>${MAIL_URL && S.user.email ? (S.user.mail ? `<p class="sm mut" style="margin:8px 0 0">Correos: activados</p><p class="sm" style="margin:6px 0 0">Para dejar de recibir los correos, usa el enlace «Dejar de recibir todos los correos» que aparece al final de cualquier correo nuestro. Ese enlace es personal y es el único que da de baja tu dirección.</p><button class="chip" style="margin-top:8px" data-mail>Que esta app deje de avisar mi avance</button>` : `<p class="sm mut" style="margin:8px 0 0">Esta app ya no avisa tu avance al servidor de correos. Eso no te da de baja: los correos que ya estaban programados pueden llegar. Para no recibir ninguno, usa el enlace «Dejar de recibir todos los correos» al final de cualquier correo nuestro.</p>`) : ""}</div>
-  <p class="sm mut">Tu avance se guarda solo en este navegador y en este dispositivo. No hay contraseña ni copia en un servidor: si borras los datos del navegador o cambias de teléfono o de navegador, no se puede recuperar.</p>
-  <button class="btn sec" data-reset>Borrar mis datos de este navegador</button>`;
+  <div class="card"><p style="margin:0">${esc(S.user.name)}${S.user.email ? `<br><span class="mut">${esc(S.user.email)}</span>` : ""}</p>${correosHTML()}</div>
+  <p class="sm mut">Tu avance se guarda en este navegador y en este dispositivo. No hay contraseña ni copia de tu avance que se pueda recuperar: si borras los datos del navegador o cambias de teléfono o de navegador, empiezas de cero.${conServidor() ? " Como pediste los correos, el servidor de correos de Glide Studio puede guardar tu correo, tu nombre y un resumen de tu avance (etapas y lecciones terminadas, y los resultados y temas de cada etapa) solo para escribirte. Ese resumen no sirve para recuperar tu avance." : ""} <a href="#" data-priv>Aviso de privacidad</a></p>
+  <button class="btn sec" data-reset>Borrar mis datos de este navegador</button>
+  <p class="sm mut">Este botón borra solo lo que está guardado en este navegador.${conServidor() ? " No borra lo que guarda el servidor de correos: para eso, usa el enlace para darte de baja que aparece al final de cualquier correo nuestro." : ""}</p>`;
   view.onclick = e => {
     const b = e.target.closest("[data-les]"); if (b) return go("lesson", b.dataset.les);
     const h = e.target.closest("[data-h]"); if (h) { const i = +h.dataset.h; report(S.hist[i], S.hist[i - 1] || null, false); window.scrollTo(0, 0); return; }
     const ml = e.target.closest("[data-mail]"); if (ml) { mailStop(); return prog(); }
+    if (e.target.closest("[data-alta]")) return go("correo");
+    if (e.target.closest("[data-reconf]")) { if (S.user.confPend) mailConfirmar(S.user.confPend.t, S.user.confPend.cod); return; }
+    if (codigoClick(e)) return;
     const rs = e.target.closest("[data-reset]");   // sin confirm(): se pide un segundo toque
     if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = "Toca otra vez para borrar todo. No se puede deshacer."; rs.style.background = "var(--badBg)"; rs.style.color = "var(--bad)"; return; } localStorage.removeItem(KEY); S = load(); go("welcome"); }
   };
 }
 
 syncStages(); simCheckExpired(); save();
+// Enlace de confirmación del correo (#c=...): se quita de la dirección de inmediato para que no quede en el historial.
+let ABRIO_ENLACE = false;
+(function () {
+  const m = /^#c=([0-9a-f]{32,128})$/.exec(location.hash);
+  if (!m) return;
+  ABRIO_ENLACE = true;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (!MAIL_URL) return;
+  if (S.user) mailConfirmar(m[1]); else { try { sessionStorage.setItem("gydl_c", m[1]); } catch (e) {} }
+})();
+// Una confirmación que quedó a medias (se perdió la respuesta) se reintenta sola al abrir la app, con la misma credencial.
+if (MAIL_URL && S.user && S.user.confPend && S.user.mailEstado === "confirmando" && !ABRIO_ENLACE) mailConfirmar(S.user.confPend.t, S.user.confPend.cod);
+// Si se pega el enlace en una pestaña que ya tiene la app abierta, Safari solo cambia el #c=... sin recargar: se recarga aquí.
+window.addEventListener("hashchange", () => { if (/^#c=/.test(location.hash)) location.reload(); });
 go(S.user ? "home" : "welcome");
 </script>
 </body>

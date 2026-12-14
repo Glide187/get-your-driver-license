@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Get Your Driver License</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Driver License">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#5b6474;--line:#e3e6ec;--pri:#0b6bcb;--priInk:#fff;--ok:#12805c;--okBg:#e6f5ee;--bad:#b42318;--badBg:#fdecea;--warn:#8a5a00;--warnBg:#fff4d6;--chip:#eef1f6;--gold:#e8a100}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161b22;--ink:#e8ecf2;--mut:#9aa4b2;--line:#2a313c;--pri:#58a6ff;--priInk:#06121f;--ok:#4ac38f;--okBg:#11281f;--bad:#ff8479;--badBg:#2f1614;--warn:#f0c14b;--warnBg:#2c2410;--chip:#202733;--gold:#f0c14b;color-scheme:dark}}
@@ -171,7 +178,7 @@ const CONSENT_V = "2026-12-03";
 // Edad mínima para activar los correos: 18, aprobada por Diego el 2026-12-03 (ver correos-auto/AVISO-PRIVACIDAD-borrador.md).
 const EDAD_MIN = 18;
 // Versión del contenido: cambia cuando se agregan o quitan lecciones requeridas.
-const CONTENT_V = "2026.12.02-r2";
+const CONTENT_V = "2026.12.14-r3";
 const KEY = "dl_fl_v1", DAY = 864e5, GAPS = [0, 1, 3, 7, 14], SESSION_N = 10;
 const XP_LESSON = 10, XP_RIGHT = 2, XP_QUIZ = 5;
 const $ = (s, r = document) => r.querySelector(s);
@@ -715,7 +722,8 @@ function home() {
   <div class="chips"><button class="chip ${both() ? "on" : ""}" data-lang="both">Inglés + español</button><button class="chip ${both() ? "" : "on"}" data-lang="en">Inglés, con botón «Ver en español»</button></div>
   ${both() && doneCount() >= 12 ? `<p class="sm mut">Cuando te sientas listo, prueba «Inglés, con botón»: el examen oficial es solo en inglés. La ayuda sigue a un toque.</p>` : ""}
   <div class="card"><div class="row"><b>📝 Simulacro de examen</b><span class="mut sm">no oficial</span></div><p class="sm mut">50 preguntas en inglés, 60 minutos, sin ayuda. Se aprueba con 40. No es necesario para tu certificado.</p><button class="btn sec" data-go="sim">Ir a los simulacros</button></div>
-  <div class="card"><div class="row"><b>👂 Escuchar instrucciones del examen práctico</b></div><p class="sm mut">Frases que te puede decir el examinador, en audio normal y lento.</p><button class="btn sec" data-go="listen">Practicar a escuchar</button></div>`;
+  <div class="card"><div class="row"><b>👂 Escuchar instrucciones del examen práctico</b></div><p class="sm mut">Frases que te puede decir el examinador, en audio normal y lento.</p><button class="btn sec" data-go="listen">Practicar a escuchar</button></div>
+  <p class="sm mut" style="text-align:center;margin-top:18px">Material de estudio no oficial. No está afiliado al estado de Florida ni al FLHSMV. Requisitos y citas: <a href="https://www.flhsmv.gov" target="_blank" rel="noopener">flhsmv.gov</a></p>`;
   view.onclick = e => {
     if (codigoClick(e)) return;
     if (e.target.closest("[data-alta]")) return go("correo");
@@ -1179,6 +1187,10 @@ if (MAIL_URL && S.user && S.user.confPend && S.user.mailEstado === "confirmando"
 // Si se pega el enlace en una pestaña que ya tiene la app abierta, Safari solo cambia el #c=... sin recargar: se recarga aquí.
 window.addEventListener("hashchange", () => { if (/^#c=/.test(location.hash)) location.reload(); });
 go(S.user ? "home" : "welcome");
+// Uso sin internet: solo en la web (https o localhost). Dentro de la app de iPhone (Capacitor) los archivos ya vienen incluidos.
+if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
